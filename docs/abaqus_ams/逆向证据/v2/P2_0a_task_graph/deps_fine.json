@@ -1,0 +1,261 @@
+{
+ "0": [],
+ "1": [
+  "k_factor",
+  "sturm_factor",
+  "k_cleanup",
+  "mode_check"
+ ],
+ "2": [
+  "sturm_factor",
+  "m_updext",
+  "substr_sygst",
+  "m_cleanup"
+ ],
+ "3": [
+  "k_updext",
+  "sturm_check",
+  "rhs_fwdbwd",
+  "substr_sygst",
+  "k_cleanup"
+ ],
+ "4": [
+  "sturm_check",
+  "k_cleanup",
+  "m_cleanup"
+ ],
+ "5": [
+  "ksh_factor",
+  "substr_sygst",
+  "k_cleanup",
+  "m_cleanup"
+ ],
+ "6": [
+  "m_bwdupdonly",
+  "sd_bwdupdonly",
+  "vd_bwdupdonly",
+  "destroy_aux"
+ ],
+ "7": [
+  "substr_sygst",
+  "substr_clean",
+  "k_cleanup",
+  "m_cleanup"
+ ],
+ "8": [
+  "substr_sytrd",
+  "substr_clean",
+  "k_cleanup",
+  "m_cleanup"
+ ],
+ "9": [
+  "substr_stev",
+  "substr_clean"
+ ],
+ "10": [
+  "substr_ormtr",
+  "substr_extra",
+  "substr_clean"
+ ],
+ "11": [
+  "substr_trsm",
+  "substr_extra",
+  "substr_clean"
+ ],
+ "12": [
+  "substr_extra",
+  "substr_clean",
+  "m_fwdred",
+  "sd_fwdred",
+  "vd_fwdred",
+  "sd_cliquered",
+  "vd_cliquered",
+  "rhs_fwdred",
+  "k_cleanup"
+ ],
+ "13": [
+  "m_bwdred",
+  "sd_bwdred",
+  "vd_bwdred",
+  "m_bwdredlast",
+  "sd_bwdredlast",
+  "vd_bwdredlast",
+  "m_bwdupdfwd",
+  "sd_bwdupdfwd",
+  "vd_bwdupdfwd",
+  "destroy_aux"
+ ],
+ "14": [],
+ "15": [
+  "k_stackext",
+  "k_bwd_psi",
+  "k_cleanup"
+ ],
+ "16": [
+  "m_bwdupdonly",
+  "m_bwdupdfwd",
+  "m_updext",
+  "sd_bwdupdonly",
+  "sd_bwdupdfwd",
+  "sd_updext",
+  "vd_bwdupdonly",
+  "vd_bwdupdfwd",
+  "vd_updext",
+  "rhs_stack",
+  "rhs_solstack",
+  "k_cleanup",
+  "psi_cleanup"
+ ],
+ "17": [
+  "m_fwdred",
+  "m_stackext",
+  "psi_cleanup",
+  "m_cleanup"
+ ],
+ "18": [
+  "sd_cliquered",
+  "sd_updext",
+  "sd_cleanup"
+ ],
+ "19": [
+  "sd_cleanup"
+ ],
+ "20": [
+  "sd_fwdred",
+  "sd_stackext",
+  "psi_cleanup",
+  "sd_cleanup"
+ ],
+ "21": [
+  "vd_cliquered",
+  "vd_updext",
+  "vd_cleanup"
+ ],
+ "22": [
+  "vd_cleanup"
+ ],
+ "23": [
+  "vd_fwdred",
+  "vd_stackext",
+  "psi_cleanup",
+  "vd_cleanup"
+ ],
+ "24": [
+  "rhs_stack",
+  "rhs_fwdred",
+  "destroy_aux"
+ ],
+ "25": [
+  "rhs_solstack",
+  "rhs_fwdbwd",
+  "destroy_aux"
+ ],
+ "26": [
+  "k_cleanup"
+ ],
+ "27": [
+  "k_cleanup",
+  "destroy_aux"
+ ],
+ "28": [
+  "m_cleanup",
+  "destroy_aux",
+  "psi_cleanup"
+ ],
+ "29": [
+  "sd_cleanup",
+  "destroy_aux",
+  "psi_cleanup"
+ ],
+ "30": [
+  "vd_cleanup",
+  "destroy_aux",
+  "psi_cleanup"
+ ],
+ "31": [
+  "psi_cleanup",
+  "destroy_aux"
+ ],
+ "32": [
+  "psi_cleanup",
+  "destroy_aux"
+ ],
+ "33": [
+  "m_cleanup",
+  "m_bwdupdfwd",
+  "destroy_aux"
+ ],
+ "34": [
+  "sd_cleanup",
+  "sd_bwdupdfwd",
+  "destroy_aux"
+ ],
+ "35": [
+  "vd_cleanup",
+  "vd_bwdupdfwd",
+  "destroy_aux"
+ ],
+ "36": [
+  "m_cleanup",
+  "psi_cleanup",
+  "destroy_aux"
+ ],
+ "37": [
+  "m_cleanup",
+  "psi_cleanup",
+  "destroy_aux"
+ ],
+ "38": [
+  "sd_cleanup",
+  "psi_cleanup",
+  "destroy_aux"
+ ],
+ "39": [
+  "sd_cleanup",
+  "psi_cleanup",
+  "destroy_aux"
+ ],
+ "40": [
+  "vd_cleanup",
+  "psi_cleanup",
+  "destroy_aux"
+ ],
+ "41": [
+  "vd_cleanup",
+  "psi_cleanup",
+  "destroy_aux"
+ ],
+ "42": [
+  "m_cleanup",
+  "destroy_aux"
+ ],
+ "43": [
+  "m_cleanup",
+  "destroy_aux"
+ ],
+ "44": [
+  "sd_cleanup",
+  "destroy_aux"
+ ],
+ "45": [
+  "sd_cleanup",
+  "destroy_aux"
+ ],
+ "46": [
+  "vd_cleanup",
+  "destroy_aux"
+ ],
+ "47": [
+  "vd_cleanup",
+  "destroy_aux"
+ ],
+ "48": [
+  "destroy_aux"
+ ],
+ "49": [],
+ "50": [],
+ "51": [],
+ "52": [],
+ "53": [],
+ "54": []
+}

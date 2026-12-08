@@ -1,0 +1,6 @@
+[
+ {"name":"xr_nulltol_global","tool":"xrefs","args":{"address":"0x1801d95c0"}},
+ {"name":"xr_rbglobal","tool":"xrefs","args":{"address":"0x1801d95c8"}},
+ {"name":"asm_symfct","tool":"procedure_assembly","args":{"procedure":"0x1800a9150"}},
+ {"name":"asm_gpu_solve","tool":"procedure_assembly","args":{"procedure":"0x180029ae0"}}
+]

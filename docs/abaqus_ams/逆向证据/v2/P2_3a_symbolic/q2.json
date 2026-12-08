@@ -1,0 +1,8 @@
+[
+ {"name":"symbf_acc2","tool":"batch_decompile","args":{"addresses":["0x180045790","0x18002f160","0x180033650","0x180033cd0","0x180034b50"]}},
+ {"name":"solve_0a7390","tool":"resolve_containing_procedure","args":{"address":"0x1800a7390"}},
+ {"name":"callers_compst","tool":"procedure_callers","args":{"procedure":"0x1800a9890"}},
+ {"name":"callers_aggleaves","tool":"procedure_callers","args":{"procedure":"0x1800a97b0"}},
+ {"name":"strings_maxsize","tool":"search_strings","args":{"pattern":"MAXIMUM SIZE OF A SUBSTRUCTURE","mode":"literal"}},
+ {"name":"decomp_solversparse","tool":"procedure_pseudo_code","args":{"procedure":"0x180134260"}}
+]

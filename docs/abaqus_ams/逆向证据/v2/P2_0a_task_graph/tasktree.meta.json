@@ -1,0 +1,82 @@
+{
+ "evidence_id": "ev_a9f8f433bc15e71208d738c161260f0cb50b6454f838cf70f45efa927090d5ce",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x18002d3e0",
+   "0x180088800",
+   "0x180088920",
+   "0x180088960",
+   "0x180088dc0",
+   "0x180088e40",
+   "0x1800308b0",
+   "0x180031110",
+   "0x180031210",
+   "0x180031250",
+   "0x1800312d0",
+   "0x1800319a0"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x18002d3e0",
+   "name": "SMAEqsPmeTaskTree::SMAEqsPmeTaskTree",
+   "status": "ok"
+  },
+  {
+   "address": "0x180088800",
+   "name": "SMAEqsPmeTaskTree::AdjustNumHits",
+   "status": "ok"
+  },
+  {
+   "address": "0x180088920",
+   "name": "SMAEqsPmeTaskTree::AdjustNumHitsBwdUpdOnly",
+   "status": "ok"
+  },
+  {
+   "address": "0x180088960",
+   "name": "SMAEqsPmeTaskTree::AdjustNumHitsLast",
+   "status": "ok"
+  },
+  {
+   "address": "0x180088dc0",
+   "name": "SMAEqsPmeTaskTree::DecrementCurrent",
+   "status": "ok"
+  },
+  {
+   "address": "0x180088e40",
+   "name": "SMAEqsPmeTaskTree::DecrementParent",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800308b0",
+   "name": "SMAEqsPmeWideTaskTree::SMAEqsPmeWideTaskTree",
+   "status": "ok"
+  },
+  {
+   "address": "0x180031110",
+   "name": "SMAEqsPmeWideTaskTree::AdjustNumHits",
+   "status": "ok"
+  },
+  {
+   "address": "0x180031210",
+   "name": "SMAEqsPmeWideTaskTree::AdjustNumHitsLast",
+   "status": "ok"
+  },
+  {
+   "address": "0x180031250",
+   "name": "SMAEqsPmeWideTaskTree::DecrementCurrent",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800312d0",
+   "name": "SMAEqsPmeWideTaskTree::DecrementParent",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800319a0",
+   "name": "SMAEqsPmeWideTaskTree::Next",
+   "status": "ok"
+  }
+ ]
+}

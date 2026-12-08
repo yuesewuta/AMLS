@@ -1,0 +1,28 @@
+{
+ "evidence_id": "ev_8033d372dde091cf1c776a53d7e9343425b8e286de256c5783c6d32886778d3d",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x183829290",
+   "0x183828d40",
+   "0x18382b3e0"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x183829290",
+   "name": "SMAStaSubUseManager::BuildTree",
+   "status": "ok"
+  },
+  {
+   "address": "0x183828d40",
+   "name": "SMAStaSubUseManager::SMAStaSubUseManager",
+   "status": "ok"
+  },
+  {
+   "address": "0x18382b3e0",
+   "name": "SMAStaSubUseManager::PrintTree",
+   "status": "ok"
+  }
+ ]
+}

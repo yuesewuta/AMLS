@@ -1,0 +1,767 @@
+[
+ {
+  "var": "ABA_AMS_ILLCONDITIONEDRATIO",
+  "consumers": [
+   {
+    "addr": "0x18011f400",
+    "name": "pme_SmpReducedEigenSolver::pme_SmpReducedEigenSolver",
+    "refs": [
+     "0x18011f833",
+     "0x18011f845"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_BLOCK_SIZE",
+  "consumers": [
+   {
+    "addr": "0x180097f10",
+    "name": "pme_AmsDataHeavy::pme_AmsDataHeavy",
+    "refs": [
+     "0x18009821e"
+    ]
+   },
+   {
+    "addr": "0x18009afb0",
+    "name": "pme_AmsDataLight::pme_AmsDataLight",
+    "refs": [
+     "0x18009b0a6",
+     "0x18009b0b8"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_COLLAPSE_L2R",
+  "consumers": [
+   {
+    "addr": "0x1800a9150",
+    "name": "pme_AmsSymbolicFactor::pme_AmsSymbolicFactor",
+    "refs": [
+     "0x1800a92df"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_CPU_DAMPING_MULTIPLY",
+  "consumers": [
+   {
+    "addr": "0x180062910",
+    "name": "SMAEqsPmeSmpAmsRecovery::HybridComputeModalDampingMatrix",
+    "refs": [
+     "0x180062ad4"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_CPU_MODAL_TRANSMULTIPLY",
+  "consumers": [
+   {
+    "addr": "0x180062910",
+    "name": "SMAEqsPmeSmpAmsRecovery::HybridComputeModalDampingMatrix",
+    "refs": [
+     "0x180062b88"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_DENSEEIGENSOLVER_SHIFTFACTOR",
+  "consumers": [
+   {
+    "addr": "0x18011dea0",
+    "name": "pme_SmpDenseEigenSolver::SmpGeneralizedEigenSolve",
+    "refs": [
+     "0x18011e0eb",
+     "0x18011e0fd"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_ENHANCED_CUTOFF",
+  "consumers": [
+   {
+    "addr": "0x180097f10",
+    "name": "pme_AmsDataHeavy::pme_AmsDataHeavy",
+    "refs": [
+     "0x180098395",
+     "0x1800983a7"
+    ]
+   },
+   {
+    "addr": "0x180098f40",
+    "name": "pme_AmsDataHeavy::ApplyEnhancedCutoffs",
+    "refs": [
+     "0x180098f52",
+     "0x180098f81"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_ENHANCED_LEVEL",
+  "consumers": [
+   {
+    "addr": "0x180097f10",
+    "name": "pme_AmsDataHeavy::pme_AmsDataHeavy",
+    "refs": [
+     "0x1800983eb",
+     "0x1800983fd"
+    ]
+   },
+   {
+    "addr": "0x180098f40",
+    "name": "pme_AmsDataHeavy::ApplyEnhancedCutoffs",
+    "refs": [
+     "0x180098fa7",
+     "0x180098fd7"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_ENHANCED_REDUCTION",
+  "consumers": [
+   {
+    "addr": "0x180097f10",
+    "name": "pme_AmsDataHeavy::pme_AmsDataHeavy",
+    "refs": [
+     "0x18009836f"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_EXPORT_MODALOPERATORS",
+  "consumers": [
+   {
+    "addr": "0x18009cc60",
+    "name": "pme_AmsRecovery::ComputeModalOperators",
+    "refs": [
+     "0x18009cf4e",
+     "0x18009d0c1"
+    ]
+   },
+   {
+    "addr": "0x18010e5b0",
+    "name": "pme_SmpAmsRecovery::ComputeModalOperators",
+    "refs": [
+     "0x18010e8a1",
+     "0x18010ea1a"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_EXPORT_OPERATORS",
+  "consumers": [
+   {
+    "addr": "0x1800e8110",
+    "name": "pme_HouseholderEigenSolver::Solve",
+    "refs": [
+     "0x1800e8998"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_EXPORT_REDUCEDDYNPHI",
+  "consumers": [
+   {
+    "addr": "0x18005e200",
+    "name": "SMAEqsPmeSmpAmsRecovery::CreateDynamicEigenModesBlockManager",
+    "refs": [
+     "0x18005e66e"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_EXPORT_REDUCEDPHI",
+  "consumers": [
+   {
+    "addr": "0x18005f550",
+    "name": "SMAEqsPmeSmpAmsRecovery::CreateReducedEigenModesBlockManager",
+    "refs": [
+     "0x18005f99d"
+    ]
+   },
+   {
+    "addr": "0x18009e190",
+    "name": "pme_AmsRecovery::CreateReducedEigenModesBlockManager",
+    "refs": [
+     "0x18009e5f2"
+    ]
+   },
+   {
+    "addr": "0x180110730",
+    "name": "pme_SmpAmsRecovery::CreateReducedEigenModesBlockManager",
+    "refs": [
+     "0x180110b7d"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_EXPORT_RITZMATRICES",
+  "consumers": [
+   {
+    "addr": "0x180130a80",
+    "name": "pme_SmpReducedEigenSolver::Solve",
+    "refs": [
+     "0x1801311e0"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_EXPORT_SOLVERMODES",
+  "consumers": [
+   {
+    "addr": "0x180067760",
+    "name": "SMAEqsPmeSmpAmsRecovery::RecoverEigenModes",
+    "refs": [
+     "0x1800677a1"
+    ]
+   },
+   {
+    "addr": "0x18009fd60",
+    "name": "pme_AmsRecovery::RecoverEigenModes",
+    "refs": [
+     "0x18009fdc5"
+    ]
+   },
+   {
+    "addr": "0x180113410",
+    "name": "pme_SmpAmsRecovery::RecoverEigenModes",
+    "refs": [
+     "0x180113453"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_EXPORT_TRANSDATA",
+  "consumers": [
+   {
+    "addr": "0x1800a0540",
+    "name": "pme_AmsRecovery::RecoverFullEigenModesWithExpTrans",
+    "refs": [
+     "0x1800a069c"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_FILL_PARAMETER",
+  "consumers": [
+   {
+    "addr": "0x1800a9150",
+    "name": "pme_AmsSymbolicFactor::pme_AmsSymbolicFactor",
+    "refs": [
+     "0x1800a91dd",
+     "0x1800a91ef"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_LEAF_AGGR_LIMIT",
+  "consumers": [
+   {
+    "addr": "0x1800a9150",
+    "name": "pme_AmsSymbolicFactor::pme_AmsSymbolicFactor",
+    "refs": [
+     "0x1800a9233",
+     "0x1800a9245"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_LEAF_SN_LIMIT",
+  "consumers": [
+   {
+    "addr": "0x1800a9150",
+    "name": "pme_AmsSymbolicFactor::pme_AmsSymbolicFactor",
+    "refs": [
+     "0x1800a932d",
+     "0x1800a933f"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_LOWER_CUTOFF",
+  "consumers": [
+   {
+    "addr": "0x1800a9150",
+    "name": "pme_AmsSymbolicFactor::pme_AmsSymbolicFactor",
+    "refs": [
+     "0x1800a925e",
+     "0x1800a9270"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_LOWER_CUTOFF_LEAF",
+  "consumers": [
+   {
+    "addr": "0x1800a9150",
+    "name": "pme_AmsSymbolicFactor::pme_AmsSymbolicFactor",
+    "refs": [
+     "0x1800a9289",
+     "0x1800a929b"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_MAGMA_1STAGE",
+  "consumers": [
+   {
+    "addr": "0x180029ae0",
+    "name": "SMAEqsPmeGpuDenseEigenSolver::Solve",
+    "refs": [
+     "0x180029b24"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_MEMORY_MAP",
+  "consumers": [
+   {
+    "addr": "0x1800588e0",
+    "name": "SMAEqsPmeSmpAmsRecovery::SMAEqsPmeSmpAmsRecovery",
+    "refs": [
+     "0x180058c77"
+    ]
+   },
+   {
+    "addr": "0x18010ce50",
+    "name": "pme_SmpAmsRecovery::pme_SmpAmsRecovery",
+    "refs": [
+     "0x18010d2cb"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_MEMORY_MAP_INTER",
+  "consumers": [
+   {
+    "addr": "0x180042060",
+    "name": "SMAEqsPmeMemoryMap::StartPhase3",
+    "refs": [
+     "0x180042087",
+     "0x180042099"
+    ]
+   },
+   {
+    "addr": "0x1800421b0",
+    "name": "SMAEqsPmeMemoryMap::StartPhase5",
+    "refs": [
+     "0x1800421d7",
+     "0x1800421e9"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_MIN_SN_SIZE",
+  "consumers": [
+   {
+    "addr": "0x180142a90",
+    "name": "pme_SymbolicFactor::pme_SymbolicFactor",
+    "refs": [
+     "0x180142b4b",
+     "0x180142b5d"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_MKL_EIGENSOLVER",
+  "consumers": [
+   {
+    "addr": "0x18011dea0",
+    "name": "pme_SmpDenseEigenSolver::SmpGeneralizedEigenSolve",
+    "refs": [
+     "0x18011e35b",
+     "0x18011e50d"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_NULL_VECTOR_TOL",
+  "consumers": [
+   {
+    "addr": "0x180016200",
+    "name": "FUN_180016200",
+    "refs": [
+     "0x180016204"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_OLD_AGGREGATION",
+  "consumers": [
+   {
+    "addr": "0x1800a9150",
+    "name": "pme_AmsSymbolicFactor::pme_AmsSymbolicFactor",
+    "refs": [
+     "0x1800a92f5"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_OLD_MODALPROJECTION",
+  "consumers": [
+   {
+    "addr": "0x18005ae60",
+    "name": "SMAEqsPmeSmpAmsRecovery::ComputeModalOperators",
+    "refs": [
+     "0x18005b110",
+     "0x18005b28f"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_PRINT_KRED",
+  "consumers": [
+   {
+    "addr": "0x18009ab50",
+    "name": "pme_AmsDataHeavy::ExitDebugPrintout",
+    "refs": [
+     "0x18009abcc"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_PRINT_MRED",
+  "consumers": [
+   {
+    "addr": "0x18009ab50",
+    "name": "pme_AmsDataHeavy::ExitDebugPrintout",
+    "refs": [
+     "0x18009ab9b"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_PRINT_PSI",
+  "consumers": [
+   {
+    "addr": "0x18009ab50",
+    "name": "pme_AmsDataHeavy::ExitDebugPrintout",
+    "refs": [
+     "0x18009ac90"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_PRINT_RHSRED",
+  "consumers": [
+   {
+    "addr": "0x18009ab50",
+    "name": "pme_AmsDataHeavy::ExitDebugPrintout",
+    "refs": [
+     "0x18009ac5f"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_PRINT_SDRED",
+  "consumers": [
+   {
+    "addr": "0x18009ab50",
+    "name": "pme_AmsDataHeavy::ExitDebugPrintout",
+    "refs": [
+     "0x18009abfd"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_PRINT_VDRED",
+  "consumers": [
+   {
+    "addr": "0x18009ab50",
+    "name": "pme_AmsDataHeavy::ExitDebugPrintout",
+    "refs": [
+     "0x18009ac2e"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_RECOVERWITHFULLTRANS",
+  "consumers": [
+   {
+    "addr": "0x18009fd60",
+    "name": "pme_AmsRecovery::RecoverEigenModes",
+    "refs": [
+     "0x18009fd9e"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_REDUCTIONBLOCKMANAGER_OUTOFCORE",
+  "consumers": [
+   {
+    "addr": "0x180070f50",
+    "name": "SMAEqsPmeSmpBlockData::CreateReductionBlockManagers",
+    "refs": [
+     "0x180070f99"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_RED_FACTOR",
+  "consumers": [
+   {
+    "addr": "0x18001cdf0",
+    "name": "SMAEqsPmeComputeAllowances::SMAEqsPmeComputeAllowances",
+    "refs": [
+     "0x18001cf4b",
+     "0x18001cf69"
+    ]
+   },
+   {
+    "addr": "0x18001d3d0",
+    "name": "SMAEqsPmeComputeAllowances::SMAEqsPmeComputeAllowances",
+    "refs": [
+     "0x18001d582",
+     "0x18001d59b"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_RIGIDBODY_EIGENVALUE_LIMIT",
+  "consumers": [
+   {
+    "addr": "0x180016220",
+    "name": "FUN_180016220",
+    "refs": [
+     "0x180016224"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_ROOT_FACTOR_M",
+  "consumers": [
+   {
+    "addr": "0x18009afb0",
+    "name": "pme_AmsDataLight::pme_AmsDataLight",
+    "refs": [
+     "0x18009b156"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_ROOT_SHIFT",
+  "consumers": [
+   {
+    "addr": "0x18009afb0",
+    "name": "pme_AmsDataLight::pme_AmsDataLight",
+    "refs": [
+     "0x18009b16f",
+     "0x18009b181"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_SING_TOL",
+  "consumers": [
+   {
+    "addr": "0x1800a7b50",
+    "name": "pme_AmsReductionExceptions::pme_AmsReductionExceptions",
+    "refs": [
+     "0x1800a7d47",
+     "0x1800a7d59"
+    ]
+   },
+   {
+    "addr": "0x1800a8450",
+    "name": "pme_AmsReductionExceptions::SetTolerances",
+    "refs": [
+     "0x1800a8472",
+     "0x1800a8484"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_SMP_EIGENSOLVER",
+  "consumers": [
+   {
+    "addr": "0x18011dea0",
+    "name": "pme_SmpDenseEigenSolver::SmpGeneralizedEigenSolve",
+    "refs": [
+     "0x18011e048"
+    ]
+   },
+   {
+    "addr": "0x18011e750",
+    "name": "pme_SmpDenseEigenSolver::SmpStandardEigenSolve",
+    "refs": [
+     "0x18011e816",
+     "0x18011ebea"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_SN_COLLAPSE",
+  "consumers": [
+   {
+    "addr": "0x1800a9150",
+    "name": "pme_AmsSymbolicFactor::pme_AmsSymbolicFactor",
+    "refs": [
+     "0x1800a9363",
+     "0x1800a9375"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_SN_CUTOFF_LIMIT",
+  "consumers": [
+   {
+    "addr": "0x1800a9150",
+    "name": "pme_AmsSymbolicFactor::pme_AmsSymbolicFactor",
+    "refs": [
+     "0x1800a9302",
+     "0x1800a9314"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_TRANSREMOVALLIST",
+  "consumers": [
+   {
+    "addr": "0x1800a0820",
+    "name": "pme_AmsRecovery::RecoverFullEigenModesWithImpTrans",
+    "refs": [
+     "0x1800a0e28"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_UPPER_CUTOFF",
+  "consumers": [
+   {
+    "addr": "0x1800a9150",
+    "name": "pme_AmsSymbolicFactor::pme_AmsSymbolicFactor",
+    "refs": [
+     "0x1800a9208",
+     "0x1800a921a"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_UPPER_CUTOFF_LEAF",
+  "consumers": [
+   {
+    "addr": "0x1800a9150",
+    "name": "pme_AmsSymbolicFactor::pme_AmsSymbolicFactor",
+    "refs": [
+     "0x1800a92b4",
+     "0x1800a92c6"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_VERBOSE",
+  "consumers": [
+   {
+    "addr": "0x1800588e0",
+    "name": "SMAEqsPmeSmpAmsRecovery::SMAEqsPmeSmpAmsRecovery",
+    "refs": [
+     "0x180058a4a",
+     "0x180058a5c"
+    ]
+   },
+   {
+    "addr": "0x18009afb0",
+    "name": "pme_AmsDataLight::pme_AmsDataLight",
+    "refs": [
+     "0x18009b1dd",
+     "0x18009b1ef"
+    ]
+   },
+   {
+    "addr": "0x18009b950",
+    "name": "pme_AmsRecovery::pme_AmsRecovery",
+    "refs": [
+     "0x18009ba15",
+     "0x18009ba27"
+    ]
+   },
+   {
+    "addr": "0x18010ce50",
+    "name": "pme_SmpAmsRecovery::pme_SmpAmsRecovery",
+    "refs": [
+     "0x18010cf4f",
+     "0x18010cf61"
+    ]
+   },
+   {
+    "addr": "0x18011f400",
+    "name": "pme_SmpReducedEigenSolver::pme_SmpReducedEigenSolver",
+    "refs": [
+     "0x18011f683",
+     "0x18011f695"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_WIDE_SCHEDULER",
+  "consumers": [
+   {
+    "addr": "0x180097f10",
+    "name": "pme_AmsDataHeavy::pme_AmsDataHeavy",
+    "refs": [
+     "0x180098137"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_WRITE_PARENTS",
+  "consumers": [
+   {
+    "addr": "0x18002e850",
+    "name": "SMAEqsPmeItemManagerFine::Init",
+    "refs": [
+     "0x18002ec40"
+    ]
+   }
+  ]
+ }
+]

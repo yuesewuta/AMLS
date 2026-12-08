@@ -1,0 +1,70 @@
+{
+ "evidence_id": "ev_0f3b8a54fd4b6d652e02447f9ecfbcef15a6ee2e18adbcfd9af7c7bbfb34d7c5",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x1800a9150",
+   "0x1800a9450",
+   "0x1800aa0d0",
+   "0x1800a9890",
+   "0x1800a9f00",
+   "0x1800aa7e0",
+   "0x1800a97b0",
+   "0x180032100",
+   "0x180062530",
+   "0x1800d7450"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x1800a9150",
+   "name": "pme_AmsSymbolicFactor::pme_AmsSymbolicFactor",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800a9450",
+   "name": "pme_AmsSymbolicFactor::pme_AmsSymbolicFactor",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800aa0d0",
+   "name": "pme_AmsSymbolicFactor::CreateMapsAndReorder",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800a9890",
+   "name": "pme_AmsSymbolicFactor::ComputeSubTrees",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800a9f00",
+   "name": "pme_AmsSymbolicFactor::ComputeSubTreesNew",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800aa7e0",
+   "name": "pme_AmsSymbolicFactor::ReorderSubTreeRoots",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800a97b0",
+   "name": "pme_AmsSymbolicFactor::AggregateLeaves",
+   "status": "ok"
+  },
+  {
+   "address": "0x180032100",
+   "name": "pme_AmsSymbolicFactor::ChildrenMap",
+   "status": "ok"
+  },
+  {
+   "address": "0x180062530",
+   "name": "pme_AmsSymbolicFactor::ChildrenArray",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800d7450",
+   "name": "pme_AmsSymbolicFactor::NumSNInSubTree",
+   "status": "ok"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+[
+ {"name":"pme_str_substructure","tool":"search_strings","args":{"pattern":"SUBSTRUCTURE","mode":"literal"}},
+ {"name":"pme_str_maxsize","tool":"search_strings","args":{"pattern":"MAXIMUM SIZE","mode":"literal"}},
+ {"name":"pme_str_abq_ams","tool":"search_strings","args":{"pattern":"ABQ_AMS","mode":"literal"}},
+ {"name":"pme_str_aba_pams2","tool":"search_strings","args":{"pattern":"ABA_PAMS","mode":"literal"}}
+]

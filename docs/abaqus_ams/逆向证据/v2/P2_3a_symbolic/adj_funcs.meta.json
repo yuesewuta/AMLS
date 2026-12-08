@@ -1,0 +1,58 @@
+{
+ "evidence_id": "ev_2af191416986a8489ec082df5251369089631ff1ea8aa0f280486cf4c632014d",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x180094920",
+   "0x180094b10",
+   "0x180094c60",
+   "0x180094eb0",
+   "0x180094f60",
+   "0x180095070",
+   "0x18013f5d0",
+   "0x180138010"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x180094920",
+   "name": "pme_Adjacency::pme_Adjacency",
+   "status": "ok"
+  },
+  {
+   "address": "0x180094b10",
+   "name": "pme_Adjacency::CompressAdjacency",
+   "status": "ok"
+  },
+  {
+   "address": "0x180094c60",
+   "name": "pme_Adjacency::ExpandAdjacency",
+   "status": "ok"
+  },
+  {
+   "address": "0x180094eb0",
+   "name": "pme_Adjacency::Export",
+   "status": "ok"
+  },
+  {
+   "address": "0x180094f60",
+   "name": "pme_Adjacency::StartAdjAtOne",
+   "status": "ok"
+  },
+  {
+   "address": "0x180095070",
+   "name": "pme_Adjacency::StartAdjAtZero",
+   "status": "ok"
+  },
+  {
+   "address": "0x18013f5d0",
+   "name": "pme_Adjacency::NumberAdjacent",
+   "status": "ok"
+  },
+  {
+   "address": "0x180138010",
+   "name": "pme_Adjacency::Adjacencies",
+   "status": "ok"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "evidence_id": "ev_dd4891b53ab88acb4f20a581c3a9727c57c2407d7009c05715c5a3a4a7b15a2d",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x180031000",
+   "0x1800314a0",
+   "0x180031ad0",
+   "0x180032020",
+   "0x180032070"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x180031000",
+   "name": "SMAEqsPmeWideTaskManager::~SMAEqsPmeWideTaskManager",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800314a0",
+   "name": "SMAEqsPmeWideTaskManager::GrabTask",
+   "status": "ok"
+  },
+  {
+   "address": "0x180031ad0",
+   "name": "SMAEqsPmeWideTaskManager::NextTask",
+   "status": "ok"
+  },
+  {
+   "address": "0x180032020",
+   "name": "SMAEqsPmeWideTaskManager::ParentUnlocked",
+   "status": "ok"
+  },
+  {
+   "address": "0x180032070",
+   "name": "SMAEqsPmeWideTaskManager::SetParentTasks",
+   "status": "ok"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "evidence_id": "ev_85b72d16a1ec2a8f25b8118bd7aedbe046b3c3c2e89337b8438bdcab3841dc9c",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x1800a8770",
+   "0x180031600",
+   "0x1800319b0",
+   "0x180031440",
+   "0x180030e80"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x1800a8770",
+   "name": "SMAEqsPmeItemManagerWide::SMAEqsPmeItemManagerWide",
+   "status": "ok"
+  },
+  {
+   "address": "0x180031600",
+   "name": "SMAEqsPmeItemManagerWide::Init",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800319b0",
+   "name": "SMAEqsPmeItemManagerWide::NextItem",
+   "status": "ok"
+  },
+  {
+   "address": "0x180031440",
+   "name": "SMAEqsPmeItemManagerWide::GrabItemFromLeaves",
+   "status": "ok"
+  },
+  {
+   "address": "0x180030e80",
+   "name": "SMAEqsPmeItemManagerWide::~SMAEqsPmeItemManagerWide",
+   "status": "ok"
+  }
+ ]
+}

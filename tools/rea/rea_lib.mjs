@@ -23,6 +23,11 @@ export const BINARIES = {
     heap: "8G",
     note: "ABQSMAStaCore.dll：主求解器（std_pamsDriver 等），冷导入数分钟以上",
   },
+  StsShare: {
+    path: String.raw`D:\SIMULIA\EstProducts\2020\win_b64\code\bin\ABQSMAStsShare.dll`,
+    heap: "2G",
+    note: "ABQSMAStsShare.dll：前后处理共享库（关键字→求解参数；MAXIMUM SIZE OF A SUBSTRUCTURE 字符串在此），7MB",
+  },
 };
 
 export function resolveBinary(key) {

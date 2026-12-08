@@ -1,0 +1,6 @@
+[
+  {"name":"symfac_procs","tool":"search_procedures","args":{"pattern":"AmsSymbolicFactor@@","mode":"regex"}},
+  {"name":"fscv_caller1_c","tool":"procedure_pseudo_code","args":{"procedure":"0x18007f380"}},
+  {"name":"fscv_caller1_name","tool":"resolve_containing_procedure","args":{"address":"0x18007f380"}},
+  {"name":"enh_red_str","tool":"search_strings","args":{"pattern":"ABA_PAMS_ENHANCED","mode":"regex"}}
+]

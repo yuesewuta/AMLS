@@ -1,0 +1,76 @@
+{
+ "evidence_id": "ev_d58b6cd85a99f8afa33d682a8da59c113d61346e0c2270f15c02d0ccb46ac28d",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x18001eea0",
+   "0x18001ef70",
+   "0x18001efc0",
+   "0x18001f010",
+   "0x18001f520",
+   "0x18001f550",
+   "0x18008bd40",
+   "0x18008be10",
+   "0x18008be90",
+   "0x18008bf10",
+   "0x18008c1b0"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x18001eea0",
+   "name": "SMAEqsPmeDampMultTaskManager::SMAEqsPmeDampMultTaskManager",
+   "status": "ok"
+  },
+  {
+   "address": "0x18001ef70",
+   "name": "SMAEqsPmeDampMultTaskManager::GrabTaskFromCpuQueue",
+   "status": "ok"
+  },
+  {
+   "address": "0x18001efc0",
+   "name": "SMAEqsPmeDampMultTaskManager::GrabTaskFromGpuQueue",
+   "status": "ok"
+  },
+  {
+   "address": "0x18001f010",
+   "name": "SMAEqsPmeDampMultTaskManager::Initialize",
+   "status": "ok"
+  },
+  {
+   "address": "0x18001f520",
+   "name": "SMAEqsPmeDampMultTaskManager::IsGpuThread",
+   "status": "ok"
+  },
+  {
+   "address": "0x18001f550",
+   "name": "SMAEqsPmeDampMultTaskManager::NextTask",
+   "status": "ok"
+  },
+  {
+   "address": "0x18008bd40",
+   "name": "SMAEqsPmeTransMultTaskManager::SMAEqsPmeTransMultTaskManager",
+   "status": "ok"
+  },
+  {
+   "address": "0x18008be10",
+   "name": "SMAEqsPmeTransMultTaskManager::GrabTaskFromCpuQueue",
+   "status": "ok"
+  },
+  {
+   "address": "0x18008be90",
+   "name": "SMAEqsPmeTransMultTaskManager::GrabTaskFromGpuQueue",
+   "status": "ok"
+  },
+  {
+   "address": "0x18008bf10",
+   "name": "SMAEqsPmeTransMultTaskManager::Initialize",
+   "status": "ok"
+  },
+  {
+   "address": "0x18008c1b0",
+   "name": "SMAEqsPmeTransMultTaskManager::NextTask",
+   "status": "ok"
+  }
+ ]
+}

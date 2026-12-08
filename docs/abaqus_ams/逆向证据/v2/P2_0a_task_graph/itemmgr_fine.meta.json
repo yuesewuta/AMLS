@@ -1,0 +1,82 @@
+{
+ "evidence_id": "ev_c653d865a718da8429f270487bef3e27a234044e8758100eeba1ecd8edbc059f",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x18002a650",
+   "0x18002e850",
+   "0x18002eec0",
+   "0x18002e630",
+   "0x18002e6e0",
+   "0x18002e740",
+   "0x18002e770",
+   "0x18002edf0",
+   "0x18002ee10",
+   "0x18002f190",
+   "0x18002f1e0",
+   "0x18002e2b0"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x18002a650",
+   "name": "SMAEqsPmeItemManagerFine::SMAEqsPmeItemManagerFine",
+   "status": "ok"
+  },
+  {
+   "address": "0x18002e850",
+   "name": "SMAEqsPmeItemManagerFine::Init",
+   "status": "ok"
+  },
+  {
+   "address": "0x18002eec0",
+   "name": "SMAEqsPmeItemManagerFine::NextItem",
+   "status": "ok"
+  },
+  {
+   "address": "0x18002e630",
+   "name": "SMAEqsPmeItemManagerFine::GrabItemFromActiveQueue",
+   "status": "ok"
+  },
+  {
+   "address": "0x18002e6e0",
+   "name": "SMAEqsPmeItemManagerFine::GrabItemFromLeaves",
+   "status": "ok"
+  },
+  {
+   "address": "0x18002e740",
+   "name": "SMAEqsPmeItemManagerFine::GrabItemFromParentQueue",
+   "status": "ok"
+  },
+  {
+   "address": "0x18002e770",
+   "name": "SMAEqsPmeItemManagerFine::GrabItemTaskFromActiveGpuQueue",
+   "status": "ok"
+  },
+  {
+   "address": "0x18002edf0",
+   "name": "SMAEqsPmeItemManagerFine::IsGpuThread",
+   "status": "ok"
+  },
+  {
+   "address": "0x18002ee10",
+   "name": "SMAEqsPmeItemManagerFine::IsMagmaThread",
+   "status": "ok"
+  },
+  {
+   "address": "0x18002f190",
+   "name": "SMAEqsPmeItemManagerFine::SendSignal",
+   "status": "ok"
+  },
+  {
+   "address": "0x18002f1e0",
+   "name": "SMAEqsPmeItemManagerFine::WaitForSignal",
+   "status": "ok"
+  },
+  {
+   "address": "0x18002e2b0",
+   "name": "SMAEqsPmeItemManagerFine::~SMAEqsPmeItemManagerFine",
+   "status": "ok"
+  }
+ ]
+}

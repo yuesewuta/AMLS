@@ -1,0 +1,4 @@
+[+0.3s] ok   solve_eigen_problem_c (procedure_pseudo_code) 0.3s 178B + solve_eigen_problem_c.c + solve_eigen_problem_c.meta.json
+[+0.3s] ok   children_array_c (procedure_pseudo_code) 0.0s 178B + children_array_c.c + children_array_c.meta.json
+[+0.3s] ok   children_map_c (procedure_pseudo_code) 0.0s 178B + children_map_c.c + children_map_c.meta.json
+[+0.4s] ok   symfac_ctor_c (procedure_pseudo_code) 0.1s 178B + symfac_ctor_c.c + symfac_ctor_c.meta.json

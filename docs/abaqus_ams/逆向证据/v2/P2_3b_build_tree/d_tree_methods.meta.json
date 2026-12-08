@@ -1,0 +1,58 @@
+{
+ "evidence_id": "ev_999adc4ef476c7776dc57429fcd2187872d8721fe98b571c0f7c1d349c8ad409",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x183815a70",
+   "0x183815c40",
+   "0x183815d00",
+   "0x183815d10",
+   "0x183815d30",
+   "0x183815d60",
+   "0x183816600",
+   "0x1837fb420"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x183815a70",
+   "name": "SMAFsmSubstructureTreeIterator::~SMAFsmSubstructureTreeIterator",
+   "status": "ok"
+  },
+  {
+   "address": "0x183815c40",
+   "name": "SMAFsmSubstructureTreeIterator::CurrentItem",
+   "status": "ok"
+  },
+  {
+   "address": "0x183815d00",
+   "name": "SMAFsmSubstructureTreeIterator::First",
+   "status": "ok"
+  },
+  {
+   "address": "0x183815d10",
+   "name": "SMAFsmSubstructureTreeIterator::IsDone",
+   "status": "ok"
+  },
+  {
+   "address": "0x183815d30",
+   "name": "SMAFsmSubstructureTreeIterator::Next",
+   "status": "ok"
+  },
+  {
+   "address": "0x183815d60",
+   "name": "SMAFsmSubstructureTree::NoTree",
+   "status": "ok"
+  },
+  {
+   "address": "0x183816600",
+   "name": "SMAFsmSubstructureTreeIterator::Size",
+   "status": "ok"
+  },
+  {
+   "address": "0x1837fb420",
+   "name": "SMABasTreeIteratorGeneric::Next",
+   "status": "ok"
+  }
+ ]
+}

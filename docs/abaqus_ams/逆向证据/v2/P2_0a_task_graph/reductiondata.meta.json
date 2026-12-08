@@ -1,0 +1,22 @@
+{
+ "evidence_id": "ev_374adec67dcb87ab5141021fd3514d9eaa2d85de387d836c28706bc226838c97",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x180099630",
+   "0x18009a9e0"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x180099630",
+   "name": "pme_AmsDataHeavy::CreateAmsReductionData",
+   "status": "ok"
+  },
+  {
+   "address": "0x18009a9e0",
+   "name": "pme_AmsDataHeavy::DeleteAmsReductionData",
+   "status": "ok"
+  }
+ ]
+}

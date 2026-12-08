@@ -1,0 +1,4 @@
+[
+ {"name":"s_maxsub_pme","tool":"search_strings","args":{"pattern":"MAXIMUM SIZE OF A SUBSTRUCTURE","mode":"literal"}},
+ {"name":"s_maxsub_pme2","tool":"search_strings","args":{"pattern":"SUBSTRUCTURE","mode":"regex"}}
+]

@@ -6,6 +6,7 @@
   python pdf_page.py text   <pdf> <页码> [页码...] [-o out.txt]     # 文本层（1 基页码）
   python pdf_page.py render <pdf> <页码> <out.png> [--dpi 150] [--clip x0,y0,x1,y1]
       # 渲染整页或局部；clip 用页面宽高的比例（0~1），例如左半栏 --clip 0,0,0.5,1
+      # 输出路径也可以用 -o 给出
 Read 工具可直接读渲染出的 PNG，用来核对公式与表格。
 """
 
@@ -42,13 +43,17 @@ def main():
         return
     page = doc[pages[0] - 1]
     rect = page.rect
+    # render 的输出路径：位置参数里第一个非页码项，或 -o
+    out = a.output or next((v for v in a.rest if not v.isdigit()), None)
+    if not out:
+        ap.error("render needs an output path (positional or -o)")
     clip = None
     if a.clip:
         x0, y0, x1, y1 = (float(v) for v in a.clip.split(","))
         clip = pymupdf.Rect(rect.width * x0, rect.height * y0, rect.width * x1, rect.height * y1)
     pix = page.get_pixmap(dpi=a.dpi, clip=clip)
-    pix.save(a.output)
-    print(f"{a.output}: {pix.width}x{pix.height} (page {pages[0]}, dpi {a.dpi})")
+    pix.save(out)
+    print(f"{out}: {pix.width}x{pix.height} (page {pages[0]}, dpi {a.dpi})")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,9 @@
+[
+  {"name":"apply_classic_c","tool":"procedure_pseudo_code","args":{"procedure":"0x180098980"}},
+  {"name":"caller_97f10_c","tool":"procedure_pseudo_code","args":{"procedure":"0x180097f10"}},
+  {"name":"caller_97f10_name","tool":"resolve_containing_procedure","args":{"address":"0x180097f10"}},
+  {"name":"const_enh_block","tool":"read_bytes","args":{"address":"0x18016ba30","length":16}},
+  {"name":"env_strings","tool":"read_bytes","args":{"address":"0x18016b8d0","length":80}},
+  {"name":"find_substr_cutoff_ev_c","tool":"procedure_pseudo_code","args":{"procedure":"0x18007d3a0"}},
+  {"name":"find_substr_cutoff_callers","tool":"procedure_callers","args":{"procedure":"0x18007d3a0"}}
+]

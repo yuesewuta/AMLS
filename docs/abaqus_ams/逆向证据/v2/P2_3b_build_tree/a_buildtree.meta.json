@@ -1,0 +1,7 @@
+{
+ "evidence_id": "ev_bc3761cb3cb76e08957d84067bbaeb4d26c16a18eed177b384bfa397fca945a5",
+ "operation": "procedure_assembly",
+ "parameters": {
+  "procedure": "0x1839a03b0"
+ }
+}

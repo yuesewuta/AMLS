@@ -1,0 +1,8 @@
+[
+ {"name":"s_titer_broad","tool":"search_procedures","args":{"pattern":"TreeIteratorGeneric","mode":"regex"}},
+ {"name":"s_treenode_broad","tool":"search_procedures","args":{"pattern":"SMABasTreeNode","mode":"regex"}},
+ {"name":"r_bt_caller","tool":"resolve_containing_procedure","args":{"address":"0x183829320"}},
+ {"name":"r_ar_caller","tool":"resolve_containing_procedure","args":{"address":"0x183828fc6"}},
+ {"name":"r_it2_caller","tool":"resolve_containing_procedure","args":{"address":"0x18382b45f"}},
+ {"name":"r_it1_caller","tool":"resolve_containing_procedure","args":{"address":"0x1838167fc"}}
+]

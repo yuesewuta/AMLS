@@ -1,0 +1,7 @@
+[
+ {"name":"pamsdriver","tool":"procedure_pseudo_code","args":{"procedure":"0x183999270"}},
+ {"name":"pamsdriver_callees","tool":"procedure_callees","args":{"procedure":"0x183999270"}},
+ {"name":"str_maxsubsize","tool":"search_strings","args":{"pattern":"MAXIMUM SIZE","mode":"regex"}},
+ {"name":"printinfo_proc","tool":"search_procedures","args":{"pattern":"std_AmsPrintInfo","mode":"literal"}},
+ {"name":"pamsdriver_callers","tool":"procedure_callers","args":{"procedure":"0x183999270"}}
+]

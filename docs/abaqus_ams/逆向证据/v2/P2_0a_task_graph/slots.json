@@ -1,0 +1,272 @@
+{
+ "1": {
+  "cls": "SMAEqsPmeKCliqueTask",
+  "countdown": "param_8",
+  "numhits": "(iVar2 * param_4) / 2"
+ },
+ "2": {
+  "cls": "SMAEqsPmeMCliqueTask",
+  "countdown": "param_8",
+  "numhits": "(iVar2 * param_4) / 2"
+ },
+ "3": {
+  "cls": "SMAEqsPmeKFactorTask",
+  "countdown": "1",
+  "numhits": "iVar2 / 2"
+ },
+ "4": {
+  "cls": "SMAEqsPmeSturmFactorTask",
+  "countdown": "2",
+  "numhits": "iVar2 / 2"
+ },
+ "5": {
+  "cls": "SMAEqsPmeSturmCheckTask",
+  "countdown": "2",
+  "numhits": "1"
+ },
+ "6": {
+  "cls": "SMAEqsPmeModeCheckTask",
+  "countdown": "param_8 + 1",
+  "numhits": "1"
+ },
+ "7": {
+  "cls": "SMAEqsPmeKShFactorTask",
+  "countdown": "1",
+  "numhits": "iVar2 / 2"
+ },
+ "8": {
+  "cls": "SMAEqsPmeSubstrSygstTask",
+  "countdown": "4",
+  "numhits": "iVar2 / 2"
+ },
+ "9": {
+  "cls": "SMAEqsPmeSubstrSytrdTask",
+  "countdown": "1",
+  "numhits": "1"
+ },
+ "10": {
+  "cls": "SMAEqsPmeSubstrStevTask",
+  "countdown": "param_8 + 1",
+  "numhits": "1"
+ },
+ "11": {
+  "cls": "SMAEqsPmeSubstrOrmtrTask",
+  "countdown": "1",
+  "numhits": "0"
+ },
+ "12": {
+  "cls": "SMAEqsPmeSubstrTrsmTask",
+  "countdown": "1",
+  "numhits": "0"
+ },
+ "13": {
+  "cls": "SMAEqsPmeSubstrExtraTask",
+  "countdown": "3",
+  "numhits": "1"
+ },
+ "14": {
+  "cls": "SMAEqsPmeSubstrCleanTask",
+  "countdown": "6",
+  "numhits": "1"
+ },
+ "15": {
+  "cls": "SMAEqsPmeKUpdExtTask",
+  "countdown": "1",
+  "numhits": "param_5"
+ },
+ "16": {
+  "cls": "SMAEqsPmeKBwdPsiTask",
+  "countdown": "1",
+  "numhits": "param_5"
+ },
+ "17": {
+  "cls": "SMAEqsPmeMUpdExtTask",
+  "countdown": "2",
+  "numhits": "param_4 * param_5"
+ },
+ "18": {
+  "cls": "SMAEqsPmeSDCliqueTask",
+  "countdown": "param_8",
+  "numhits": "iVar2"
+ },
+ "19": {
+  "cls": "SMAEqsPmeSDCliqueRedTask",
+  "countdown": "2",
+  "numhits": "0"
+ },
+ "20": {
+  "cls": "SMAEqsPmeSDUpdExtTask",
+  "countdown": "2",
+  "numhits": "iVar2"
+ },
+ "21": {
+  "cls": "SMAEqsPmeVDCliqueTask",
+  "countdown": "param_8",
+  "numhits": "iVar2"
+ },
+ "22": {
+  "cls": "SMAEqsPmeVDCliqueRedTask",
+  "countdown": "2",
+  "numhits": "0"
+ },
+ "23": {
+  "cls": "SMAEqsPmeVDUpdExtTask",
+  "countdown": "2",
+  "numhits": "iVar2"
+ },
+ "24": {
+  "cls": "SMAEqsPmeRhsCliqueTask",
+  "countdown": "param_8",
+  "numhits": "param_4 * param_6"
+ },
+ "25": {
+  "cls": "SMAEqsPmeRhsSolCliqueTask",
+  "countdown": "param_8",
+  "numhits": "param_4 * param_7"
+ },
+ "26": {
+  "cls": "SMAEqsPmeRhsFwdBwdTask",
+  "countdown": "2",
+  "numhits": "param_7"
+ },
+ "27": {
+  "cls": "SMAEqsPmeKStackExtTask",
+  "countdown": "1",
+  "numhits": "((param_5 + 1) * param_5) / 2"
+ },
+ "28": {
+  "cls": "SMAEqsPmeMStackExtTask",
+  "countdown": "1",
+  "numhits": "((param_5 + 1) * param_5) / 2"
+ },
+ "29": {
+  "cls": "SMAEqsPmeSDStackExtTask",
+  "countdown": "1",
+  "numhits": "iVar3"
+ },
+ "30": {
+  "cls": "SMAEqsPmeVDStackExtTask",
+  "countdown": "1",
+  "numhits": "iVar2"
+ },
+ "31": {
+  "cls": "SMAEqsPmeRhsStackTask",
+  "countdown": "2",
+  "numhits": "param_5 * param_6"
+ },
+ "32": {
+  "cls": "SMAEqsPmeRhsSolStackTask",
+  "countdown": "2",
+  "numhits": "param_5 * param_7"
+ },
+ "33": {
+  "cls": "SMAEqsPmeMFwdRedTask",
+  "countdown": "2",
+  "numhits": "0"
+ },
+ "34": {
+  "cls": "SMAEqsPmeSDFwdRedTask",
+  "countdown": "2",
+  "numhits": "0"
+ },
+ "35": {
+  "cls": "SMAEqsPmeVDFwdRedTask",
+  "countdown": "2",
+  "numhits": "0"
+ },
+ "36": {
+  "cls": "SMAEqsPmeMBwdUpdOnlyTask",
+  "countdown": "param_8 * 2 + 2",
+  "numhits": "0"
+ },
+ "37": {
+  "cls": "SMAEqsPmeMBwdUpdFwdTask",
+  "countdown": "iVar2 + 3",
+  "numhits": "0"
+ },
+ "38": {
+  "cls": "SMAEqsPmeSDBwdUpdOnlyTask",
+  "countdown": "iVar2 + 2",
+  "numhits": "0"
+ },
+ "39": {
+  "cls": "SMAEqsPmeSDBwdUpdFwdTask",
+  "countdown": "iVar2 + 3",
+  "numhits": "0"
+ },
+ "40": {
+  "cls": "SMAEqsPmeVDBwdUpdOnlyTask",
+  "countdown": "iVar2 + 2",
+  "numhits": "0"
+ },
+ "41": {
+  "cls": "SMAEqsPmeVDBwdUpdFwdTask",
+  "countdown": "iVar2 + 3",
+  "numhits": "0"
+ },
+ "42": {
+  "cls": "SMAEqsPmeMBwdRedTask",
+  "countdown": "iVar2 + 1",
+  "numhits": "0"
+ },
+ "43": {
+  "cls": "SMAEqsPmeMBwdRedLastTask",
+  "countdown": "iVar2 + 1",
+  "numhits": "0"
+ },
+ "44": {
+  "cls": "SMAEqsPmeSDBwdRedTask",
+  "countdown": "iVar2 + 1",
+  "numhits": "0"
+ },
+ "45": {
+  "cls": "SMAEqsPmeSDBwdRedLastTask",
+  "countdown": "iVar2 + 1",
+  "numhits": "0"
+ },
+ "46": {
+  "cls": "SMAEqsPmeVDBwdRedTask",
+  "countdown": "iVar2 + 1",
+  "numhits": "0"
+ },
+ "47": {
+  "cls": "SMAEqsPmeVDBwdRedLastTask",
+  "countdown": "iVar2 + 1",
+  "numhits": "0"
+ },
+ "48": {
+  "cls": "SMAEqsPmeRhsFwdRedTask",
+  "countdown": "2",
+  "numhits": "0"
+ },
+ "49": {
+  "cls": "SMAEqsPmeDestroyAuxTask",
+  "countdown": "0x1a",
+  "numhits": "1"
+ },
+ "50": {
+  "cls": "SMAEqsPmeKCleanUpTask",
+  "countdown": "0xb",
+  "numhits": "1"
+ },
+ "51": {
+  "cls": "SMAEqsPmeMCleanUpTask",
+  "countdown": "0xc",
+  "numhits": "1"
+ },
+ "52": {
+  "cls": "SMAEqsPmeSDCleanUpTask",
+  "countdown": "9",
+  "numhits": "?"
+ },
+ "53": {
+  "cls": "SMAEqsPmeVDCleanUpTask",
+  "countdown": "9",
+  "numhits": "?"
+ },
+ "54": {
+  "cls": "SMAEqsPmePsiCleanUpTask",
+  "countdown": "0xf",
+  "numhits": "1"
+ }
+}

@@ -1,0 +1,148 @@
+{
+ "evidence_id": "ev_f5bf68fe5ef0bf69be79b903b8b7a9732cbe232407ab808150624c1feb323075",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x18002e540",
+   "0x180088520",
+   "0x1800889a0",
+   "0x180088d80",
+   "0x180089010",
+   "0x1800891e0",
+   "0x1800896c0",
+   "0x1800897f0",
+   "0x180089a50",
+   "0x180089a80",
+   "0x18002f1c0",
+   "0x180089ac0",
+   "0x180089140",
+   "0x180089160",
+   "0x1800185f0",
+   "0x180089170",
+   "0x180089190",
+   "0x1800891a0",
+   "0x1800891c0",
+   "0x180089840",
+   "0x180089920",
+   "0x1800897b0",
+   "0x180019f40"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x18002e540",
+   "name": "SMAEqsPmeTaskManager::~SMAEqsPmeTaskManager",
+   "status": "ok"
+  },
+  {
+   "address": "0x180088520",
+   "name": "SMAEqsPmeTaskManager::ActivateGpuTasks",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800889a0",
+   "name": "SMAEqsPmeTaskManager::AdjustTaskNumHits",
+   "status": "ok"
+  },
+  {
+   "address": "0x180088d80",
+   "name": "SMAEqsPmeTaskManager::AllTasksDone",
+   "status": "ok"
+  },
+  {
+   "address": "0x180089010",
+   "name": "SMAEqsPmeTaskManager::GrabCpuTask",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800891e0",
+   "name": "SMAEqsPmeTaskManager::NextTask",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800896c0",
+   "name": "SMAEqsPmeTaskManager::NumHitsforGpuBwdUpdOnlyTask",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800897f0",
+   "name": "SMAEqsPmeTaskManager::ResetEvpFlag",
+   "status": "ok"
+  },
+  {
+   "address": "0x180089a50",
+   "name": "SMAEqsPmeTaskManager::SendSignal",
+   "status": "ok"
+  },
+  {
+   "address": "0x180089a80",
+   "name": "SMAEqsPmeTaskManager::SetEvpFlag",
+   "status": "ok"
+  },
+  {
+   "address": "0x18002f1c0",
+   "name": "SMAEqsPmeTaskManager::SetParentTasks",
+   "status": "ok"
+  },
+  {
+   "address": "0x180089ac0",
+   "name": "SMAEqsPmeTaskManager::SetUpGpuTasks",
+   "status": "ok"
+  },
+  {
+   "address": "0x180089140",
+   "name": "SMAEqsPmeTaskManager::IsGpuThread",
+   "status": "ok"
+  },
+  {
+   "address": "0x180089160",
+   "name": "SMAEqsPmeTaskManager::IsKUpdateTask",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800185f0",
+   "name": "SMAEqsPmeActiveGpuQueue::IsMagmaTask",
+   "status": "ok"
+  },
+  {
+   "address": "0x180089170",
+   "name": "SMAEqsPmeTaskManager::IsStackRelatedTask",
+   "status": "ok"
+  },
+  {
+   "address": "0x180089190",
+   "name": "SMAEqsPmeTaskManager::IsSubstrModeRelatedTask",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800891a0",
+   "name": "SMAEqsPmeTaskManager::IsTreeModeRelatedTask",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800891c0",
+   "name": "SMAEqsPmeTaskManager::IsUpdExtRelatedTask",
+   "status": "ok"
+  },
+  {
+   "address": "0x180089840",
+   "name": "SMAEqsPmeTaskManager::ResetGpuSubstrModeTasks",
+   "status": "ok"
+  },
+  {
+   "address": "0x180089920",
+   "name": "SMAEqsPmeTaskManager::ResetGpuTreeModeTasks",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800897b0",
+   "name": "SMAEqsPmeTaskManager::ParentUnlocked",
+   "status": "ok"
+  },
+  {
+   "address": "0x180019f40",
+   "name": "dmpC_Communicator::GetNumCpus",
+   "status": "ok"
+  }
+ ]
+}

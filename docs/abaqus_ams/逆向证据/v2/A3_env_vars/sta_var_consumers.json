@@ -1,0 +1,429 @@
+[
+ {
+  "var": "ABA_GENERATE_ADAMS_J6",
+  "consumers": [
+   {
+    "addr": "0x1838c14b0",
+    "name": "std_FlexibleBody::Adams",
+    "refs": [
+     "0x1838c152b"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_CHECKRESIDUAL",
+  "consumers": [
+   {
+    "addr": "0x183917770",
+    "name": "std_PamsOperatorManager::GenerateOperators",
+    "refs": [
+     "0x18391807e"
+    ]
+   },
+   {
+    "addr": "0x183999e70",
+    "name": "std_pamsDriver",
+    "refs": [
+     "0x18399b62b",
+     "0x18399d47b"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_CONSTRAINT_DEBUG",
+  "consumers": [
+   {
+    "addr": "0x183917770",
+    "name": "std_PamsOperatorManager::GenerateOperators",
+    "refs": [
+     "0x18391804c"
+    ]
+   },
+   {
+    "addr": "0x183918810",
+    "name": "std_PamsOperatorManager::ProcessConstraints",
+    "refs": [
+     "0x183919bd3"
+    ]
+   },
+   {
+    "addr": "0x18391e5a0",
+    "name": "std_PamsOperatorManager::TransformOperator",
+    "refs": [
+     "0x18391f6d0"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_DAMPING_OPERATORS_EXPORT",
+  "consumers": [
+   {
+    "addr": "0x183999e70",
+    "name": "std_pamsDriver",
+    "refs": [
+     "0x18399c8be"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_ENHANCEDSHIFTVALUE",
+  "consumers": [
+   {
+    "addr": "0x183999c30",
+    "name": "pme_SolverParameters::pme_SolverParameters",
+    "refs": [
+     "0x183999dec",
+     "0x183999dfe"
+    ]
+   },
+   {
+    "addr": "0x183999e70",
+    "name": "std_pamsDriver",
+    "refs": [
+     "0x18399cd18",
+     "0x18399cd2a"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_EXPORT_ACOUSTICRHS",
+  "consumers": [
+   {
+    "addr": "0x183999e70",
+    "name": "std_pamsDriver",
+    "refs": [
+     "0x18399bc76"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_EXPORT_CONDENSEDOPERATORS",
+  "consumers": [
+   {
+    "addr": "0x183999e70",
+    "name": "std_pamsDriver",
+    "refs": [
+     "0x18399e116"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_EXPORT_GLOMODES",
+  "consumers": [
+   {
+    "addr": "0x183999e70",
+    "name": "std_pamsDriver",
+    "refs": [
+     "0x18399e004"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_EXPORT_GLOMODESSIM",
+  "consumers": [
+   {
+    "addr": "0x1839595c0",
+    "name": "std_CopyEigenModesToSim",
+    "refs": [
+     "0x18395a1c4"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_EXPORT_MODALOPERATORS",
+  "consumers": [
+   {
+    "addr": "0x18395d510",
+    "name": "std_amssol",
+    "refs": [
+     "0x183961479",
+     "0x183961696",
+     "0x18396178b",
+     "0x18396188a",
+     "0x183961a7a",
+     "0x183961cb2"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_EXPORT_RESIDUALVECTORS",
+  "consumers": [
+   {
+    "addr": "0x183999e70",
+    "name": "std_pamsDriver",
+    "refs": [
+     "0x18399c17c"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_EXPORT_SOLUTION",
+  "consumers": [
+   {
+    "addr": "0x183700bc0",
+    "name": "esi_AmsTestManager::esi_AmsTestManager",
+    "refs": [
+     "0x183701056"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_EXPORT_SOLVER_DATA",
+  "consumers": [
+   {
+    "addr": "0x183701550",
+    "name": "esi_AmsTestManager::ExportIterations",
+    "refs": [
+     "0x18370155b"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_EXPORT_STATICMODES",
+  "consumers": [
+   {
+    "addr": "0x183999e70",
+    "name": "std_pamsDriver",
+    "refs": [
+     "0x18399e166"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_FULL_RETAINED",
+  "consumers": [
+   {
+    "addr": "0x183918810",
+    "name": "std_PamsOperatorManager::ProcessConstraints",
+    "refs": [
+     "0x1839188ac"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_GLOBALSHIFT",
+  "consumers": [
+   {
+    "addr": "0x183999e70",
+    "name": "std_pamsDriver",
+    "refs": [
+     "0x18399c5d0",
+     "0x18399c5e2"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_LAST_CUTOFF",
+  "consumers": [
+   {
+    "addr": "0x183999e70",
+    "name": "std_pamsDriver",
+    "refs": [
+     "0x18399c62b",
+     "0x18399c63d"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_NODUMP",
+  "consumers": [
+   {
+    "addr": "0x183917770",
+    "name": "std_PamsOperatorManager::GenerateOperators",
+    "refs": [
+     "0x1839177b2"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_NOSUBSTRUCTUREGENERATE",
+  "consumers": [
+   {
+    "addr": "0x18395d510",
+    "name": "std_amssol",
+    "refs": [
+     "0x18395db35"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_NUMGPUS",
+  "consumers": [
+   {
+    "addr": "0x183999e70",
+    "name": "std_pamsDriver",
+    "refs": [
+     "0x18399ca98",
+     "0x18399caaa"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_OPERATORS_EXPORT",
+  "consumers": [
+   {
+    "addr": "0x183700580",
+    "name": "FUN_183700580",
+    "refs": [
+     "0x183700584"
+    ]
+   },
+   {
+    "addr": "0x183999e70",
+    "name": "std_pamsDriver",
+    "refs": [
+     "0x18399c6ad"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_ORTHOGONALITY_CHECK",
+  "consumers": [
+   {
+    "addr": "0x183918810",
+    "name": "std_PamsOperatorManager::ProcessConstraints",
+    "refs": [
+     "0x1839190f3",
+     "0x1839193d8",
+     "0x18391946b"
+    ]
+   },
+   {
+    "addr": "0x183999e70",
+    "name": "std_pamsDriver",
+    "refs": [
+     "0x18399c783",
+     "0x18399e5d0"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_PRINT_RESIDUAL_NODES",
+  "consumers": [
+   {
+    "addr": "0x18395b9d0",
+    "name": "std_SetSelectiveRecoveryAndResidualVectorDofs",
+    "refs": [
+     "0x18395c0e5"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_SINGULARACOUSTICMODESSHIFT",
+  "consumers": [
+   {
+    "addr": "0x183918810",
+    "name": "std_PamsOperatorManager::ProcessConstraints",
+    "refs": [
+     "0x1839192e9",
+     "0x1839192fb"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_SKIP_CONSTRAINT",
+  "consumers": [
+   {
+    "addr": "0x183918810",
+    "name": "std_PamsOperatorManager::ProcessConstraints",
+    "refs": [
+     "0x183918fa1"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_SOLUTIONRHS_EXPORT",
+  "consumers": [
+   {
+    "addr": "0x183999e70",
+    "name": "std_pamsDriver",
+    "refs": [
+     "0x18399afe7",
+     "0x18399b403",
+     "0x18399d248",
+     "0x18399d95b"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_PAMS_SOLVER_TEST",
+  "consumers": [
+   {
+    "addr": "0x183700bc0",
+    "name": "esi_AmsTestManager::esi_AmsTestManager",
+    "refs": [
+     "0x183700c9b"
+    ]
+   },
+   {
+    "addr": "0x183999e70",
+    "name": "std_pamsDriver",
+    "refs": [
+     "0x18399c9e6"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_SUBSTRUCTUREBWDPATH_ALL",
+  "consumers": [
+   {
+    "addr": "0x183934290",
+    "name": "std_SubGenSolver::BackwardPass",
+    "refs": [
+     "0x1839342b7"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABA_SUBSTRUCTUREBWDPATH_THIRD",
+  "consumers": [
+   {
+    "addr": "0x183934290",
+    "name": "std_SubGenSolver::BackwardPass",
+    "refs": [
+     "0x183934332"
+    ]
+   }
+  ]
+ },
+ {
+  "var": "ABQ_AMS_RESIDUAL_MODE",
+  "consumers": [
+   {
+    "addr": "0x18395b9d0",
+    "name": "std_SetSelectiveRecoveryAndResidualVectorDofs",
+    "refs": [
+     "0x18395c017"
+    ]
+   }
+  ]
+ }
+]

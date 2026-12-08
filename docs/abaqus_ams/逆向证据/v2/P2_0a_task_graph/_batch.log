@@ -1,0 +1,2 @@
+[+0.0s] ok   timerstart (batch_decompile) 0.0s 411B + timerstart.c + timerstart.meta.json
+[+0.2s] ok   kclique (batch_decompile) 0.1s 551B + kclique.c + kclique.meta.json

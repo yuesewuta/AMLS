@@ -1,0 +1,5 @@
+[
+ {"name":"r_x1","tool":"resolve_containing_procedure","args":{"address":"0x18399ac33"}},
+ {"name":"r_x2","tool":"resolve_containing_procedure","args":{"address":"0x183ca0c48"}},
+ {"name":"d_asmadj_genorder","tool":"batch_decompile","args":{"addresses":["0x18390e750","0x18390d5e0"]}}
+]

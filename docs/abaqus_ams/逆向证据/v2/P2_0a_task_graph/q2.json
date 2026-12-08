@@ -1,0 +1,5 @@
+[
+ {"name":"itemmgr_fine","tool":"batch_decompile","args":{"addresses":["0x1802a650","0x1802e850","0x1802eec0","0x1802e630","0x1802e6e0","0x1802e740","0x1802e770","0x1802edf0","0x1802ee10","0x1802f190","0x1802f1e0","0x1802e2b0"]}},
+ {"name":"itemmgr_wide","tool":"batch_decompile","args":{"addresses":["0x180a8770","0x18031600","0x180319b0","0x18031440","0x1802e630","0x18030e80"]}},
+ {"name":"reductiondata","tool":"batch_decompile","args":{"addresses":["0x18099630","0x1809a9e0"]}}
+]

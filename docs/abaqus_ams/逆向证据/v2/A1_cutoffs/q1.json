@@ -1,0 +1,8 @@
+[
+  {"name":"apply_classic_c","tool":"procedure_pseudo_code","args":{"procedure":"0x180098980"}},
+  {"name":"apply_enhanced_c","tool":"procedure_pseudo_code","args":{"procedure":"0x180098f40"}},
+  {"name":"apply_classic_asm","tool":"procedure_assembly","args":{"procedure":"0x180098980"}},
+  {"name":"apply_enhanced_asm","tool":"procedure_assembly","args":{"procedure":"0x180098f40"}},
+  {"name":"classic_callers","tool":"procedure_callers","args":{"procedure":"0x180098980"}},
+  {"name":"enhanced_callers","tool":"procedure_callers","args":{"procedure":"0x180098f40"}}
+]

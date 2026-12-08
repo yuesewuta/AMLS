@@ -1,0 +1,5 @@
+[+0.0s] ok   p6_const_m1 (read_bytes) 0.0s 3635B
+[+0.0s] ok   p6_const_p1 (read_bytes) 0.0s 3635B
+[+0.0s] ok   p6_strings_blocks (search_strings) 0.0s 5344B
+[+0.0s] ok   p6_strings_kclique (search_strings) 0.0s 3888B
+[+0.0s] ok   p6_strings_maxsub (search_strings) 0.0s 4186B

@@ -1,0 +1,6 @@
+[
+ {"name":"x_buildtree_callers","tool":"xrefs","args":{"address":"0x1839a03b0"}},
+ {"name":"x_subuse_bt","tool":"xrefs","args":{"address":"0x183829290"}},
+ {"name":"s_asmadj","tool":"search_procedures","args":{"pattern":"GetAssemblyAdjacency","mode":"regex"}},
+ {"name":"s_genorder","tool":"search_procedures","args":{"pattern":"std_OrderingHandler::GenerateOrder","mode":"literal"}}
+]

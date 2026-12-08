@@ -1,0 +1,3 @@
+[+0.6s] ok   P1_tree_params (batch_decompile) 0.6s 1208B + P1_tree_params.c + P1_tree_params.meta.json
+[+3.4s] ok   P2_recovery_export (batch_decompile) 2.8s 2877B + P2_recovery_export.c + P2_recovery_export.meta.json
+[+7.6s] ok   P3_misc (batch_decompile) 4.3s 1412B + P3_misc.c + P3_misc.meta.json

@@ -1,0 +1,3 @@
+[+0.0s] ok   asm_collapse2 (procedure_assembly) 0.0s 175B + asm_collapse2.asm + asm_collapse2.meta.json
+[+0.0s] ok   asm_cfsn (procedure_assembly) 0.0s 175B + asm_cfsn.asm + asm_cfsn.meta.json
+[+0.1s] ok   decomp_redexec (procedure_pseudo_code) 0.1s 178B + decomp_redexec.c + decomp_redexec.meta.json

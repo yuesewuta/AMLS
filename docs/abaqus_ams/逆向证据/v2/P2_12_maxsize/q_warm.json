@@ -1,0 +1,5 @@
+[
+ {"name":"s1_maxsize_str","tool":"search_strings","args":{"pattern":"MAXIMUM SIZE","mode":"literal"}},
+ {"name":"s2_substr_str","tool":"search_strings","args":{"pattern":"SUBSTRUCTURE","mode":"literal"}},
+ {"name":"s3_pams_procs","tool":"search_procedures","args":{"pattern":"pams|Pams|PAMS","mode":"regex"}}
+]

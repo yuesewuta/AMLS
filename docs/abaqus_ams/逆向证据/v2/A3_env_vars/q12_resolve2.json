@@ -1,0 +1,4 @@
+[
+ {"name":"res_nulltol_c","tool":"resolve_containing_procedure","args":{"address":"0x18012da4f"}},
+ {"name":"res_rb_c","tool":"resolve_containing_procedure","args":{"address":"0x18011f886"}}
+]

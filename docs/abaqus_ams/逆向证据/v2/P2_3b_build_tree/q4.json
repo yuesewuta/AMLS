@@ -1,0 +1,4 @@
+[
+ {"name":"s_subuse","tool":"search_procedures","args":{"pattern":"SMAStaSubUseManager","mode":"regex"}},
+ {"name":"d_subuse","tool":"batch_decompile","args":{"addresses":["0x183829290","0x183828d40","0x18382b3e0"]}}
+]

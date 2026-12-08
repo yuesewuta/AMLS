@@ -1,0 +1,5 @@
+[
+ {"name":"asm_collapse2","tool":"procedure_assembly","args":{"procedure":"0x180143300"}},
+ {"name":"asm_cfsn","tool":"procedure_assembly","args":{"procedure":"0x1801444c0"}},
+ {"name":"decomp_redexec","tool":"procedure_pseudo_code","args":{"procedure":"0x1800a7390"}}
+]

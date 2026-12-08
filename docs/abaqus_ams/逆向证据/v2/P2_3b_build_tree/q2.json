@@ -1,0 +1,9 @@
+[
+ {"name":"s_max_regex","tool":"search_strings","args":{"pattern":"MAXIMUM SIZE","mode":"regex"}},
+ {"name":"s_sub_size_regex","tool":"search_strings","args":{"pattern":"SIZE OF A SUBSTRUCTURE","mode":"regex"}},
+ {"name":"s_basgen","tool":"search_procedures","args":{"pattern":"SMABasTreeIteratorGeneric@@","mode":"regex"}},
+ {"name":"x_buildtree_thunk","tool":"xrefs","args":{"address":"0x1839ca822"}},
+ {"name":"x_addroot_thunk","tool":"xrefs","args":{"address":"0x1839ca81c"}},
+ {"name":"x_iterctor_thunk","tool":"xrefs","args":{"address":"0x1839ca77a"}},
+ {"name":"d_tree_methods","tool":"batch_decompile","args":{"addresses":["0x183815a70","0x183815c40","0x183815d00","0x183815d10","0x183815d30","0x183815d60","0x183816600","0x1837fb420"]}}
+]

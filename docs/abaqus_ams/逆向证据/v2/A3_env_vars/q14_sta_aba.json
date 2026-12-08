@@ -1,0 +1,3 @@
+[
+ {"name":"sta_str_aba_all","tool":"search_strings","args":{"pattern":"ABA_","mode":"literal"}}
+]

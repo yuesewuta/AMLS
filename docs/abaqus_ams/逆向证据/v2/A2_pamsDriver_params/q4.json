@@ -1,0 +1,8 @@
+[
+ {"name":"pdrv_asm","tool":"procedure_assembly","args":{"procedure":"0x183999e70"}},
+ {"name":"printinfo_dc","tool":"procedure_pseudo_code","args":{"procedure":"0x1838aae70"}},
+ {"name":"caller_dc","tool":"procedure_pseudo_code","args":{"procedure":"0x18395d510"}},
+ {"name":"enforce_search","tool":"search_procedures","args":{"pattern":"std_EnforceSpecialDofsToLast","mode":"literal"}},
+ {"name":"str_acouRange","tool":"search_strings","args":{"pattern":"ACOUSTIC RANGE","mode":"regex"}},
+ {"name":"str_sizeof","tool":"search_strings","args":{"pattern":"SIZE OF A","mode":"regex"}}
+]

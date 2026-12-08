@@ -1,0 +1,7 @@
+[
+ {"name":"pdrv_fresh","tool":"procedure_pseudo_code","args":{"procedure":"0x183999e70"}},
+ {"name":"pdrv_callees","tool":"procedure_callees","args":{"procedure":"0x183999e70"}},
+ {"name":"pdrv_callers","tool":"procedure_callers","args":{"procedure":"0x183999e70"}},
+ {"name":"str_substructure","tool":"search_strings","args":{"pattern":"SUBSTRUCTURE {0,3}$","mode":"regex"}},
+ {"name":"str_maxsize2","tool":"search_strings","args":{"pattern":"MAXIMUM SIZE OF","mode":"literal"}}
+]

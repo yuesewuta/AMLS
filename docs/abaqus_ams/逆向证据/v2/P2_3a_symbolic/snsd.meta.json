@@ -1,0 +1,34 @@
+{
+ "evidence_id": "ev_2c16cc48ee65ba2a69e2515bbe0503c1cde126d09096e47035dc017346e7aa49",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x180140740",
+   "0x180140bb0",
+   "0x180142740",
+   "0x180142750"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x180140740",
+   "name": "pme_SuperNodeSparseData::pme_SuperNodeSparseData",
+   "status": "ok"
+  },
+  {
+   "address": "0x180140bb0",
+   "name": "pme_SuperNodeSparseData::AllocateBlocks",
+   "status": "ok"
+  },
+  {
+   "address": "0x180142740",
+   "name": "pme_SuperNodeSparseData::Blk",
+   "status": "ok"
+  },
+  {
+   "address": "0x180142750",
+   "name": "pme_SuperNodeSparseData::Off",
+   "status": "ok"
+  }
+ ]
+}

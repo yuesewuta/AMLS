@@ -1,0 +1,14 @@
+[
+ {"name":"adj_funcs","tool":"batch_decompile","args":{"addresses":["0x180094920","0x180094b10","0x180094c60","0x180094eb0","0x180094f60","0x180095070","0x18013f5d0","0x180138010"]}},
+ {"name":"snsd","tool":"batch_decompile","args":{"addresses":["0x180140740","0x180140bb0","0x180142740","0x180142750"]}},
+ {"name":"symbf_acc","tool":"batch_decompile","args":{"addresses":["0x1800045790","0x180002f160","0x1800033650","0x1800033cd0","0x1800034b50"]}},
+ {"name":"fsb","tool":"batch_decompile","args":{"addresses":["0x1800e6dc0","0x1800e7180","0x1800e7100","0x1800e7460","0x1800e7750","0x1800e7a10"]}},
+ {"name":"asm_amsctor","tool":"procedure_assembly","args":{"procedure":"0x1800a9150"}},
+ {"name":"asm_symbctor","tool":"procedure_assembly","args":{"procedure":"0x180142a90"}},
+ {"name":"callers_dump","tool":"procedure_callers","args":{"procedure":"0x1800aa670"}},
+ {"name":"callers_amsctor","tool":"procedure_callers","args":{"procedure":"0x1800a9150"}},
+ {"name":"callers_trim1","tool":"procedure_callers","args":{"procedure":"0x180147bd0"}},
+ {"name":"callers_trim2","tool":"procedure_callers","args":{"procedure":"0x180148070"}},
+ {"name":"callers_symbctor","tool":"procedure_callers","args":{"procedure":"0x180142a90"}},
+ {"name":"callers_printstat","tool":"procedure_callers","args":{"procedure":"0x180156920"}}
+]

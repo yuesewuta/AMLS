@@ -1,0 +1,1 @@
+[{"name": "timerstart", "tool": "batch_decompile", "args": {"addresses": ["0x18009ae70", "0x18009af00"]}}, {"name": "kclique", "tool": "batch_decompile", "args": {"addresses": ["0x18002a810", "0x180033960", "0x180033d00"]}}]

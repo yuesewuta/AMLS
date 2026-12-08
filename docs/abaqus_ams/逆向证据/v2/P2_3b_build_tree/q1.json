@@ -1,0 +1,10 @@
+[
+ {"name":"s_buildtree","tool":"search_procedures","args":{"pattern":"^std_BuildTreeAfterMetis$","mode":"regex"}},
+ {"name":"s_fsm_tree","tool":"search_procedures","args":{"pattern":"SMAFsmSubstructureTree","mode":"regex"}},
+ {"name":"s_bas_treeiter","tool":"search_procedures","args":{"pattern":"SMABasTreeIteratorGeneric","mode":"regex"}},
+ {"name":"s_treenode","tool":"search_procedures","args":{"pattern":"SMABasTreeNodeGeneric","mode":"regex"}},
+ {"name":"s_nodenumbers","tool":"search_procedures","args":{"pattern":"NodeNumbers","mode":"regex"}},
+ {"name":"s_maxsub_str","tool":"search_strings","args":{"pattern":"MAXIMUM SIZE OF A SUBSTRUCTURE","mode":"literal"}},
+ {"name":"c_buildtree","tool":"batch_decompile","args":{"addresses":["0x1839a03b0"]}},
+ {"name":"a_buildtree","tool":"procedure_assembly","args":{"procedure":"0x1839a03b0"}}
+]

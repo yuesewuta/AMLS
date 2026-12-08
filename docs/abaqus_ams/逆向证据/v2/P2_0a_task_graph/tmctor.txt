@@ -1,0 +1,1159 @@
+FUNCTION: ??0SMAEqsPmeTaskManager@@QEAA@H_N0HHHHHHHHPEBHPEAVSMAEqsPmeActiveQueue@@PEAVSMAEqsPmeActiveGpuQueue@@PEAVSMAEqsPmeDynamicQueue@@AEAVthr_CondVar@@AEAVpme_thrAtomicCounter@@PEBVSMAEqsPmeTaskTree@@PEBVpme_AmsDataLight@@PEBVpme_AmsDataHeavy@@PEAPEAVSMAEqsPmeSMPAuxData@@@Z
+ADDRESS:  18002ba00
+------------------------------------------------------------------
+
+/* public: __cdecl
+   SMAEqsPmeTaskManager::SMAEqsPmeTaskManager(int,bool,bool,int,int,int,int,int,int,int,int,int
+   const * __ptr64,class SMAEqsPmeActiveQueue * __ptr64,class SMAEqsPmeActiveGpuQueue *
+   __ptr64,class SMAEqsPmeDynamicQueue * __ptr64,class thr_CondVar & __ptr64,class
+   pme_thrAtomicCounter & __ptr64,class SMAEqsPmeTaskTree const * __ptr64,class pme_AmsDataLight
+   const * __ptr64,class pme_AmsDataHeavy const * __ptr64,class SMAEqsPmeSMPAuxData * __ptr64 *
+   __ptr64) __ptr64 */
+
+SMAEqsPmeTaskManager * __thiscall
+SMAEqsPmeTaskManager::SMAEqsPmeTaskManager
+          (SMAEqsPmeTaskManager *this,int param_1,bool param_2,bool param_3,int param_4,int param_5,
+          int param_6,int param_7,int param_8,int param_9,int param_10,int param_11,int *param_12,
+          SMAEqsPmeActiveQueue *param_13,SMAEqsPmeActiveGpuQueue *param_14,
+          SMAEqsPmeDynamicQueue *param_15,thr_CondVar *param_16,pme_thrAtomicCounter *param_17,
+          SMAEqsPmeTaskTree *param_18,pme_AmsDataLight *param_19,pme_AmsDataHeavy *param_20,
+          SMAEqsPmeSMPAuxData **param_21)
+
+{
+  undefined1 auVar1 [16];
+  int iVar2;
+  int iVar3;
+  undefined8 *puVar4;
+  undefined8 *puVar5;
+  undefined8 *puVar6;
+  __uint64 _Var7;
+  void *pvVar8;
+  uint uVar9;
+  
+                    /* 0x2ba00  133
+                       ??0SMAEqsPmeTaskManager@@QEAA@H_N0HHHHHHHHPEBHPEAVSMAEqsPmeActiveQueue@@PEAVSMAEqsPmeActiveGpuQueue@@PEAVSMAEqsPmeDynamicQueue@@AEAVthr_CondVar@@AEAVpme_thrAtomicCounter@@PEBVSMAEqsPmeTaskTree@@PEBVpme_AmsDataLight@@PEBVpme_AmsDataHeavy@@PEAPEAVSMAEqsPmeSMPAuxData@@@Z
+                        */
+  *(undefined4 *)this = *(undefined4 *)(param_19 + 0xc);
+  *(undefined4 *)(this + 4) = *(undefined4 *)(param_20 + 0x10c);
+  *(undefined4 *)(this + 8) = *(undefined4 *)(param_20 + 0x110);
+  puVar5 = (undefined8 *)0x0;
+  *(undefined4 *)(this + 0xc) = 0;
+  *(int *)(this + 0x10) = param_1;
+  *(undefined4 *)(this + 0x14) = 1;
+  *(thr_CondVar **)(this + 0x18) = param_16;
+  *(pme_thrAtomicCounter **)(this + 0x20) = param_17;
+  *(int **)(this + 0x28) = param_12;
+  *(SMAEqsPmeActiveQueue **)(this + 0x30) = param_13;
+  *(SMAEqsPmeActiveGpuQueue **)(this + 0x38) = param_14;
+  *(SMAEqsPmeDynamicQueue **)(this + 0x40) = param_15;
+  *(undefined4 *)(this + 0x48) = 0x36;
+  *(undefined4 *)(this + 0x58) = 0;
+  *(undefined8 *)(this + 0x68) = 0;
+  *(SMAEqsPmeTaskTree **)(this + 0x70) = param_18;
+  *(pme_AmsDataLight **)(this + 0x78) = param_19;
+  *(pme_AmsDataHeavy **)(this + 0x80) = param_20;
+  *(undefined8 *)(this + 0x88) = *(undefined8 *)(param_20 + 0x50);
+  puVar4 = (undefined8 *)mem_Malloc(0x1c0);
+  *(undefined8 **)(this + 0x60) = puVar4;
+  *puVar4 = 0;
+  puVar4 = mem_OperatorNewThrow(0x48);
+  iVar2 = param_4 + 1;
+  if (puVar4 != (undefined8 *)0x0) {
+    *puVar4 = SMAEqsPmeBaseTask::vftable;
+    *(int *)(puVar4 + 1) = (iVar2 * param_4) / 2;
+    *(undefined4 *)((longlong)puVar4 + 0xc) = 0;
+    *(int *)(puVar4 + 2) = param_8;
+    *(undefined4 *)((longlong)puVar4 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar4 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar4 + 0x1c) = 0;
+    *(undefined4 *)(puVar4 + 4) = 0;
+    puVar4[5] = 0;
+    puVar4[6] = param_19;
+    puVar4[7] = param_20;
+    puVar4[8] = param_21;
+    *puVar4 = SMAEqsPmeKCliqueTask::vftable;
+    puVar5 = puVar4;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 8) = puVar5;
+  puVar5 = mem_OperatorNewThrow(0x48);
+  if (puVar5 == (undefined8 *)0x0) {
+    puVar5 = (undefined8 *)0x0;
+  }
+  else {
+    *puVar5 = SMAEqsPmeBaseTask::vftable;
+    *(int *)(puVar5 + 1) = (iVar2 * param_4) / 2;
+    *(undefined4 *)((longlong)puVar5 + 0xc) = 0;
+    *(int *)(puVar5 + 2) = param_8;
+    *(undefined4 *)((longlong)puVar5 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar5 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar5 + 0x1c) = 0;
+    *(undefined4 *)(puVar5 + 4) = 0;
+    puVar5[5] = 0;
+    puVar5[6] = param_19;
+    puVar5[7] = param_20;
+    puVar5[8] = param_21;
+    *puVar5 = SMAEqsPmeMCliqueTask::vftable;
+  }
+  iVar2 = iVar2 * param_4;
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x10) = puVar5;
+  puVar5 = mem_OperatorNewThrow(0x48);
+  if (puVar5 == (undefined8 *)0x0) {
+    puVar5 = (undefined8 *)0x0;
+  }
+  else {
+    *puVar5 = SMAEqsPmeBaseTask::vftable;
+    *(int *)(puVar5 + 1) = iVar2 / 2;
+    *(undefined4 *)((longlong)puVar5 + 0xc) = 0;
+    *(undefined4 *)(puVar5 + 2) = 1;
+    *(undefined4 *)((longlong)puVar5 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar5 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar5 + 0x1c) = 0;
+    *(undefined4 *)(puVar5 + 4) = 0;
+    puVar5[5] = 0;
+    puVar5[6] = param_19;
+    puVar5[7] = param_20;
+    puVar5[8] = param_21;
+    *puVar5 = SMAEqsPmeKFactorTask::vftable;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x18) = puVar5;
+  puVar5 = mem_OperatorNewThrow(0x48);
+  if (puVar5 == (undefined8 *)0x0) {
+    puVar5 = (undefined8 *)0x0;
+  }
+  else {
+    *puVar5 = SMAEqsPmeBaseTask::vftable;
+    *(int *)(puVar5 + 1) = iVar2 / 2;
+    *(undefined4 *)((longlong)puVar5 + 0xc) = 0;
+    *(undefined4 *)(puVar5 + 2) = 2;
+    *(undefined4 *)((longlong)puVar5 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar5 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar5 + 0x1c) = 0;
+    *(undefined4 *)(puVar5 + 4) = 0;
+    puVar5[5] = 0;
+    puVar5[6] = param_19;
+    puVar5[7] = param_20;
+    puVar5[8] = param_21;
+    *puVar5 = SMAEqsPmeSturmFactorTask::vftable;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x20) = puVar5;
+  puVar5 = mem_OperatorNewThrow(0x48);
+  if (puVar5 == (undefined8 *)0x0) {
+    puVar5 = (undefined8 *)0x0;
+  }
+  else {
+    *puVar5 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar5 + 1) = 1;
+    *(undefined4 *)((longlong)puVar5 + 0xc) = 0;
+    *(undefined4 *)(puVar5 + 2) = 2;
+    *(undefined4 *)((longlong)puVar5 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar5 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar5 + 0x1c) = 0;
+    *(undefined4 *)(puVar5 + 4) = 0;
+    puVar5[5] = 0;
+    puVar5[6] = param_19;
+    puVar5[7] = param_20;
+    puVar5[8] = param_21;
+    *puVar5 = SMAEqsPmeSturmCheckTask::vftable;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x28) = puVar5;
+  puVar5 = mem_OperatorNewThrow(0x48);
+  if (puVar5 == (undefined8 *)0x0) {
+    puVar5 = (undefined8 *)0x0;
+  }
+  else {
+    *puVar5 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar5 + 1) = 1;
+    *(undefined4 *)((longlong)puVar5 + 0xc) = 0;
+    *(int *)(puVar5 + 2) = param_8 + 1;
+    *(undefined4 *)((longlong)puVar5 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar5 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar5 + 0x1c) = 0;
+    *(undefined4 *)(puVar5 + 4) = 0;
+    puVar5[5] = 0;
+    puVar5[6] = param_19;
+    puVar5[7] = param_20;
+    puVar5[8] = param_21;
+    *puVar5 = SMAEqsPmeModeCheckTask::vftable;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x30) = puVar5;
+  puVar5 = mem_OperatorNewThrow(0x48);
+  if (puVar5 == (undefined8 *)0x0) {
+    puVar5 = (undefined8 *)0x0;
+  }
+  else {
+    *puVar5 = SMAEqsPmeBaseTask::vftable;
+    *(int *)(puVar5 + 1) = iVar2 / 2;
+    *(undefined4 *)((longlong)puVar5 + 0xc) = 0;
+    *(undefined4 *)(puVar5 + 2) = 1;
+    *(undefined4 *)((longlong)puVar5 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar5 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar5 + 0x1c) = 0;
+    *(undefined4 *)(puVar5 + 4) = 0;
+    puVar5[5] = 0;
+    puVar5[6] = param_19;
+    puVar5[7] = param_20;
+    puVar5[8] = param_21;
+    *puVar5 = SMAEqsPmeKShFactorTask::vftable;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x38) = puVar5;
+  puVar5 = mem_OperatorNewThrow(0x48);
+  if (puVar5 == (undefined8 *)0x0) {
+    puVar5 = (undefined8 *)0x0;
+  }
+  else {
+    *puVar5 = SMAEqsPmeBaseTask::vftable;
+    *(int *)(puVar5 + 1) = iVar2 / 2;
+    *(undefined4 *)((longlong)puVar5 + 0xc) = 0;
+    *(undefined4 *)(puVar5 + 2) = 4;
+    *(undefined4 *)((longlong)puVar5 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar5 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar5 + 0x1c) = 0;
+    *(undefined4 *)(puVar5 + 4) = 0;
+    puVar5[5] = 0;
+    puVar5[6] = param_19;
+    puVar5[7] = param_20;
+    puVar5[8] = param_21;
+    *puVar5 = SMAEqsPmeSubstrSygstTask::vftable;
+  }
+  puVar4 = (undefined8 *)0x0;
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x40) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  iVar2 = 0;
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar6 + 1) = 1;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(undefined4 *)(puVar6 + 2) = 1;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeSubstrSytrdTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x48) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar6 + 1) = 1;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(int *)(puVar6 + 2) = param_8 + 1;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeSubstrStevTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x50) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar6 + 1) = 0;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(undefined4 *)(puVar6 + 2) = 1;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeSubstrOrmtrTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x58) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar6 + 1) = 0;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(undefined4 *)(puVar6 + 2) = 1;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeSubstrTrsmTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x60) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar6 + 1) = 1;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(undefined4 *)(puVar6 + 2) = 3;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeSubstrExtraTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x68) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar6 + 1) = 1;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(undefined4 *)(puVar6 + 2) = 6;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeSubstrCleanTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x70) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(int *)(puVar6 + 1) = param_5;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(undefined4 *)(puVar6 + 2) = 1;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeKUpdExtTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x78) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(int *)(puVar6 + 1) = param_5;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(undefined4 *)(puVar6 + 2) = 1;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeKBwdPsiTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x80) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(int *)(puVar6 + 1) = param_4 * param_5;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(undefined4 *)(puVar6 + 2) = 2;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeMUpdExtTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x88) = puVar5;
+  puVar5 = mem_OperatorNewThrow(0x48);
+  if (puVar5 != (undefined8 *)0x0) {
+    if (param_2) {
+      iVar2 = ((param_4 + 1) * param_4) / 2;
+    }
+    *puVar5 = SMAEqsPmeBaseTask::vftable;
+    *(int *)(puVar5 + 1) = iVar2;
+    *(undefined4 *)((longlong)puVar5 + 0xc) = 0;
+    *(int *)(puVar5 + 2) = param_8;
+    *(undefined4 *)((longlong)puVar5 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar5 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar5 + 0x1c) = 0;
+    *(undefined4 *)(puVar5 + 4) = 0;
+    puVar5[5] = 0;
+    puVar5[6] = param_19;
+    puVar5[7] = param_20;
+    puVar5[8] = param_21;
+    *puVar5 = SMAEqsPmeSDCliqueTask::vftable;
+    puVar4 = puVar5;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x90) = puVar4;
+  puVar5 = mem_OperatorNewThrow(0x48);
+  if (puVar5 == (undefined8 *)0x0) {
+    puVar5 = (undefined8 *)0x0;
+  }
+  else {
+    *puVar5 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar5 + 1) = 0;
+    *(undefined4 *)((longlong)puVar5 + 0xc) = 0;
+    *(undefined4 *)(puVar5 + 2) = 2;
+    *(undefined4 *)((longlong)puVar5 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar5 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar5 + 0x1c) = 0;
+    *(undefined4 *)(puVar5 + 4) = 0;
+    puVar5[5] = 0;
+    puVar5[6] = param_19;
+    puVar5[7] = param_20;
+    puVar5[8] = param_21;
+    *puVar5 = SMAEqsPmeSDCliqueRedTask::vftable;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x98) = puVar5;
+  puVar5 = mem_OperatorNewThrow(0x48);
+  if (puVar5 == (undefined8 *)0x0) {
+    puVar5 = (undefined8 *)0x0;
+  }
+  else {
+    if (param_2) {
+      iVar2 = param_4 * param_5;
+    }
+    else {
+      iVar2 = 0;
+    }
+    *puVar5 = SMAEqsPmeBaseTask::vftable;
+    *(int *)(puVar5 + 1) = iVar2;
+    *(undefined4 *)((longlong)puVar5 + 0xc) = 0;
+    *(undefined4 *)(puVar5 + 2) = 2;
+    *(undefined4 *)((longlong)puVar5 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar5 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar5 + 0x1c) = 0;
+    *(undefined4 *)(puVar5 + 4) = 0;
+    puVar5[5] = 0;
+    puVar5[6] = param_19;
+    puVar5[7] = param_20;
+    puVar5[8] = param_21;
+    *puVar5 = SMAEqsPmeSDUpdExtTask::vftable;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0xa0) = puVar5;
+  puVar5 = mem_OperatorNewThrow(0x48);
+  if (puVar5 == (undefined8 *)0x0) {
+    puVar5 = (undefined8 *)0x0;
+  }
+  else {
+    if (param_3) {
+      iVar2 = ((param_4 + 1) * param_4) / 2;
+    }
+    else {
+      iVar2 = 0;
+    }
+    *puVar5 = SMAEqsPmeBaseTask::vftable;
+    *(int *)(puVar5 + 1) = iVar2;
+    *(undefined4 *)((longlong)puVar5 + 0xc) = 0;
+    *(int *)(puVar5 + 2) = param_8;
+    *(undefined4 *)((longlong)puVar5 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar5 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar5 + 0x1c) = 0;
+    *(undefined4 *)(puVar5 + 4) = 0;
+    puVar5[5] = 0;
+    puVar5[6] = param_19;
+    puVar5[7] = param_20;
+    puVar5[8] = param_21;
+    *puVar5 = SMAEqsPmeVDCliqueTask::vftable;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0xa8) = puVar5;
+  puVar5 = mem_OperatorNewThrow(0x48);
+  if (puVar5 == (undefined8 *)0x0) {
+    puVar5 = (undefined8 *)0x0;
+  }
+  else {
+    *puVar5 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar5 + 1) = 0;
+    *(undefined4 *)((longlong)puVar5 + 0xc) = 0;
+    *(undefined4 *)(puVar5 + 2) = 2;
+    *(undefined4 *)((longlong)puVar5 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar5 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar5 + 0x1c) = 0;
+    *(undefined4 *)(puVar5 + 4) = 0;
+    puVar5[5] = 0;
+    puVar5[6] = param_19;
+    puVar5[7] = param_20;
+    puVar5[8] = param_21;
+    *puVar5 = SMAEqsPmeVDCliqueRedTask::vftable;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0xb0) = puVar5;
+  puVar5 = mem_OperatorNewThrow(0x48);
+  if (puVar5 == (undefined8 *)0x0) {
+    puVar5 = (undefined8 *)0x0;
+  }
+  else {
+    if (param_3) {
+      iVar2 = param_4 * param_5;
+    }
+    else {
+      iVar2 = 0;
+    }
+    *puVar5 = SMAEqsPmeBaseTask::vftable;
+    *(int *)(puVar5 + 1) = iVar2;
+    *(undefined4 *)((longlong)puVar5 + 0xc) = 0;
+    *(undefined4 *)(puVar5 + 2) = 2;
+    *(undefined4 *)((longlong)puVar5 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar5 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar5 + 0x1c) = 0;
+    *(undefined4 *)(puVar5 + 4) = 0;
+    puVar5[5] = 0;
+    puVar5[6] = param_19;
+    puVar5[7] = param_20;
+    puVar5[8] = param_21;
+    *puVar5 = SMAEqsPmeVDUpdExtTask::vftable;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0xb8) = puVar5;
+  puVar5 = mem_OperatorNewThrow(0x48);
+  if (puVar5 == (undefined8 *)0x0) {
+    puVar5 = (undefined8 *)0x0;
+  }
+  else {
+    *puVar5 = SMAEqsPmeBaseTask::vftable;
+    *(int *)(puVar5 + 1) = param_4 * param_6;
+    *(undefined4 *)((longlong)puVar5 + 0xc) = 0;
+    *(int *)(puVar5 + 2) = param_8;
+    *(undefined4 *)((longlong)puVar5 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar5 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar5 + 0x1c) = 0;
+    *(undefined4 *)(puVar5 + 4) = 0;
+    puVar5[5] = 0;
+    puVar5[6] = param_19;
+    puVar5[7] = param_20;
+    puVar5[8] = param_21;
+    *puVar5 = SMAEqsPmeRhsCliqueTask::vftable;
+  }
+  puVar4 = (undefined8 *)0x0;
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0xc0) = puVar5;
+  puVar5 = mem_OperatorNewThrow(0x48);
+  if (puVar5 != (undefined8 *)0x0) {
+    *puVar5 = SMAEqsPmeBaseTask::vftable;
+    *(int *)(puVar5 + 1) = param_4 * param_7;
+    *(undefined4 *)((longlong)puVar5 + 0xc) = 0;
+    *(int *)(puVar5 + 2) = param_8;
+    *(undefined4 *)((longlong)puVar5 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar5 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar5 + 0x1c) = 0;
+    *(undefined4 *)(puVar5 + 4) = 0;
+    puVar5[5] = 0;
+    puVar5[6] = param_19;
+    puVar5[7] = param_20;
+    puVar5[8] = param_21;
+    *puVar5 = SMAEqsPmeRhsSolCliqueTask::vftable;
+    puVar4 = puVar5;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 200) = puVar4;
+  puVar5 = mem_OperatorNewThrow(0x48);
+  if (puVar5 == (undefined8 *)0x0) {
+    puVar5 = (undefined8 *)0x0;
+  }
+  else {
+    *puVar5 = SMAEqsPmeBaseTask::vftable;
+    *(int *)(puVar5 + 1) = param_7;
+    *(undefined4 *)((longlong)puVar5 + 0xc) = 0;
+    *(undefined4 *)(puVar5 + 2) = 2;
+    *(undefined4 *)((longlong)puVar5 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar5 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar5 + 0x1c) = 0;
+    *(undefined4 *)(puVar5 + 4) = 0;
+    puVar5[5] = 0;
+    puVar5[6] = param_19;
+    puVar5[7] = param_20;
+    puVar5[8] = param_21;
+    *puVar5 = SMAEqsPmeRhsFwdBwdTask::vftable;
+  }
+  puVar4 = (undefined8 *)0x0;
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0xd0) = puVar5;
+  puVar5 = mem_OperatorNewThrow(0x48);
+  if (puVar5 != (undefined8 *)0x0) {
+    *puVar5 = SMAEqsPmeBaseTask::vftable;
+    *(int *)(puVar5 + 1) = ((param_5 + 1) * param_5) / 2;
+    *(undefined4 *)((longlong)puVar5 + 0xc) = 0;
+    *(undefined4 *)(puVar5 + 2) = 1;
+    *(undefined4 *)((longlong)puVar5 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar5 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar5 + 0x1c) = 0;
+    *(undefined4 *)(puVar5 + 4) = 0;
+    puVar5[5] = 0;
+    puVar5[6] = param_19;
+    puVar5[7] = param_20;
+    puVar5[8] = param_21;
+    *puVar5 = SMAEqsPmeKStackExtTask::vftable;
+    puVar4 = puVar5;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0xd8) = puVar4;
+  puVar5 = mem_OperatorNewThrow(0x48);
+  if (puVar5 == (undefined8 *)0x0) {
+    puVar5 = (undefined8 *)0x0;
+  }
+  else {
+    *puVar5 = SMAEqsPmeBaseTask::vftable;
+    *(int *)(puVar5 + 1) = ((param_5 + 1) * param_5) / 2;
+    *(undefined4 *)((longlong)puVar5 + 0xc) = 0;
+    *(undefined4 *)(puVar5 + 2) = 1;
+    *(undefined4 *)((longlong)puVar5 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar5 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar5 + 0x1c) = 0;
+    *(undefined4 *)(puVar5 + 4) = 0;
+    puVar5[5] = 0;
+    puVar5[6] = param_19;
+    puVar5[7] = param_20;
+    puVar5[8] = param_21;
+    *puVar5 = SMAEqsPmeMStackExtTask::vftable;
+  }
+  iVar2 = (param_5 + 1) * param_5;
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0xe0) = puVar5;
+  puVar5 = mem_OperatorNewThrow(0x48);
+  if (puVar5 != (undefined8 *)0x0) {
+    *puVar5 = SMAEqsPmeBaseTask::vftable;
+    iVar3 = iVar2 / 2;
+    if (!param_2) {
+      iVar3 = 0;
+    }
+    *(int *)(puVar5 + 1) = iVar3;
+    *(undefined4 *)((longlong)puVar5 + 0xc) = 0;
+    *(undefined4 *)(puVar5 + 2) = 1;
+    *(undefined4 *)((longlong)puVar5 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar5 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar5 + 0x1c) = 0;
+    *(undefined4 *)(puVar5 + 4) = 0;
+    puVar5[5] = 0;
+    puVar5[6] = param_19;
+    puVar5[7] = param_20;
+    puVar5[8] = param_21;
+    *puVar5 = SMAEqsPmeSDStackExtTask::vftable;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0xe8) = puVar5;
+  puVar5 = mem_OperatorNewThrow(0x48);
+  if (puVar5 == (undefined8 *)0x0) {
+    puVar5 = (undefined8 *)0x0;
+  }
+  else {
+    *puVar5 = SMAEqsPmeBaseTask::vftable;
+    iVar2 = iVar2 / 2;
+    if (!param_3) {
+      iVar2 = 0;
+    }
+    *(int *)(puVar5 + 1) = iVar2;
+    *(undefined4 *)((longlong)puVar5 + 0xc) = 0;
+    *(undefined4 *)(puVar5 + 2) = 1;
+    *(undefined4 *)((longlong)puVar5 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar5 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar5 + 0x1c) = 0;
+    *(undefined4 *)(puVar5 + 4) = 0;
+    puVar5[5] = 0;
+    puVar5[6] = param_19;
+    puVar5[7] = param_20;
+    puVar5[8] = param_21;
+    *puVar5 = SMAEqsPmeVDStackExtTask::vftable;
+  }
+  puVar4 = (undefined8 *)0x0;
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0xf0) = puVar5;
+  puVar5 = mem_OperatorNewThrow(0x48);
+  if (puVar5 != (undefined8 *)0x0) {
+    *puVar5 = SMAEqsPmeBaseTask::vftable;
+    *(int *)(puVar5 + 1) = param_5 * param_6;
+    *(undefined4 *)((longlong)puVar5 + 0xc) = 0;
+    *(undefined4 *)(puVar5 + 2) = 2;
+    *(undefined4 *)((longlong)puVar5 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar5 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar5 + 0x1c) = 0;
+    *(undefined4 *)(puVar5 + 4) = 0;
+    puVar5[5] = 0;
+    puVar5[6] = param_19;
+    puVar5[7] = param_20;
+    puVar5[8] = param_21;
+    *puVar5 = SMAEqsPmeRhsStackTask::vftable;
+    puVar4 = puVar5;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0xf8) = puVar4;
+  puVar5 = mem_OperatorNewThrow(0x48);
+  if (puVar5 == (undefined8 *)0x0) {
+    puVar5 = (undefined8 *)0x0;
+  }
+  else {
+    *puVar5 = SMAEqsPmeBaseTask::vftable;
+    *(int *)(puVar5 + 1) = param_5 * param_7;
+    *(undefined4 *)((longlong)puVar5 + 0xc) = 0;
+    *(undefined4 *)(puVar5 + 2) = 2;
+    *(undefined4 *)((longlong)puVar5 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar5 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar5 + 0x1c) = 0;
+    *(undefined4 *)(puVar5 + 4) = 0;
+    puVar5[5] = 0;
+    puVar5[6] = param_19;
+    puVar5[7] = param_20;
+    puVar5[8] = param_21;
+    *puVar5 = SMAEqsPmeRhsSolStackTask::vftable;
+  }
+  puVar4 = (undefined8 *)0x0;
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x100) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar6 + 1) = 0;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(undefined4 *)(puVar6 + 2) = 2;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeMFwdRedTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x108) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar6 + 1) = 0;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(undefined4 *)(puVar6 + 2) = 2;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeSDFwdRedTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x110) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar6 + 1) = 0;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(undefined4 *)(puVar6 + 2) = 2;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeVDFwdRedTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x118) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar6 + 1) = 0;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(int *)(puVar6 + 2) = param_8 * 2 + 2;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeMBwdUpdOnlyTask::vftable;
+    puVar5 = puVar6;
+  }
+  iVar2 = param_8 * 2;
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x120) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar6 + 1) = 0;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(int *)(puVar6 + 2) = iVar2 + 3;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeMBwdUpdFwdTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x128) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar6 + 1) = 0;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(int *)(puVar6 + 2) = iVar2 + 2;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeSDBwdUpdOnlyTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x130) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar6 + 1) = 0;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(int *)(puVar6 + 2) = iVar2 + 3;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeSDBwdUpdFwdTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x138) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar6 + 1) = 0;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(int *)(puVar6 + 2) = iVar2 + 2;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeVDBwdUpdOnlyTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x140) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar6 + 1) = 0;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(int *)(puVar6 + 2) = iVar2 + 3;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeVDBwdUpdFwdTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x148) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar6 + 1) = 0;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(int *)(puVar6 + 2) = iVar2 + 1;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeMBwdRedTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x150) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar6 + 1) = 0;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(int *)(puVar6 + 2) = iVar2 + 1;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeMBwdRedLastTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x158) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar6 + 1) = 0;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(int *)(puVar6 + 2) = iVar2 + 1;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeSDBwdRedTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x160) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar6 + 1) = 0;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(int *)(puVar6 + 2) = iVar2 + 1;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeSDBwdRedLastTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x168) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar6 + 1) = 0;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(int *)(puVar6 + 2) = iVar2 + 1;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeVDBwdRedTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x170) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar6 + 1) = 0;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(int *)(puVar6 + 2) = iVar2 + 1;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeVDBwdRedLastTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x178) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar6 + 1) = 0;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(undefined4 *)(puVar6 + 2) = 2;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeRhsFwdRedTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x180) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar6 + 1) = 1;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(undefined4 *)(puVar6 + 2) = 0x1a;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeDestroyAuxTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x188) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar6 + 1) = 1;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(undefined4 *)(puVar6 + 2) = 0xb;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeKCleanUpTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 400) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar6 + 1) = 1;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(undefined4 *)(puVar6 + 2) = 0xc;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeMCleanUpTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x198) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(uint *)(puVar6 + 1) = (uint)param_2;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(undefined4 *)(puVar6 + 2) = 9;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeSDCleanUpTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x1a0) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(uint *)(puVar6 + 1) = (uint)param_3;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(undefined4 *)(puVar6 + 2) = 9;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmeVDCleanUpTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x1a8) = puVar5;
+  puVar6 = mem_OperatorNewThrow(0x48);
+  puVar5 = puVar4;
+  if (puVar6 != (undefined8 *)0x0) {
+    *puVar6 = SMAEqsPmeBaseTask::vftable;
+    *(undefined4 *)(puVar6 + 1) = 1;
+    *(undefined4 *)((longlong)puVar6 + 0xc) = 0;
+    *(undefined4 *)(puVar6 + 2) = 0xf;
+    *(undefined4 *)((longlong)puVar6 + 0x14) = 0xffffffff;
+    *(undefined4 *)(puVar6 + 3) = 0xffffffff;
+    *(undefined4 *)((longlong)puVar6 + 0x1c) = 0;
+    *(undefined4 *)(puVar6 + 4) = 0;
+    puVar6[5] = 0;
+    puVar6[6] = param_19;
+    puVar6[7] = param_20;
+    puVar6[8] = param_21;
+    *puVar6 = SMAEqsPmePsiCleanUpTask::vftable;
+    puVar5 = puVar6;
+  }
+  *(undefined8 **)(*(longlong *)(this + 0x60) + 0x1b0) = puVar5;
+  *(undefined8 *)(*(longlong *)(this + 0x60) + 0x1b8) = 0;
+  auVar1._8_8_ = 0;
+  auVar1._0_8_ = (longlong)*(int *)(this + 4);
+  _Var7 = SUB168(ZEXT816(4) * auVar1,0);
+  if (SUB168(ZEXT816(4) * auVar1,8) != 0) {
+    _Var7 = 0xffffffffffffffff;
+  }
+  pvVar8 = mem_OperatorNewThrowBuiltin(_Var7);
+  *(void **)(this + 0x50) = pvVar8;
+  puVar5 = puVar4;
+  if (0 < *(int *)(this + 4)) {
+    do {
+      *(undefined4 *)((longlong)puVar4 + *(longlong *)(this + 0x50)) = 0;
+      uVar9 = (int)puVar5 + 1;
+      puVar4 = (undefined8 *)((longlong)puVar4 + 4);
+      puVar5 = (undefined8 *)(ulonglong)uVar9;
+    } while ((int)uVar9 < *(int *)(this + 4));
+  }
+  if (*(int *)(this + 8) != 0) {
+    SetUpGpuTasks(this);
+  }
+  return this;
+}
+
+
+==================================================================

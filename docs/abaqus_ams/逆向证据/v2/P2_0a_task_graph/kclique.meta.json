@@ -1,0 +1,28 @@
+{
+ "evidence_id": "ev_ab4b16408746a14e7a9f43970d8d537be138d49592da2e9371c490398723a005",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x18002a810",
+   "0x180033960",
+   "0x180033d00"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x18002a810",
+   "name": "SMAEqsPmeKCliqueTask::SMAEqsPmeKCliqueTask",
+   "status": "ok"
+  },
+  {
+   "address": "0x180033960",
+   "name": "SMAEqsPmeKCliqueTask::CreateAux",
+   "status": "ok"
+  },
+  {
+   "address": "0x180033d00",
+   "name": "SMAEqsPmeKCliqueTask::PerformTask",
+   "status": "ok"
+  }
+ ]
+}

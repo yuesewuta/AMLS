@@ -1,0 +1,5 @@
+[
+ {"name":"sta_str_pams","tool":"search_strings","args":{"pattern":"PAMS","mode":"literal"}},
+ {"name":"sta_str_ams_","tool":"search_strings","args":{"pattern":"AMS_","mode":"literal"}},
+ {"name":"sta_str_aba_ams","tool":"search_strings","args":{"pattern":"ABA_AMS","mode":"literal"}}
+]

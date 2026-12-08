@@ -1,0 +1,8 @@
+[
+ {"name":"timerstart","tool":"batch_decompile","args":{"addresses":["0x1809ae70","0x1809af00"]}},
+ {"name":"wideslots","tool":"procedure_pseudo_code","args":{"procedure":"0x18002f600"}},
+ {"name":"kclique","tool":"batch_decompile","args":{"addresses":["0x1802a810","0x18033960","0x18033d00"]}},
+ {"name":"strings","tool":"search_strings","args":{"pattern":"k_clique","mode":"literal"}},
+ {"name":"xref_names","tool":"xrefs","args":{"address":"0x18016b410"}},
+ {"name":"wideflag","tool":"search_procedures","args":{"pattern":"AmsDataHeavy","mode":"regex"}}
+]

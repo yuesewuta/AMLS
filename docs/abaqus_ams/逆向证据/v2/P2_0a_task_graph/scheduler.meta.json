@@ -1,0 +1,94 @@
+{
+ "evidence_id": "ev_bd21e75080e167813f0fca732715f322a7669d1d8ae04a64914361062b92fd95",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x180078a60",
+   "0x180078ac0",
+   "0x18007a4a0",
+   "0x18007a540",
+   "0x180079310",
+   "0x180078e80",
+   "0x180079b90",
+   "0x180079d90",
+   "0x18007a050",
+   "0x180079660",
+   "0x18001f820",
+   "0x18007cf80",
+   "0x180078b20",
+   "0x180078cb0"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x180078a60",
+   "name": "SMAEqsPmeSmpTaskScheduler::SMAEqsPmeSmpTaskScheduler",
+   "status": "ok"
+  },
+  {
+   "address": "0x180078ac0",
+   "name": "SMAEqsPmeSmpTaskScheduler::~SMAEqsPmeSmpTaskScheduler",
+   "status": "ok"
+  },
+  {
+   "address": "0x18007a4a0",
+   "name": "SMAEqsPmeSmpTaskScheduler::SetupScheduler",
+   "status": "ok"
+  },
+  {
+   "address": "0x18007a540",
+   "name": "SMAEqsPmeSmpTaskScheduler::SetupScheduler",
+   "status": "ok"
+  },
+  {
+   "address": "0x180079310",
+   "name": "SMAEqsPmeSmpTaskScheduler::FillQueues",
+   "status": "ok"
+  },
+  {
+   "address": "0x180078e80",
+   "name": "SMAEqsPmeSmpTaskScheduler::FillQueues2",
+   "status": "ok"
+  },
+  {
+   "address": "0x180079b90",
+   "name": "SMAEqsPmeSmpTaskScheduler::SetupDistillationOrder",
+   "status": "ok"
+  },
+  {
+   "address": "0x180079d90",
+   "name": "SMAEqsPmeSmpTaskScheduler::SetupRecoveryOrder",
+   "status": "ok"
+  },
+  {
+   "address": "0x18007a050",
+   "name": "SMAEqsPmeSmpTaskScheduler::SetupRitzProjectionOrder",
+   "status": "ok"
+  },
+  {
+   "address": "0x180079660",
+   "name": "SMAEqsPmeSmpTaskScheduler::InitializeArrays",
+   "status": "ok"
+  },
+  {
+   "address": "0x18001f820",
+   "name": "pme_AmsDataLight::BlockSizeGpuBwd",
+   "status": "ok"
+  },
+  {
+   "address": "0x18007cf80",
+   "name": "pme_AmsDataLight::DistLimit",
+   "status": "ok"
+  },
+  {
+   "address": "0x180078b20",
+   "name": "SMAEqsPmeSmpTaskScheduler::CpuDgemmTask",
+   "status": "ok"
+  },
+  {
+   "address": "0x180078cb0",
+   "name": "SMAEqsPmeSmpTaskScheduler::CpuEvpTask",
+   "status": "ok"
+  }
+ ]
+}

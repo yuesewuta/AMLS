@@ -1,0 +1,3 @@
+[+0.0s] ok   r_x1 (resolve_containing_procedure) 0.0s 4307B
+[+0.0s] ok   r_x2 (resolve_containing_procedure) 0.0s 3631B
+[+0.2s] ok   d_asmadj_genorder (batch_decompile) 0.2s 431B + d_asmadj_genorder.c + d_asmadj_genorder.meta.json

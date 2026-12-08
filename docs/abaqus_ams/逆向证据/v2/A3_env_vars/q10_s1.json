@@ -1,0 +1,4 @@
+[
+ {"name":"S1_sta_small","tool":"batch_decompile","args":{"addresses":["0x183999c30","0x183700bc0","0x183701550","0x1839595c0","0x18395b9d0","0x183934290","0x1838c14b0","0x183700580","0x183918810","0x183917770","0x18391e5a0","0x18395d510"]}},
+ {"name":"S2_pamsDriver","tool":"batch_decompile","args":{"addresses":["0x183999e70"]}}
+]

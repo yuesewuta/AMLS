@@ -1,0 +1,149 @@
+{
+ "0": [],
+ "1": [
+  "substr_ev",
+  "k_updext",
+  "m_updext",
+  "sd_clique",
+  "vd_clique",
+  "rhs_clique"
+ ],
+ "2": [
+  "m_bwdred",
+  "m_bwdredlast",
+  "m_fwdred",
+  "sd_cliquered",
+  "sd_bwdred",
+  "sd_bwdredlast",
+  "sd_fwdred",
+  "vd_cliquered",
+  "vd_bwdred",
+  "vd_bwdredlast",
+  "vd_fwdred",
+  "rhs_fwdred"
+ ],
+ "3": [
+  "k_stackext",
+  "k_bwd_psi"
+ ],
+ "4": [
+  "m_bwdupd",
+  "m_updext",
+  "sd_bwdupd",
+  "sd_updext",
+  "vd_bwdupd",
+  "vd_updext",
+  "rhs_stack",
+  "rhs_solstack"
+ ],
+ "5": [
+  "m_fwdred",
+  "m_stackext",
+  "psi_cleanup"
+ ],
+ "6": [
+  "sd_cliquered",
+  "sd_updext"
+ ],
+ "7": [],
+ "8": [
+  "sd_fwdred",
+  "sd_stackext",
+  "psi_cleanup"
+ ],
+ "9": [
+  "vd_cliquered",
+  "vd_updext"
+ ],
+ "10": [],
+ "11": [
+  "vd_fwdred",
+  "vd_stackext",
+  "psi_cleanup"
+ ],
+ "12": [
+  "rhs_stack",
+  "rhs_solstack",
+  "rhs_fwdred",
+  "destroy_aux"
+ ],
+ "13": [
+  "k_cleanup"
+ ],
+ "14": [
+  "k_cleanup",
+  "destroy_aux"
+ ],
+ "15": [
+  "m_cleanup",
+  "destroy_aux"
+ ],
+ "16": [
+  "sd_cleanup",
+  "destroy_aux"
+ ],
+ "17": [
+  "vd_cleanup",
+  "destroy_aux"
+ ],
+ "18": [
+  "psi_cleanup",
+  "destroy_aux"
+ ],
+ "19": [
+  "psi_cleanup",
+  "destroy_aux"
+ ],
+ "20": [
+  "m_cleanup",
+  "m_bwdupd"
+ ],
+ "21": [
+  "sd_cleanup",
+  "sd_bwdupd"
+ ],
+ "22": [
+  "vd_cleanup",
+  "vd_bwdupd"
+ ],
+ "23": [
+  "m_cleanup",
+  "psi_cleanup",
+  "destroy_aux"
+ ],
+ "24": [
+  "sd_cleanup",
+  "psi_cleanup",
+  "destroy_aux"
+ ],
+ "25": [
+  "vd_cleanup",
+  "psi_cleanup",
+  "destroy_aux"
+ ],
+ "26": [
+  "m_cleanup"
+ ],
+ "27": [
+  "m_cleanup"
+ ],
+ "28": [
+  "sd_cleanup"
+ ],
+ "29": [
+  "sd_cleanup"
+ ],
+ "30": [
+  "vd_cleanup"
+ ],
+ "31": [
+  "vd_cleanup"
+ ],
+ "32": [],
+ "33": [],
+ "34": [],
+ "35": [],
+ "36": [],
+ "37": [],
+ "38": []
+}

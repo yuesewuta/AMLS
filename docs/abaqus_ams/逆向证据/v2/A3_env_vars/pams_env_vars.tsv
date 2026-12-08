@@ -1,0 +1,98 @@
+binary	var	string_addr	consumer_func	consumer_addr	parser	default	effect	evidence
+PmeCore	ABA_PAMS_UPPER_CUTOFF	0x18016d2d0	pme_AmsSymbolicFactor::pme_AmsSymbolicFactor	0x1800a9150	atoi	4096 (0x1000, asm 0x1800a9197)	对象+0x18：聚合树"上层子结构规模上限"（与 .dat 的 MAXIMUM SIZE OF A SUBSTRUCTURE 4096 对应，见 report §6）	dec_pme/P1_tree_params.c:45-50; out_pme/asm_symfct.asm:16-22
+PmeCore	ABA_PAMS_LOWER_CUTOFF	0x18016d308	pme_AmsSymbolicFactor::pme_AmsSymbolicFactor	0x1800a9150	atoi	1000 (0x3e8, asm 0x1800a9190)	对象+0x14：下层截断	dec_pme/P1_tree_params.c:57-62
+PmeCore	ABA_PAMS_UPPER_CUTOFF_LEAF	0x18016d340	pme_AmsSymbolicFactor::pme_AmsSymbolicFactor	0x1800a9150	atoi	1800 (0x708, asm 0x1800a91a8)	对象+0x20：叶层上截断	dec_pme/P1_tree_params.c:69-74
+PmeCore	ABA_PAMS_LOWER_CUTOFF_LEAF	0x18016d320	pme_AmsSymbolicFactor::pme_AmsSymbolicFactor	0x1800a9150	atoi	1000 (asm 0x1800a91a1)	对象+0x1c：叶层下截断	dec_pme/P1_tree_params.c:63-68
+PmeCore	ABA_PAMS_LEAF_AGGR_LIMIT	0x18016d2e8	pme_AmsSymbolicFactor::pme_AmsSymbolicFactor	0x1800a9150	atoi	20 (0x14, asm 0x1800a9189)	对象+0x10：叶聚合上限	dec_pme/P1_tree_params.c:51-56
+PmeCore	ABA_PAMS_FILL_PARAMETER	0x18016d2b8	pme_AmsSymbolicFactor::pme_AmsSymbolicFactor	0x1800a9150	atoi	0	对象+0xc：fill 参数	dec_pme/P1_tree_params.c:39-44
+PmeCore	ABA_PAMS_COLLAPSE_L2R	0x18016d360	pme_AmsSymbolicFactor::pme_AmsSymbolicFactor	0x1800a9150	existence	flag=1 (asm 0x1800a9180)	设置则对象+0x8 字节标志清零（关闭 new-aggregation）	dec_pme/P1_tree_params.c:75-78; out_pme/asm_symfct.asm:89-93
+PmeCore	ABA_PAMS_OLD_AGGREGATION	0x18016d378	pme_AmsSymbolicFactor::pme_AmsSymbolicFactor	0x1800a9150	existence(死代码)	-	getenv 结果被丢弃（asm: call 后直接下一条 LEA，无 TEST）——本 build 中无效	dec_pme/P1_tree_params.c:79; out_pme/asm_symfct.asm:94-96
+PmeCore	ABA_PAMS_SN_CUTOFF_LIMIT	0x18016d398	pme_AmsSymbolicFactor::pme_AmsSymbolicFactor	0x1800a9150	atoi	4096 (0x1000, asm 0x1800a9197 R14D)	atoi 后作 pme_SymbolicFactor ctor 形参6 → 对象+0xc（超节点截断上限）	dec_pme/P1_tree_params.c:80-84,101-103
+PmeCore	ABA_PAMS_LEAF_SN_LIMIT	0x18016d3b8	pme_AmsSymbolicFactor::pme_AmsSymbolicFactor	0x1800a9150	atoi	120 (0x78, asm 0x1800a9359)	形参7 → pme_SymbolicFactor 对象+0x8（叶超节点上限）	dec_pme/P1_tree_params.c:85-92; out_pme/asm_symfct.asm:129-131
+PmeCore	ABA_PAMS_SN_COLLAPSE	0x18016d3d0	pme_AmsSymbolicFactor::pme_AmsSymbolicFactor	0x1800a9150	atoi(枚举 pmeSymbFctOption)	2	形参8 → pme_SymbolicFactor 对象+0x78	dec_pme/P1_tree_params.c:93-98,102
+PmeCore	ABA_PAMS_MIN_SN_SIZE	0x180176f68	pme_SymbolicFactor::pme_SymbolicFactor	0x180142a90	atoi	80 (0x50)	对象+0x0：最小超节点尺寸	dec_pme/P1_tree_params.c:750-758
+PmeCore	ABA_PAMS_SING_TOL	0x18016d090	pme_AmsReductionExceptions::ctor + SetTolerances	0x1800a7b50 / 0x1800a8450	atof	1e-9 (0x3E112E0BE826D695)；param_2=true 时 1e-8 (0x3E45798EE2308C3A)	对象+0x0 double：缩减奇异容差	dec_pme/P1_tree_params.c:909-923,943-957
+PmeCore	ABA_PAMS_BLOCK_SIZE	0x18016b898	pme_AmsDataLight::pme_AmsDataLight	0x18009afb0	atoi	144 (0x90)	对象+4 块大小；+0x14=bs*4、+0x18=bs<<7，bs>144 时另调	dec_pme/P1_tree_params.c:507-526
+PmeCore	ABA_PAMS_BLOCK_SIZE	0x18016b898	pme_AmsDataHeavy::pme_AmsDataHeavy	0x180097f10	-	-	未设置时 CheckBlockSize 自适应并可 ResetBlockSize	dec_pme/P1_tree_params.c:273-276
+PmeCore	ABA_PAMS_ROOT_FACTOR_M	0x18016ba78	pme_AmsDataLight::pme_AmsDataLight	0x18009afb0	existence	-	且对象+1!=0 时 对象+0x2c=1（根部分解 M）	dec_pme/P1_tree_params.c:531-534
+PmeCore	ABA_PAMS_ROOT_SHIFT	0x18016ba90	pme_AmsDataLight::pme_AmsDataLight	0x18009afb0	atof	SolverParameters+0x90	对象+0x838（根移位 double）覆盖	dec_pme/P1_tree_params.c:535-540
+PmeCore	ABA_PAMS_VERBOSE	0x180168258	pme_AmsDataLight::pme_AmsDataLight	0x18009afb0	atoi	0	对象+0x844：.ams 日志详细级别	dec_pme/P1_tree_params.c:547-552
+PmeCore	ABA_PAMS_VERBOSE	0x180168258	SMAEqsPmeSmpAmsRecovery::ctor	0x1800588e0	atoi	0	对象+0x1a8	dec_pme/P2_recovery_export.c:78-84
+PmeCore	ABA_PAMS_VERBOSE	0x180168258	pme_SmpReducedEigenSolver::ctor	0x18011f400	atoi	0	对象+0x370；无日志 FILE 时强制 0	dec_pme/P2_recovery_export.c:652-660
+PmeCore	ABA_PAMS_VERBOSE	0x180168258	pme_AmsRecovery::ctor / pme_SmpAmsRecovery::ctor	0x18009b950 / 0x18010ce50	atoi	0	详细级别标志	dec_pme/P2_recovery_export.c:268-274,427-433
+PmeCore	ABA_PAMS_ENHANCED_REDUCTION	0x18016b8b0	pme_AmsDataHeavy::pme_AmsDataHeavy	0x180097f10	existence	flag=0	设置则对象+0x78=1，读取 ENHANCED_CUTOFF/LEVEL 并重算叶截断	dec_pme/P1_tree_params.c:327-368
+PmeCore	ABA_PAMS_ENHANCED_CUTOFF	0x18016b8d0	pme_AmsDataHeavy::ctor + ApplyEnhancedCutoffs	0x180097f10 / 0x180098f40	atof	50.0 (0x4049000000000000)	λ_enh = ((f·2π)²+β)·cutoff²；写入 ItemStructure+0x18/+0x20（层 ≤ ENHANCED_LEVEL，ItemStructure+0x5c，步长 0xa8）	dec_pme/P1_tree_params.c:332-366,661-694
+PmeCore	ABA_PAMS_ENHANCED_LEVEL	0x18016b8f0	pme_AmsDataHeavy::ctor + ApplyEnhancedCutoffs	0x180097f10 / 0x180098f40	atoi	3	树层级阈值；存对象+0x88	dec_pme/P1_tree_params.c:345-352,674-681
+PmeCore	ABA_PAMS_WIDE_SCHEDULER	0x18016b880	pme_AmsDataHeavy::pme_AmsDataHeavy	0x180097f10	existence	flag=0	对象+0x40=1 → 用 SMAEqsPmeWideTimeStructure 调度器	dec_pme/P1_tree_params.c:237-261
+PmeCore	ABA_PAMS_RED_FACTOR	0x180163008	SMAEqsPmeComputeAllowances::ctor(两个重载)	0x18001cdf0 / 0x18001d3d0	atoi	1000	缩减阶段内存配额计算乘数（this+0xb0 等）	dec_pme/P3_misc.c:105-111,429-435
+PmeCore	ABA_PAMS_MEMORY_MAP	0x1801682e8	SMAEqsPmeSmpAmsRecovery::ctor / pme_SmpAmsRecovery::ctor	0x1800588e0 / 0x18010ce50	existence	-	创建 SMAEqsPmeMemoryMap 对象（this+0x1c0）	dec_pme/P2_recovery_export.c:152-161,536-545
+PmeCore	ABA_PAMS_MEMORY_MAP_INTER	0x1801670e8	SMAEqsPmeMemoryMap::StartPhase3 / StartPhase5	0x180042060 / 0x1800421b0	atoi	-	值==3 或 ==0 → 对象[0x428]=1：每线程写 "<name>.ph3.thr%d" 内存 CSV	dec_pme/P3_misc.c:679-700,745-766
+PmeCore	ABA_PAMS_WRITE_PARENTS	0x1801668f0	SMAEqsPmeItemManagerFine::Init	0x18002e850	existence	-	写 "<name>.parent"（父数组，+1 输出）	dec_pme/P3_misc.c:2340-2356
+PmeCore	ABA_PAMS_EXPORT_REDUCEDPHI	0x180168a08	CreateReducedEigenModesBlockManager(3处)	0x18005f550 / 0x18009e190 / 0x180110730	existence	-	pme_Export2DBlockedDenseArray "<prefix>_redPhi"（EigenSolutionData+0x420）	dec_pme/P2_recovery_export.c:2457-2466,2597-2606,2737-2746
+PmeCore	ABA_PAMS_EXPORT_REDUCEDDYNPHI	0x180169bb8	SMAEqsPmeSmpAmsRecovery::CreateDynamicEigenModesBlockManager	0x18005e200	existence	-	导出 "<prefix>_redDynPhi"（EigenSolutionData+0x438）	dec_pme/P2_recovery_export.c:2315-2323
+PmeCore	ABA_PAMS_EXPORT_SOLVERMODES	0x1801685c0	RecoverEigenModes(3处)	0x180067760 / 0x18009fd60 / 0x180113410	existence	-	导出 "<prefix>_solModes"	dec_pme/P2_recovery_export.c:2777-2784,2824-2831,2867-2874
+PmeCore	ABA_PAMS_RECOVERWITHFULLTRANS	0x18016c260	pme_AmsRecovery::RecoverEigenModes	0x18009fd60	existence	-	选择 RecoverFullEigenModesWithExpTrans（显式变换）替代隐式	dec_pme/P2_recovery_export.c:2813-2821
+PmeCore	ABA_PAMS_EXPORT_TRANSDATA	0x18016c3a8	pme_AmsRecovery::RecoverFullEigenModesWithExpTrans	0x1800a0540	existence	-	pme_WriteSparseTransDataToFile 导出变换数据	dec_pme/P2_recovery_export.c:2930-2946
+PmeCore	ABA_PAMS_TRANSREMOVALLIST	0x18016c5c8	pme_AmsRecovery::RecoverFullEigenModesWithImpTrans	0x1800a0820	existence	-	写 "<prefix>_taRemoved" 文件记录被移除的 T^A 块	dec_pme/P2_recovery_export.c:3270-3276
+PmeCore	ABA_PAMS_EXPORT_MODALOPERATORS	0x18016c818	pme_AmsRecovery / pme_SmpAmsRecovery::ComputeModalOperators	0x18009cc60 / 0x18010e5b0	existence	-	导出 "<prefix>_modalViscDamping"/"<prefix>_modalStrDamping"	dec_pme/P2_recovery_export.c:1514-1521,1546-1553,1707-1714,1739-1746
+PmeCore	ABA_PAMS_OLD_MODALPROJECTION	0x180168818	SMAEqsPmeSmpAmsRecovery::ComputeModalOperators	0x18005ae60	existence	-	用 SmpComputeModalDampingMatrix 替代 HybridComputeModalDampingMatrix	dec_pme/P2_recovery_export.c:3556-3565,3603-3612
+PmeCore	ABA_PAMS_CPU_DAMPING_MULTIPLY	0x180169f68	SMAEqsPmeSmpAmsRecovery::HybridComputeModalDampingMatrix	0x180062910	existence	-	用 CpuDampingMultiply 替代 HybridDampingMultiply	dec_pme/P2_recovery_export.c:1325-1334
+PmeCore	ABA_PAMS_CPU_MODAL_TRANSMULTIPLY	0x180169fc8	同上	0x180062910	existence	-	用 CpuModalTransMultiply 替代 HybridModalTransMultiply	dec_pme/P2_recovery_export.c:1346-1355
+PmeCore	ABA_PAMS_PRINT_MRED	0x18016b960	pme_AmsDataHeavy::ExitDebugPrintout	0x18009ab50	existence	-	SMAEqsPmeDbgOutPrintMRed（缩减后的 M）	dec_pme/P1_tree_params.c:590-596
+PmeCore	ABA_PAMS_PRINT_KRED	0x18016b978	同上	0x18009ab50	existence	-	SMAEqsPmeDbgOutPrintKRed	dec_pme/P1_tree_params.c:597-603
+PmeCore	ABA_PAMS_PRINT_SDRED	0x18016b990	同上	0x18009ab50	existence	-	SMAEqsPmeDbgOutPrintSDRed	dec_pme/P1_tree_params.c:604-610
+PmeCore	ABA_PAMS_PRINT_VDRED	0x18016b9a8	同上	0x18009ab50	existence	-	SMAEqsPmeDbgOutPrintVDRed	dec_pme/P1_tree_params.c:611-617
+PmeCore	ABA_PAMS_PRINT_RHSRED	0x18016b9c0	同上	0x18009ab50	existence	-	SMAEqsPmeDbgOutPrintRhsRed	dec_pme/P1_tree_params.c:618-624
+PmeCore	ABA_PAMS_PRINT_PSI	0x18016b9d8	同上	0x18009ab50	existence	-	SMAEqsPmeDbgOutPrintPsi	dec_pme/P1_tree_params.c:625-631
+PmeCore	ABA_PAMS_EXPORT_OPERATORS	0x1801706f8	pme_HouseholderEigenSolver::Solve	0x1800e8110	existence	-	写 "<prefix>_phiA"（Householder 因子/phiA）	dec_pme/P2_recovery_export.c:2078-2085
+PmeCore	ABA_PAMS_SMP_EIGENSOLVER	0x1801730e0	pme_SmpDenseEigenSolver::SmpGeneralized/StandardEigenSolve	0x18011dea0 / 0x18011e750	existence	-	用内部 SMP 实现（SmpDpotrf/SmpDsytrd/SmpDormtr）替代 BLAC/MKL 调用	dec_pme/P2_recovery_export.c:873-885,1124-1131,1215-1222
+PmeCore	ABA_PAMS_MKL_EIGENSOLVER	0x180173228	pme_SmpDenseEigenSolver::SmpGeneralizedEigenSolve	0x18011dea0	existence	-	用 blac(MKL) dsygst/dtrsm 替代内部 SmpDsygst/SmpDtrsm	dec_pme/P2_recovery_export.c:959-1010
+PmeCore	ABA_PAMS_DENSEEIGENSOLVER_SHIFTFACTOR	0x180173100	pme_SmpDenseEigenSolver::SmpGeneralizedEigenSolve	0x18011dea0	atof→float	10.0f	首次分解失败后 shift *= factor 重试	dec_pme/P2_recovery_export.c:886-905
+PmeCore	ABA_PAMS_EXPORT_RITZMATRICES	0x180174670	pme_SmpReducedEigenSolver::Solve	0x180130a80	existence	-	写 "<prefix>.ritz"（二进制：n、shift、K_ritz、M_ritz）	dec_pme/P3_misc.c:2711-2721
+PmeCore	ABA_AMS_ILLCONDITIONEDRATIO	0x180174100	pme_SmpReducedEigenSolver::pme_SmpReducedEigenSolver	0x18011f400	atof	1e6 (0x412E848000000000)	λmax/(λmin+1) 超阈值时抬高 λmin（对象+0x2b8 = +0x298/阈值）	dec_pme/P2_recovery_export.c:698-712
+PmeCore	ABA_PAMS_RIGIDBODY_EIGENVALUE_LIMIT	0x180174068	FUN_180016220(静态缓存)→pme_SmpReducedEigenSolver::ctor	0x180016220 → 0x18011f400	atof	未设置时仅当 DAT_1801d95c8 非空才 atof 写对象+0x308	刚体特征值上限（对象+0x308）	dec_pme/P3_misc.c:798-806; dec_pme/P2_recovery_export.c:713-716; out_pme/res_rb_c.json
+PmeCore	ABA_PAMS_NULL_VECTOR_TOL	0x180174090	FUN_180016200(静态缓存)→pme_SmpReducedEigenSolver::SmpComputeDynamicModes	0x180016200 → 0x18012d660	atof(消费点待确认)	-	动态模态计算中的零向量容差（DAT_1801d95c0）	dec_pme/P3_misc.c:787-795; out_pme/xr_nulltol_global.json; out_pme/res_nulltol_c.json
+PmeCore	ABA_PAMS_MAGMA_1STAGE	0x180165190	SMAEqsPmeGpuDenseEigenSolver::Solve	0x180029ae0	existence	-	[ASM] 0x180029b31 TEST/SETNZ：设置且 this+0x20==1 时跳过 timer 构造（GPU MAGMA 单阶段路径相关；主分支选择不在本函数）	dec_pme/P3_misc.c:2445-2449; out_pme/asm_gpu_solve.asm:18-32
+PmeCore	ABA_PAMS_REDUCTIONBLOCKMANAGER_OUTOFCORE	0x18016a460	SMAEqsPmeSmpBlockData::CreateReductionBlockManagers	0x180070f50	existence	-	改变缩减块管理器 core/out-of-core 选择；日志打印 " ***LocalPkgIncore for BMs = TRUE/FALSE"（设置=TRUE）	dec_pme/P3_misc.c:857-870
+PmeCore	ABA_DYN_DIAGNOSTICS	(非AMS前缀,附加)	pme_AmsDataLight::pme_AmsDataLight	0x18009afb0	existence	-	fopen("<solvername>.ams","w") → 对象+0x848：PAMS 调试日志总开关	dec_pme/P1_tree_params.c:541-546
+PmeCore	ABA_REG_NO_OPTIMIZE_STACK	(附加)	pme_SymbolicFactor::pme_SymbolicFactor	0x180142a90	existence	-	设置则对象+0x70 标志清零	dec_pme/P1_tree_params.c:759-766
+PmeCore	ABA_SYMBOLIC_FACTOR_VERBOSE	(附加)	pme_SymbolicFactor::pme_SymbolicFactor	0x180142a90	atoi	0	对象+0x74	dec_pme/P1_tree_params.c:772-776
+PmeCore	ABA_PME_BMGS	(附加)	pme_SmpReducedEigenSolver::Solve	0x180130a80	existence	-	传 bool 给 SmpComputeResidualModes（块 Gram-Schmidt 变体）	dec_pme/P3_misc.c:2850-2860
+PmeCore	ABA_PME_NUMBGSITERATIONS	(附加)	同上	0x180130a80	atoi	2	BGS 迭代次数	dec_pme/P3_misc.c:2851-2858
+PmeCore	ABA_PME_CHECKMASSORTH	(附加)	同上	0x180130a80	existence	-	调用 pme_CheckMassOrthoNormality	dec_pme/P3_misc.c:2884-2890
+PmeCore	ABA_PME_CHECKSTIFFORTH	(附加)	同上	0x180130a80	existence	-	调用 pme_CheckStiffOrthoNormality	dec_pme/P3_misc.c:2892-2898
+StaCore	ABA_PAMS_NUMGPUS	0x183b34e30	std_pamsDriver	0x183999e70	atoi	命令行 gpus= 值	覆盖 GPU 数量 → pme_SolverParameters+0x70（AmsDataHeavy ctor 用它建 GPUDeviceManager）	dec_sta/S2_pamsDriver.c:1456-1461; dec_pme/P1_tree_params.c:199-236
+StaCore	ABA_PAMS_ENHANCEDSHIFTVALUE	0x183b33fc8	pme_SolverParameters::ctor + std_pamsDriver	0x183999c30 / 0x183999e70	atof	10.0 (0x40240000)；无移位且无全局移位时 2.0 (0x40000000)	max(默认, ((f·2π)²+β)^(1/2)) 封顶写入 SolverParameters+0x90	dec_sta/S1_sta_small.c:64-82; dec_sta/S2_pamsDriver.c:1554-1566
+StaCore	ABA_PAMS_GLOBALSHIFT	0x183b34d80	std_pamsDriver	0x183999e70	atof	2.0 (0x4000000000000000)；声学分支(local_25a4!=0)或 param_31 时强制 0.0	全局频率移位	dec_sta/S2_pamsDriver.c:1314-1331
+StaCore	ABA_PAMS_LAST_CUTOFF	0x183b34d98	std_pamsDriver	0x183999e70	atof	param_7*10.0	局部条件(local_257c!=0)下最后一档截断频率覆盖，(int)后使用	dec_sta/S2_pamsDriver.c:1333-1343
+StaCore	ABA_PAMS_SOLVER_TEST	0x1839f45e8	esi_AmsTestManager::ctor + std_pamsDriver	0x183700bc0 / 0x183999e70	atoi	0	>0 启用 AMS 测试管理器（outdir/job 路径建日志）；驱动器内 CombineRhsVectors	dec_sta/S1_sta_small.c:169-181; dec_sta/S2_pamsDriver.c:1433-1445
+StaCore	ABA_PAMS_EXPORT_SOLUTION	0x1839f4618	esi_AmsTestManager::esi_AmsTestManager	0x183700bc0	atoi	0	对象+0x854；>0 打开 "<job>_amsData.soln.N" 导出解向量	dec_sta/S1_sta_small.c:279-295
+StaCore	ABA_PAMS_EXPORT_SOLVER_DATA	0x1839f4638	esi_AmsTestManager::ExportIterations	0x183701550	逗号分隔整数列表	-	解析迭代号列表（数量→对象+0x820，数组→+0x818），按迭代导出求解器数据	dec_sta/S1_sta_small.c:339-420
+StaCore	ABA_PAMS_OPERATORS_EXPORT	0x183ae6e48	FUN_183700580 缓存全局 → std_pamsDriver / GenerateOperators / ProcessConstraints	0x183700580 / 0x183999e70 / 0x183917770 / 0x183918810	existence	-	导出 "<job>.stf"/"<job>.mas"/"<prefix>.orgK"/".orgM"/".orgK.constrained"	dec_sta/S1_sta_small.c:2603-2610; dec_sta/S2_pamsDriver.c:1349-1367; dec_sta/S1_sta_small.c:4076-4082,3040-3046,3139-3145
+StaCore	ABA_PAMS_ORTHOGONALITY_CHECK	0x183ae6fe8	ProcessConstraints + std_pamsDriver	0x183918810 / 0x183999e70	existence	-	导出二进制 orgK/orgM/_stf/_mas（vtable+0xc0）；驱动器末尾 "<job>.orth_K" 正交检查	dec_sta/S1_sta_small.c:3038-3046,3122-3150; dec_sta/S2_pamsDriver.c:1368-1402,2326+
+StaCore	ABA_PAMS_SKIP_CONSTRAINT	0x183ae6f88	std_PamsOperatorManager::ProcessConstraints	0x183918810	existence	-	跳过整个约束消除/初始装配块（goto）	dec_sta/S1_sta_small.c:3009-3013
+StaCore	ABA_PAMS_FULL_RETAINED	0x183ae6e68	std_PamsOperatorManager::ProcessConstraints	0x183918810	existence	-	param_6!=0 时默认调 SetupAuxiliaryNodes(false)；设置则不调（全部保留）	dec_sta/S1_sta_small.c:2764-2767
+StaCore	ABA_PAMS_SINGULARACOUSTICMODESSHIFT	0x183ae7050	std_PamsOperatorManager::ProcessConstraints	0x183918810	atof	1e-6 (0x3EB0C6F7A0B5ED8D)	奇异声学模态移位值（日志打印）	dec_sta/S1_sta_small.c:3096-3107
+StaCore	ABA_PAMS_CONSTRAINT_DEBUG	0x183ae72c0	ProcessConstraints / GenerateOperators / TransformOperator	0x183918810 / 0x183917770 / 0x18391e5a0	existence	-	约束调试输出（ProcessConstraints 打开调试分支；导出时 printf 提示；TransformOperator 参数3==0 时转稠密对比）	dec_sta/S1_sta_small.c:3367-3372,4083-4088,4851-4855
+StaCore	ABA_PAMS_NODUMP	0x183ae75c8	std_PamsOperatorManager::GenerateOperators	0x183917770	existence	-	[ASM] getenv 结果存 [RSP+0x48]，3 处 CMP 使用（抑制 dump）；反编译失真已用汇编确认	dec_sta/S1_sta_small.c:3838; out_sta/asm_genops.asm:17-19,90,203,332
+StaCore	ABA_PAMS_CHECKRESIDUAL	0x183ae7738	GenerateOperators + std_pamsDriver	0x183917770 / 0x183999e70	existence	-	导出 "<prefix>_fca.stf"；驱动器中做残差检查路径	dec_sta/S1_sta_small.c:4089-4095; dec_sta/S2_pamsDriver.c:839-858
+StaCore	ABA_PAMS_NOSUBSTRUCTUREGENERATE	0x183aefec0	std_amssol	0x18395d510	existence	-	跳过 std_SetupSubstructureGenerate（substructure generate 准备）	dec_sta/S1_sta_small.c:5487-5494
+StaCore	ABA_PAMS_SOLUTIONRHS_EXPORT	0x183b34850	std_pamsDriver	0x183999e70	existence	-	导出变换后的解 RHS 向量（4 处）	dec_sta/S2_pamsDriver.c:667-700,781-820,1774,1981
+StaCore	ABA_PAMS_EXPORT_ACOUSTICRHS	0x183b34ae0	std_pamsDriver	0x183999e70	existence	-	导出声学 RHS 向量	dec_sta/S2_pamsDriver.c:1020-1050
+StaCore	ABA_PAMS_EXPORT_RESIDUALVECTORS	0x183b34c10	std_pamsDriver	0x183999e70	existence	-	std_Export2DBlockedDenseArray "<prefix>_resvec"（RhsOperator#2）	dec_sta/S2_pamsDriver.c:1182-1198
+StaCore	ABA_PAMS_EXPORT_GLOMODES	0x183b35278	std_pamsDriver	0x183999e70	existence	-	导出 "<prefix>_gmodes"（全局模态）	dec_sta/S2_pamsDriver.c:2265-2286
+StaCore	ABA_PAMS_EXPORT_CONDENSEDOPERATORS	0x183b35300	std_pamsDriver	0x183999e70	existence	-	SMAEqsPmeCondensedOperators::ExportCondensedOperators	dec_sta/S2_pamsDriver.c:2287-2325
+StaCore	ABA_PAMS_EXPORT_STATICMODES	0x183b35348	std_pamsDriver	0x183999e70	existence	-	与 EXPORT_CONDENSEDOPERATORS 配合：导出时包含静态模态块（对象+0x40）	dec_sta/S2_pamsDriver.c:2294-2311
+StaCore	ABA_PAMS_DAMPING_OPERATORS_EXPORT	0x183b34df8	std_pamsDriver	0x183999e70	existence	-	导出阻尼算子 "<job>.vdp"（黏性）与 "<job>.sdp"（结构）	dec_sta/S2_pamsDriver.c:1403-1432
+StaCore	ABA_PAMS_EXPORT_GLOMODESSIM	0x183af1438	std_CopyEigenModesToSim	0x1839595c0	existence	-	std_ExportDenseMatrix "_gmodesSIM"	dec_sta/S1_sta_small.c:981-995
+StaCore	ABA_PAMS_EXPORT_MODALOPERATORS	0x183af10e8	std_amssol	0x18395d510	existence	-	导出 _modalViscDampingSIM/_modalStrDampingSIM/_modalAcousViscDampingSIM/_modalRhs/_modalRhsDampSing 等（6 处）	dec_sta/S1_sta_small.c:7337-7530
+StaCore	ABA_PAMS_PRINT_RESIDUAL_NODES	0x183af17e8	std_SetSelectiveRecoveryAndResidualVectorDofs	0x18395b9d0	existence	-	stdout 打印 " *** RESIDUAL DOF INFO ***" 及节点列表	dec_sta/S1_sta_small.c:1455-1480
+StaCore	ABQ_AMS_RESIDUAL_MODE	0x183af17d0	std_SetSelectiveRecoveryAndResidualVectorDofs	0x18395b9d0	existence	-	残差模态模式：把残余自由度索引经 SMAFsmModalSystem/elp_Manager 重映射	dec_sta/S1_sta_small.c:1422-1453
+StaCore	ABA_SUBSTRUCTUREBWDPATH_ALL	0x183ae9b28	std_SubGenSolver::BackwardPass	0x183934290	existence	-	回代按"全部一次"路径（优先于 THIRD）	dec_sta/S1_sta_small.c:1694-1710
+StaCore	ABA_SUBSTRUCTUREBWDPATH_THIRD	0x183ae9b48	std_SubGenSolver::BackwardPass	0x183934290	existence	-	回代按"三分"路径（ALL 未设置时生效）	dec_sta/S1_sta_small.c:1694-1699
+StaCore	ABA_GENERATE_ADAMS_J6	0x183adafa8	std_FlexibleBody::Adams	0x1838c14b0	existence	-	Adams 柔性体导出包含 J6（陀螺/转动惯量项）	dec_sta/S1_sta_small.c:1974-1976
+StaCore	ABA_DYN_DIAGNOSTICS	(非AMS前缀,附加)	std_amssol + std_pamsDriver	0x18395d510 / 0x183999e70	existence	-	std_pamsDriver: fopen("<job>.pms","w") PAMS 驱动日志；std_amssol: 取 outdir 路径	dec_sta/S2_pamsDriver.c:296-315; dec_sta/S1_sta_small.c:5396-5401
+StaCore	ABA_SKIP_PF_CALCULATION_FOR_AMS	(附加)	std_amssol	0x18395d510	atoi	0	0=正常算 RigidBodyInertiaLoad(PF)；1/2=跳过；>=3 视为 1（标志）	dec_sta/S1_sta_small.c:5918-5944
+StaCore	ABA_FREQ_NO_LC	(附加)	std_amssol	0x18395d510	existence	-	跳过 SMAStaLCUtilities::GetLCDataForAMS 载荷工况数据	dec_sta/S1_sta_small.c:6067-6090
+StaCore	ABA_NEW_NODAL_CONSTRAINTS	(附加)	std_PamsOperatorManager::GenerateNodalConstraints(New) 区域	0x183918810 所在函数族	existence	-	选择新结点约束生成路径（消费细节未深挖）	dec_sta/S1_sta_small.c:3680
+StaCore	ABA_NEW_APPLY_CONSTRAINTS	(附加)	std_PamsOperatorManager::ApplyBoundaryConditions 区域	同上	existence	-	选择新约束施加路径（消费细节未深挖）	dec_sta/S1_sta_small.c:3722

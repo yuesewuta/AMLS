@@ -1,0 +1,58 @@
+{
+ "evidence_id": "ev_f99f0f405311a747d6f3a6aed449efcda877e1d3482eb061984ebb629f21b639",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x18010c040",
+   "0x1800a87f0",
+   "0x1800a8840",
+   "0x1800a8950",
+   "0x1800a8ab0",
+   "0x1800a8d90",
+   "0x1800a8e40",
+   "0x1800a8f60"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x18010c040",
+   "name": "pme_AmsReductionPhase::pme_AmsReductionPhase",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800a87f0",
+   "name": "pme_AmsReductionPhase::CreateAuxData",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800a8840",
+   "name": "pme_AmsReductionPhase::DeleteAuxData",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800a8950",
+   "name": "pme_AmsReductionPhase::Enter",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800a8ab0",
+   "name": "pme_AmsReductionPhase::Execute",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800a8d90",
+   "name": "pme_AmsReductionPhase::ExecuteMultiThreaded",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800a8e40",
+   "name": "pme_AmsReductionPhase::Exit",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800a8f60",
+   "name": "pme_AmsReductionPhase::PhaseThreadTask",
+   "status": "ok"
+  }
+ ]
+}
