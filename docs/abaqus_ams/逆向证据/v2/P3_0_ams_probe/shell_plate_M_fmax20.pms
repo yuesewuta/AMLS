@@ -1,0 +1,121 @@
+ ======================================================================
+ ===                     Start of PAMS Driver                       ===
+ ======================================================================
+ Maximum frequency                             |      20.00 Hz
+ Mimimum frequency                             |   0.00e+00 Hz
+ AMS cutoff1                                   |       5.00   
+ AMS cutoff2                                   |       1.70   
+ AMS cutoff3                                   |       1.10   
+ Number of requested eigenvalues***            |         20     
+ Number of dense    rhs vectors                |          6     
+ Number of acoustic rhs vectors                |          0     
+ Number of solution rhs vectors                |          0     
+ Number of initial residual vectors            |          0     
+ Number of residual vector dofs                |          0     
+ Number of initial selective dofs              |          0     
+ Number of retained dofs                       |          0     
+ Number of solver threads                      |          4     
+ Memory limit from CacheManager                |  12981.600 MB
+ Maximum memory available from limit           |  12902.049 MB
+ ----------------------------------------------------------------------
+ *PROCESSING CONSTRAINTS-START
+ Number of equations to be formed              |      18150 
+ Number of Lagrange multiplier constraints     |          0 
+ Number of boundary constraints                |        150 
+ *PROCESSING CONSTRAINTS-END
+ *ELAPSED TIME: Processing Constraints              =       0.01 sec
+
+ *METIS ORDERING-START
+ *METIS ORDERING-END
+ *ELAPSED TIME: Metis ordering                      =       0.03 sec
+
+ Number of original solver dofs = 18150
+ Number of global nodes         = 3025
+ *BUILD TREE AFTER METIS-START
+ numSolverNodes      =       3025 | numActiveNodes   = 3025
+ numRetainedNodes    =          0 | numResidualNodes = 0
+ numUnconnectedNodes =          0 | numRetainedNodes(orderingHandler) = 0
+ numOverlapNodes     =          0 
+ numFreeNodes  = 0
+ numberOfTrees = 1
+ ntrees = 1
+ *BUILD TREE AFTER METIS-END
+ *ELAPSED TIME: build tree after metis              =       0.01 sec
+
+ *SYMBOLIC FACTOR-START
+ *SYMBOLIC FACTOR-END
+ *ELAPSED TIME: symbolic factor                     =       0.01 sec
+
+ Number of System Dofs = 18150
+ Number of Solver Dofs = 18150
+ *TRANSFORM DENSE RHS VECTORS-START
+ Original row    block size        :       1024 
+ Original column block size        :          6 
+ Actual   column block size        :          3 
+ Size of work space for permutation       |        0.462296 MB
+ ==================== Permutation Timing Data ====================
+ Read    vectors                          |       0.00 sec. 
+ Write   vectors                          |       0.00 sec. 
+ Permute vectors                          |       0.00 sec. 
+ -----------------------------------------------------------------
+ *TRANSFORM DENSE RHS VECTORS-END
+ *ELAPSED TIME: transform dense rhs vectors         =       0.01 sec
+
+ *ASSEMBLE OPERATORS-START
+ Number of Nonzeros in M  = 76470
+ Number of Nonzeros in K  = 483429
+ *ASSEMBLE OPERATORS-END
+ *ELAPSED TIME: assemble operators                  =       0.04 sec
+
+ *PAMS EIGENSOLVER-START
+
+      ===   Number of computed eigenmodes:       20   === 
+
+     mode           cycles       eigenvalue          radians 
+
+        1     5.897639e-03     1.373144e-03     3.705596e-02 
+        2     3.691060e-02     5.378510e-02     2.319161e-01 
+        3     5.883527e-02     1.366581e-01     3.696729e-01 
+        4     1.035992e-01     4.237141e-01     6.509333e-01 
+        5     1.799773e-01     1.278778e+00     1.130831e+00 
+        6     2.038111e-01     1.639892e+00     1.280583e+00 
+        7     3.111660e-01     3.822470e+00     1.955114e+00 
+        8     3.382818e-01     4.517697e+00     2.125487e+00 
+        9     4.581200e-01     8.285490e+00     2.878453e+00 
+       10     5.071593e-01     1.015427e+01     3.186576e+00 
+       11     6.256276e-01     1.545224e+01     3.930934e+00 
+       12     7.102605e-01     1.991567e+01     4.462698e+00 
+       13     8.176220e-01     2.639155e+01     5.137271e+00 
+       14     9.407351e-01     3.493771e+01     5.910813e+00 
+       15     9.835737e-01     3.819210e+01     6.179976e+00 
+       16     1.037220e+00     4.247187e+01     6.517045e+00 
+       17     1.038504e+00     4.257707e+01     6.525111e+00 
+       18     1.147995e+00     5.202830e+01     7.213065e+00 
+       19     1.227923e+00     5.952535e+01     7.715267e+00 
+       20     1.286773e+00     6.536776e+01     8.085033e+00 
+
+ *PAMS EIGENSOLVER-END
+ *ELAPSED TIME: AMS eigensolver                     =       0.68 sec
+
+ *PERMUTE GLOBALMODES-START
+ *- FULL RECOVERY-START
+ *-- Full Recovery Without Constraints:Permutation Only
+ *** EIGENMODES **
+ Original row    block size        :       1024 
+ Original column block size        :         20 
+ Actual   column block size        :         10 
+ Size of work space for permutation       |        1.540985 MB
+ ==================== Permutation Timing Data ====================
+ Read    vectors                          |       0.00 sec. 
+ Write   vectors                          |       0.00 sec. 
+ Permute vectors                          |       0.00 sec. 
+ -----------------------------------------------------------------
+ *- FULL RECOVERY-END
+ *PERMUTE GLOBALMODES-END
+ *ELAPSED TIME: permute globalmodes                 =       0.02 sec
+
+ *ELAPSED TIME: total pams driver                   =       0.87 sec
+
+ ======================================================================
+ ===                       End of PAMS Driver                       ===
+ ======================================================================

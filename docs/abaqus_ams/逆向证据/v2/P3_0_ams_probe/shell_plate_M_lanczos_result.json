@@ -1,0 +1,158 @@
+{
+ "case": "shell_plate",
+ "size": "M",
+ "title": "S4R 悬臂平板（纯壳）",
+ "elements": [
+  "S4R"
+ ],
+ "connections": [],
+ "constraints": [
+  "encastre"
+ ],
+ "eigensolver": "LANCZOS",
+ "job": "shell_plate_lanczos",
+ "dir": "bench_abaqus/v2/shell_plate_M",
+ "cpus": 4,
+ "completed": true,
+ "launcher_wall_s": 46.4,
+ "launcher": "exit=0\nAnalysis initiated from SIMULIA established products\nAbaqus JOB shell_plate_lanczos\nAbaqus 2020\nBegin Analysis Input File Processor\n12/9/2026 8:59:20 PM\nRun pre.exe\n12/9/2026 8:59:34 PM\nEnd Analysis Input File Processor\nBegin Abaqus/Standard Analysis\n12/9/2026 8:59:34 PM\nRun standard.exe\n12/9/2026 8:59:52 PM\nEnd Abaqus/Standard Analysis\nBegin SIM Wrap-up\n12/9/2026 8:59:54 PM\nRun SMASimUtility.exe\n12/9/2026 8:59:55 PM\nEnd SIM Wrap-up\nAbaqus JOB shell_plate_lanczos COMPLETED\n\nAbaqus License Manager checked out the following licenses:\nAbaqus/Foundation checked out 5 tokens from Flexnet server localhost.\n<1019 out of 1024 licenses remain available>.\n",
+ "n_variables": 18150,
+ "n_elements": 2880,
+ "n_nodes": 3025,
+ "ams_params": {
+  "nev": 20,
+  "fmax": 3.0,
+  "fmin": 0.0
+ },
+ "modes": [
+  [
+   1,
+   0.00137222,
+   0.0370435,
+   0.00589566
+  ],
+  [
+   2,
+   0.0537841,
+   0.23191,
+   0.0369102
+  ],
+  [
+   3,
+   0.13666,
+   0.36967,
+   0.0588351
+  ],
+  [
+   4,
+   0.42371,
+   0.65093,
+   0.1036
+  ],
+  [
+   5,
+   1.2788,
+   1.1308,
+   0.17998
+  ],
+  [
+   6,
+   1.6399,
+   1.2806,
+   0.20381
+  ],
+  [
+   7,
+   3.8225,
+   1.9551,
+   0.31117
+  ],
+  [
+   8,
+   4.5177,
+   2.1255,
+   0.33828
+  ],
+  [
+   9,
+   8.2855,
+   2.8784,
+   0.45812
+  ],
+  [
+   10,
+   10.154,
+   3.1866,
+   0.50716
+  ],
+  [
+   11,
+   15.452,
+   3.9309,
+   0.62563
+  ],
+  [
+   12,
+   19.916,
+   4.4627,
+   0.71026
+  ],
+  [
+   13,
+   26.391,
+   5.1373,
+   0.81762
+  ],
+  [
+   14,
+   34.937,
+   5.9108,
+   0.94073
+  ],
+  [
+   15,
+   38.192,
+   6.1799,
+   0.98357
+  ],
+  [
+   16,
+   42.471,
+   6.517,
+   1.0372
+  ],
+  [
+   17,
+   42.577,
+   6.5251,
+   1.0385
+  ],
+  [
+   18,
+   52.028,
+   7.213,
+   1.148
+  ],
+  [
+   19,
+   59.524,
+   7.7152,
+   1.2279
+  ],
+  [
+   20,
+   65.367,
+   8.085,
+   1.2868
+  ]
+ ],
+ "errors": [],
+ "warnings": [],
+ "time_user_s": 3.5,
+ "time_system_s": 0.7,
+ "time_total_s": 4.2,
+ "time_wall_s": 4.0,
+ "pams_times_s": {},
+ "ams_domain": {},
+ "msg_errors": []
+}

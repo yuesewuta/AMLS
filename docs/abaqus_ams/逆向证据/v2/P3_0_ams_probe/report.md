@@ -63,3 +63,22 @@
 
 - P1.5：对全部 S 档算例和 1 个 M / 1 个 L 档算例按本方式批量采集，解析成 JSON，汇总成 `算例体系.md` 与 `探针与可观测量.md`。
 - R1：用 METIS 4.0.3（nseps=5 + Abaqus 随机数）+ PmeCore 符号分解复刻，对每超节点表的 IntSize / ExtSize / Level 逐行对账；这是“排序 → 超节点树”这一段逆向结论正确与否的判定实验。
+
+## 7. fmax 标定规则的缺陷（实测，`shell_plate_M`）
+
+同一模型只改 `*FREQUENCY` 数据行的最高关注频率，其余不变；参考解用 Lanczos（`bench_abaqus/v2/shell_plate_M/result_lanczos.json`，.dat 6 位有效数字）。
+
+| fmax | 缩聚维数 p | 有局部模态的叶子 | 叶子保留的局部模态数 | AMS 前 20 阶对 Lanczos 的最大偏差 | 第 1 阶偏差 | 约化 / 缩聚特征求解 耗时 |
+|---|---|---|---|---|---|---|
+| 3 Hz（原标定：第 40 阶 Lanczos 频率） | 204 | 2 / 64 | 0 或 1 | **6.16e-2** | +6.16e-2 | 0.40 / 0.12 s |
+| 20 Hz | 1062 | 64 / 64 | 2–6 | 3.36e-4 | +3.36e-4 | 0.33 / 0.21 s |
+| 40 Hz | 1683 | 64 / 64 | 5–10 | 5.72e-5 | +5.72e-5 | 0.21 / 0.50 s |
+
+结论：
+
+1. “fmax 取第 40 阶频率”这条标定规则对大一些的模型不成立：`shell_plate_M` 在 fmax = 3 Hz 时 cutoff1·fmax = 15 Hz 低于叶子子结构的最低局部频率，64 个叶子里 62 个一个局部模态都没保留，第一阶全局模态（0.0063 Hz）只靠约束模态和高层的少量模态表示，频率偏高 6.2%。S 档 `shell_plate_S`（fmax = 12.27 Hz）没有这个问题（对 Lanczos ≤ 6.4e-4）。
+2. 误差随 fmax 增大单调收敛（6e-2 → 3e-4 → 6e-5），且全部是 AMS 偏高（Rayleigh-Ritz 上界性质），说明这不是实现或读数问题，而是截断不足。
+3. 另一个实验：`ABA_PME4_DIRECTSOLVESIZE=50` 只把打印的 “problem Size for Direct Solve” 从 3000 改成 50，求解路径不变（仍然是 1 个超级结构、直接解，特征值与基线逐位相同）。原因：子树合并目标规模仍是 3000（`SP+0xa0`，≤3000 时强制 3000），p ≤ 3000 时从叶子沿父链上溯总能一直走到根，只会得到 1 个子树。**要在小模型上触发蒸馏 / V1 / Ritz 路径只能让 p > 3000**（提高 fmax 或加大模型）。
+4. 对算例体系的修订：M / L / XL 档的 fmax 改为“从第 40 阶频率起逐次翻倍，直到 AMS 对 Lanczos 前 20 阶偏差 ≤ 1e-4”，并记录 p；至少要有一个算例 p > 3000 以覆盖大问题路径。
+
+文件：`shell_plate_M_fmax{20,40}.ams`、`shell_plate_M_fmax{3,20,40}.pms`、`shell_plate_M_lanczos_result.json`、`shell_plate_M_DIRECTSOLVESIZE_50.ams`。
