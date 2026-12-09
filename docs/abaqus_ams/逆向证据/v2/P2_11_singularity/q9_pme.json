@@ -1,0 +1,7 @@
+[
+ {"name":"dec_redeigsolphase","tool":"procedure_pseudo_code","args":{"procedure":"0x1800a7390"}},
+ {"name":"sp_phases","tool":"search_procedures","args":{"pattern":"AmsReductionPhase|AmsRecoveryPhase|RedEigSolPhase","mode":"regex"}},
+ {"name":"dec_0ec170","tool":"procedure_pseudo_code","args":{"procedure":"0x1800ec170"}},
+ {"name":"resolve_34b70","tool":"resolve_containing_procedure","args":{"address":"0x180034b70"}},
+ {"name":"xr_excctor","tool":"xrefs","args":{"address":"0x1800a7b50"}}
+]

@@ -1,0 +1,4 @@
+[
+ {"name":"resolve_singacous_shift","tool":"resolve_containing_procedure","args":{"address":"0x18391933e"}},
+ {"name":"sp_subgendm","tool":"search_procedures","args":{"pattern":"sub_genDataManager","mode":"regex"}}
+]

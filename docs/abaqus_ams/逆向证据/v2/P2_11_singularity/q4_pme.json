@@ -1,0 +1,8 @@
+[
+ {"name":"dec_exc","tool":"batch_decompile","args":{"addresses":["0x1800a84c0","0x18010c3e0","0x1800a80e0","0x1800a8200","0x1800a8210","0x1800a8330","0x1800a8450"]}},
+ {"name":"dec_errhandler","tool":"batch_decompile","args":{"addresses":["0x18009b380","0x18009b400","0x18009b500","0x18009b740","0x18009b860"]}},
+ {"name":"callers_rederrors","tool":"procedure_callers","args":{"procedure":"0x18009b740"}},
+ {"name":"callers_verify","tool":"procedure_callers","args":{"procedure":"0x1800a84c0"}},
+ {"name":"ss_shiftvalue_pme","tool":"search_strings","args":{"pattern":"[Ss]hift value|SHIFT VALUE","mode":"regex"}},
+ {"name":"sp_pme_bc","tool":"search_procedures","args":{"pattern":"ApplyBoundaryConditions|FixedDof|SPC_","mode":"regex"}}
+]

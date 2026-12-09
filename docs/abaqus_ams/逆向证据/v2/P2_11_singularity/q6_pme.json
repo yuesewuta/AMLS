@@ -1,0 +1,7 @@
+[
+ {"name":"dec_verify_callers","tool":"batch_decompile","args":{"addresses":["0x1800340d0","0x180034b70","0x1800ec170"]}},
+ {"name":"callers_errorpresent","tool":"procedure_callers","args":{"procedure":"0x18010c3e0"}},
+ {"name":"callers_rse","tool":"procedure_callers","args":{"procedure":"0x18009b500"}},
+ {"name":"callers_recerr","tool":"procedure_callers","args":{"procedure":"0x18009b400"}},
+ {"name":"xr_globalshift","tool":"xrefs","args":{"address":"0x180163df0"}}
+]

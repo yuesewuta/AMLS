@@ -1,0 +1,8 @@
+[
+ {"name":"bytes_a16bd0","tool":"read_bytes","args":{"address":"0x183a16bd0","length":8}},
+ {"name":"bytes_a1f340","tool":"read_bytes","args":{"address":"0x183a1f340","length":16}},
+ {"name":"bytes_a01ed8","tool":"read_bytes","args":{"address":"0x183a01ed8","length":8}},
+ {"name":"bytes_ffb60","tool":"read_bytes","args":{"address":"0x1839ffb60","length":8}},
+ {"name":"bytes_a131c0","tool":"read_bytes","args":{"address":"0x183a131c0","length":8}},
+ {"name":"bytes_a03610","tool":"read_bytes","args":{"address":"0x183a03610","length":16}}
+]

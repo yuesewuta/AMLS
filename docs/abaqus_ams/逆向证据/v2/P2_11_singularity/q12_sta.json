@@ -1,0 +1,7 @@
+[
+ {"name":"bytes_perturb_const","tool":"read_bytes","args":{"address":"0x183a280c0","length":8}},
+ {"name":"bytes_init1","tool":"read_bytes","args":{"address":"0x1839ffb58","length":8}},
+ {"name":"bytes_init2","tool":"read_bytes","args":{"address":"0x1839fe0c8","length":8}},
+ {"name":"callers_procconstraints","tool":"procedure_callers","args":{"procedure":"0x183918810"}},
+ {"name":"sp_staamsops","tool":"search_procedures","args":{"pattern":"AmsSubOperatorManager::(?!Copy|Get)","mode":"regex"}}
+]

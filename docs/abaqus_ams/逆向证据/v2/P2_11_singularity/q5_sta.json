@@ -1,0 +1,5 @@
+[
+ {"name":"xr_singacous_shift","tool":"xrefs","args":{"address":"0x183ae7078"}},
+ {"name":"dec_staticsubgendriver","tool":"procedure_pseudo_code","args":{"procedure":"0x183826c30"}},
+ {"name":"resolve_caller_perturb","tool":"resolve_containing_procedure","args":{"address":"0x183826c30"}}
+]

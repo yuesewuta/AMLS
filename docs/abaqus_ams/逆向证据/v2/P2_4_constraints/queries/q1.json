@@ -1,0 +1,9 @@
+[
+ {"name":"srch_constraint","tool":"search_procedures","args":{"pattern":"Constraint","mode":"regex"}},
+ {"name":"pc_ProcessConstraints","tool":"procedure_pseudo_code","args":{"procedure":"0x183918810"}},
+ {"name":"callees_ProcessConstraints","tool":"procedure_callees","args":{"procedure":"0x183918810"}},
+ {"name":"str_multiplier","tool":"search_strings","args":{"pattern":"multiplier","mode":"regex"}},
+ {"name":"str_formed","tool":"search_strings","args":{"pattern":"to be formed","mode":"literal"}},
+ {"name":"srch_enforce","tool":"search_procedures","args":{"pattern":"EnforceSpecialDofs","mode":"regex"}},
+ {"name":"str_skip_constraint","tool":"search_strings","args":{"pattern":"ABA_PAMS_SKIP_CONSTRAINT","mode":"literal"}}
+]

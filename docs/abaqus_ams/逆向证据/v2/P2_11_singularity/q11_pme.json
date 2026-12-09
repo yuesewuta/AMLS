@@ -1,0 +1,7 @@
+[
+ {"name":"dec_phases","tool":"batch_decompile","args":{"addresses":["0x1800a8ab0","0x1800a6ef0","0x18001f8f0"]}},
+ {"name":"resolve_excctor","tool":"resolve_containing_procedure","args":{"address":"0x1800981e0"}},
+ {"name":"callers_abc","tool":"procedure_callers","args":{"procedure":"0x180034790"}},
+ {"name":"dec_applybc","tool":"procedure_pseudo_code","args":{"procedure":"0x180034790"}},
+ {"name":"sp_heavyboundary","tool":"search_procedures","args":{"pattern":"SetBoundary|InitBoundary|FillBoundary|MarkDof|SetFixed","mode":"regex"}}
+]

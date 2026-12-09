@@ -1,0 +1,8 @@
+[
+ {"name":"sp_perturbdiag","tool":"search_procedures","args":{"pattern":"PerturbDiagonal","mode":"regex"}},
+ {"name":"sp_rbconst","tool":"search_procedures","args":{"pattern":"RBConstant|EliminateAcous","mode":"regex"}},
+ {"name":"sp_calcstaticmodes","tool":"search_procedures","args":{"pattern":"CalculateStaticModes|StaticModes","mode":"regex"}},
+ {"name":"ss_pivot","tool":"search_strings","args":{"pattern":"[Pp]ivot","mode":"regex"}},
+ {"name":"ss_sing","tool":"search_strings","args":{"pattern":"ingular","mode":"regex"}},
+ {"name":"ss_globalshift","tool":"search_strings","args":{"pattern":"[Gg]lobal shift","mode":"regex"}}
+]

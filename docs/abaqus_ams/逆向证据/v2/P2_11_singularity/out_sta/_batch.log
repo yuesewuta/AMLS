@@ -1,0 +1,5 @@
+[+0.0s] ok   bytes_perturb_const (read_bytes) 0.0s 3629B
+[+0.0s] ok   bytes_init1 (read_bytes) 0.0s 3629B
+[+0.0s] ok   bytes_init2 (read_bytes) 0.0s 3629B
+[+0.0s] ok   callers_procconstraints (procedure_callers) 0.0s 3453B
+[+0.0s] ok   sp_staamsops (search_procedures) 0.0s 4611B

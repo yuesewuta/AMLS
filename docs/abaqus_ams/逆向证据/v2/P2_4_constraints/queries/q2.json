@@ -1,0 +1,9 @@
+[
+ {"name":"pc_bigmass","tool":"procedure_pseudo_code","args":{"procedure":"0x1837f5a10"}},
+ {"name":"asm_ProcessConstraints","tool":"procedure_assembly","args":{"procedure":"0x183918810"}},
+ {"name":"asm_ApplyBC","tool":"procedure_assembly","args":{"procedure":"0x183916260"}},
+ {"name":"srch_lmnodes","tool":"search_procedures","args":{"pattern":"DetermineLMNodes","mode":"regex"}},
+ {"name":"asm_TransformOperator","tool":"procedure_assembly","args":{"procedure":"0x18391e5a0"}},
+ {"name":"pc_assemble","tool":"procedure_pseudo_code","args":{"procedure":"0x183903b60"}},
+ {"name":"str_counts","tool":"search_strings","args":{"pattern":"Number of (dependent dofs|boundary constraints|equations)","mode":"regex"}}
+]

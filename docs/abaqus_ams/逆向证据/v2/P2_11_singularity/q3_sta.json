@@ -1,0 +1,7 @@
+[
+ {"name":"dec_perturbdiag","tool":"procedure_pseudo_code","args":{"procedure":"0x183826830"}},
+ {"name":"callers_perturbdiag","tool":"procedure_callers","args":{"procedure":"0x183826830"}},
+ {"name":"xr_acousrb","tool":"xrefs","args":{"address":"0x1839c7468"}},
+ {"name":"ss_shiftvalue","tool":"search_strings","args":{"pattern":"[Ss]hift value|SHIFT VALUE","mode":"regex"}},
+ {"name":"sp_sta_errhandler","tool":"search_procedures","args":{"pattern":"ErrorHandler","mode":"regex"}}
+]

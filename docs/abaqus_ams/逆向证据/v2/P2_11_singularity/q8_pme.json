@@ -1,0 +1,7 @@
+[
+ {"name":"resolve_rse_caller","tool":"resolve_containing_procedure","args":{"address":"0x1800a7390"}},
+ {"name":"resolve_globalshift_print","tool":"resolve_containing_procedure","args":{"address":"0x18001fafb"}},
+ {"name":"xr_errorpresent","tool":"xrefs","args":{"address":"0x18010c3e0"}},
+ {"name":"xr_rederrors","tool":"xrefs","args":{"address":"0x18009b740"}},
+ {"name":"xr_recerr","tool":"xrefs","args":{"address":"0x18009b400"}}
+]

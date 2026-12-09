@@ -1,0 +1,8 @@
+[
+ {"name":"sp_pme_perturb","tool":"search_procedures","args":{"pattern":"Perturb","mode":"regex"}},
+ {"name":"sp_pme_acous","tool":"search_procedures","args":{"pattern":"RBConstant|EliminateAcous|AcousticVector|AcousticRB","mode":"regex"}},
+ {"name":"sp_pme_excmeths","tool":"search_procedures","args":{"pattern":"AmsReductionExceptions","mode":"regex"}},
+ {"name":"sp_pme_errhandler","tool":"search_procedures","args":{"pattern":"ErrorHandler|HandleError|CheckExceptions|VerifyExceptions","mode":"regex"}},
+ {"name":"ss_pme_sing","tool":"search_strings","args":{"pattern":"ingular","mode":"regex"}},
+ {"name":"ss_pme_pivot","tool":"search_strings","args":{"pattern":"ivot","mode":"regex"}}
+]

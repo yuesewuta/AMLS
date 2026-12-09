@@ -1,0 +1,5 @@
+[+0.2s] ok   dec_phases (batch_decompile) 0.2s 528B + dec_phases.c + dec_phases.meta.json
+[+0.2s] ok   resolve_excctor (resolve_containing_procedure) 0.0s 4349B
+[+0.2s] ok   callers_abc (procedure_callers) 0.0s 3433B
+[+0.2s] ok   dec_applybc (procedure_pseudo_code) 0.0s 178B + dec_applybc.c + dec_applybc.meta.json
+[+0.2s] ok   sp_heavyboundary (search_procedures) 0.0s 3552B
