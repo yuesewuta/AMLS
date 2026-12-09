@@ -1,0 +1,46 @@
+{
+ "evidence_id": "ev_3104193e4e2d84b2370465f1efaeb8ca96d3c3263f0e3981bd57f41ca59fe4a2",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x18003ce10",
+   "0x18003d3c0",
+   "0x18003da70",
+   "0x18003dd80",
+   "0x18003d5c0",
+   "0x18003d080"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x18003ce10",
+   "name": "SMAEqsPmeMBwdUpdOnlyTask::AssembleMuBwdBlock",
+   "status": "ok"
+  },
+  {
+   "address": "0x18003d3c0",
+   "name": "SMAEqsPmeMBwdUpdOnlyTask::FormCompleteMuBlock",
+   "status": "ok"
+  },
+  {
+   "address": "0x18003da70",
+   "name": "SMAEqsPmeMBwdUpdOnlyTask::UpdateMuBwdBlock",
+   "status": "ok"
+  },
+  {
+   "address": "0x18003dd80",
+   "name": "SMAEqsPmeMBwdUpdOnlyTask::UpdateMuBwdOneChildMultipleStrips",
+   "status": "ok"
+  },
+  {
+   "address": "0x18003d5c0",
+   "name": "SMAEqsPmeMBwdUpdOnlyTask::NumberOfChildrenInBlock",
+   "status": "ok"
+  },
+  {
+   "address": "0x18003d080",
+   "name": "SMAEqsPmeMBwdUpdOnlyTask::ComputeTaskFlops",
+   "status": "ok"
+  }
+ ]
+}

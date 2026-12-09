@@ -1,0 +1,16 @@
+{
+ "evidence_id": "ev_6de485c875f3b47501c6c68d1ff60530f2366f1c3fbba8ad2691a73c53d7eb06",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x180050d70"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x180050d70",
+   "name": "SMAEqsPmeSMPAuxData::FormModeStrips",
+   "status": "ok"
+  }
+ ]
+}

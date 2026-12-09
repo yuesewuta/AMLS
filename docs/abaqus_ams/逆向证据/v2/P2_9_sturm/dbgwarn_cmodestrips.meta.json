@@ -1,0 +1,34 @@
+{
+ "evidence_id": "ev_ff9f01e0bc27d9e714f703e4e7f5d3ea8fe2b33b1aac6eb32ea56c23185b1cec",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x1800217c0",
+   "0x18004f5d0",
+   "0x18004f710",
+   "0x18004f860"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x1800217c0",
+   "name": "SMAEqsPmeDbgPrintItemStruct2",
+   "status": "ok"
+  },
+  {
+   "address": "0x18004f5d0",
+   "name": "SMAEqsPmeSMPAuxData::CreateMCModeStrips",
+   "status": "ok"
+  },
+  {
+   "address": "0x18004f710",
+   "name": "SMAEqsPmeSMPAuxData::CreateSDCModeStrips",
+   "status": "ok"
+  },
+  {
+   "address": "0x18004f860",
+   "name": "SMAEqsPmeSMPAuxData::CreateVDCModeStrips",
+   "status": "ok"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+[
+ {"name":"asm_mfwdred","tool":"procedure_assembly","args":{"procedure":"0x18003f3a0"}},
+ {"name":"asm_mbwdupd","tool":"procedure_assembly","args":{"procedure":"0x18003e1b0"}},
+ {"name":"asm_mbwdupdfwd","tool":"procedure_assembly","args":{"procedure":"0x18003c770"}},
+ {"name":"asm_mbwdredlast","tool":"procedure_assembly","args":{"procedure":"0x18003bb00"}},
+ {"name":"asm_mbwdupdonly","tool":"procedure_assembly","args":{"procedure":"0x18003d5f0"}},
+ {"name":"asm_mcleanup","tool":"procedure_assembly","args":{"procedure":"0x18003e850"}},
+ {"name":"alloc_funcs","tool":"batch_decompile","args":{"addresses":["0x18004e920","0x18004edf0","0x18004e630","0x18004e880"]}}
+]

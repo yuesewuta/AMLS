@@ -1,0 +1,3 @@
+[+0.7s] ok   kshfactor_pt (procedure_pseudo_code) 0.7s 178B + kshfactor_pt.c + kshfactor_pt.meta.json
+[+0.8s] ok   asm_kshfactor_pt (procedure_assembly) 0.1s 175B + asm_kshfactor_pt.asm + asm_kshfactor_pt.meta.json
+[+0.8s] ok   asm_sturmcheck_normal (procedure_assembly) 0.0s 175B + asm_sturmcheck_normal.asm + asm_sturmcheck_normal.meta.json

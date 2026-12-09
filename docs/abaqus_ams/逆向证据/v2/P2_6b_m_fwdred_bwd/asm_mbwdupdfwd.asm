@@ -1,0 +1,417 @@
+0x18003c770: MOV dword ptr [RSP + 0x20], R9D
+0x18003c775: MOV qword ptr [RSP + 0x8], RCX
+0x18003c77a: PUSH RBP
+0x18003c77b: PUSH RBX
+0x18003c77c: PUSH RSI
+0x18003c77d: PUSH RDI
+0x18003c77e: PUSH R12
+0x18003c780: PUSH R13
+0x18003c782: PUSH R14
+0x18003c784: PUSH R15
+0x18003c786: LEA RBP, [RSP + -0x108]
+0x18003c78e: SUB RSP, 0x208
+0x18003c795: MOV RAX, qword ptr [RCX + 0x30]
+0x18003c799: MOV R13D, R9D
+0x18003c79c: MOV R15, qword ptr [RCX + 0x38]
+0x18003c7a0: MOV EBX, R8D
+0x18003c7a3: MOVSXD R12, EDX
+0x18003c7a6: IMUL R11, R12, 0xa8
+0x18003c7ad: MOV EDI, dword ptr [RAX + 0x4]
+0x18003c7b0: MOV R10, qword ptr [R15 + 0x20]
+0x18003c7b4: MOV dword ptr [RBP + -0x80], EDI
+0x18003c7b7: MOV qword ptr [RBP + -0x50], R12
+0x18003c7bb: MOV R9D, dword ptr [R11 + R10*0x1 + 0x8c]
+0x18003c7c3: MOV ESI, R9D
+0x18003c7c6: MOV RAX, qword ptr [R11 + R10*0x1 + 0x68]
+0x18003c7cb: MOV qword ptr [RBP + -0x18], RAX
+0x18003c7cf: LEA EAX, [RDI + -0x1]
+0x18003c7d2: ADD EAX, R9D
+0x18003c7d5: SUB R9D, dword ptr [R11 + R10*0x1 + 0x80]
+0x18003c7dd: MOV R11D, dword ptr [R11 + R10*0x1 + 0x38]
+0x18003c7e2: CDQ
+0x18003c7e3: IDIV EDI
+0x18003c7e5: LEA R14D, [RAX + -0x1]
+0x18003c7e9: MOV EAX, R14D
+0x18003c7ec: IMUL EAX, EDI
+0x18003c7ef: SUB ESI, EAX
+0x18003c7f1: LEA EAX, [RDI + -0x1]
+0x18003c7f4: ADD EAX, R9D
+0x18003c7f7: CDQ
+0x18003c7f8: IDIV EDI
+0x18003c7fa: MOV R8D, EAX
+0x18003c7fd: LEA EAX, [RDI + -0x1]
+0x18003c800: ADD EAX, R11D
+0x18003c803: CDQ
+0x18003c804: IDIV EDI
+0x18003c806: MOV R9D, EAX
+0x18003c809: MOV dword ptr [RSP + 0x74], EAX
+0x18003c80d: LEA R10D, [RAX + -0x1]
+0x18003c811: MOV EAX, EBX
+0x18003c813: CDQ
+0x18003c814: MOV ECX, R10D
+0x18003c817: IDIV R9D
+0x18003c81a: IMUL ECX, EDI
+0x18003c81d: MOV R9D, EAX
+0x18003c820: MOV dword ptr [RBP + 0x158], EDX
+0x18003c826: SUB R11D, ECX
+0x18003c829: LEA ECX, [RAX + -0x1]
+0x18003c82c: ADD ECX, R8D
+0x18003c82f: TEST R8D, R8D
+0x18003c832: CMOVNZ R9D, ECX
+0x18003c836: CMP R9D, R14D
+0x18003c839: JG 0x18003cdf5
+0x18003c83f: MOV RAX, qword ptr [RBP + 0x150]
+0x18003c846: CMOVL ESI, EDI
+0x18003c849: CMP EDX, R10D
+0x18003c84c: MOVSXD RCX, R9D
+0x18003c84f: CMOVL R11D, EDI
+0x18003c853: ADD RCX, RCX
+0x18003c856: MOV RAX, qword ptr [RAX + 0x40]
+0x18003c85a: XOR R14D, R14D
+0x18003c85d: IMUL R9D, dword ptr [RSP + 0x74]
+0x18003c863: MOV dword ptr [RSP + 0x70], R11D
+0x18003c868: IMUL R11D, ESI
+0x18003c86c: MOV RDX, qword ptr [RAX + R12*0x8]
+0x18003c870: IMUL R12, R12, 0x68
+0x18003c874: MOV RAX, qword ptr [RDX + 0x70]
+0x18003c878: MOV R8D, R11D
+0x18003c87b: MOV dword ptr [RSP + 0x28], R14D
+0x18003c880: MOV qword ptr [RBP + -0x48], R12
+0x18003c884: MOV byte ptr [RSP + 0x20], R14B
+0x18003c889: MOVSXD RBX, dword ptr [RAX + RCX*0x8]
+0x18003c88d: MOV RAX, qword ptr [RAX + RCX*0x8 + 0x8]
+0x18003c892: MOV qword ptr [RBP + -0x20], RAX
+0x18003c896: MOV RAX, qword ptr [R15 + 0x8]
+0x18003c89a: MOV RCX, qword ptr [RAX + 0x150]
+0x18003c8a1: MOV R10, qword ptr [RAX + 0x168]
+0x18003c8a8: MOV qword ptr [RBP + -0x30], RCX
+0x18003c8ac: MOV RCX, qword ptr [RAX + 0x1f0]
+0x18003c8b3: MOV RAX, qword ptr [RDX + 0xf0]
+0x18003c8ba: MOV qword ptr [RBP + 0x8], RAX
+0x18003c8be: MOV qword ptr [RBP + -0x70], R10
+0x18003c8c2: MOVUPS XMM2, xmmword ptr [RCX + R12*0x1 + 0x40]
+0x18003c8c8: MOV RCX, R10
+0x18003c8cb: PSRLDQ XMM2, 0x8
+0x18003c8d0: MOVD EAX, XMM2
+0x18003c8d4: ADD R9D, EAX
+0x18003c8d7: MOV EAX, dword ptr [RBP + 0x158]
+0x18003c8dd: ADD EAX, R9D
+0x18003c8e0: MOV R9D, R13D
+0x18003c8e3: MOV EDX, EAX
+0x18003c8e5: MOV dword ptr [RBP + -0x54], EAX
+0x18003c8e8: CALL 0x1800d7fd0
+0x18003c8ed: MOV ECX, dword ptr [RSP + 0x70]
+0x18003c8f1: XOR EDX, EDX
+0x18003c8f3: IMUL ECX, ESI
+0x18003c8f6: MOV R15, RAX
+0x18003c8f9: MOV qword ptr [RBP], RAX
+0x18003c8fd: MOVSXD R8, ECX
+0x18003c900: MOV RCX, RAX
+0x18003c903: SHL R8, 0x3
+0x18003c907: CALL 0x18015ead8
+0x18003c90c: MOVSXD RDX, dword ptr [RBP + 0x158]
+0x18003c913: MOV R9D, R14D
+0x18003c916: MOV R10D, dword ptr [RSP + 0x70]
+0x18003c91b: MOV RSI, R15
+0x18003c91e: MOV qword ptr [RBP + -0x10], RDX
+0x18003c922: MOV R8, RBX
+0x18003c925: MOV dword ptr [RBP + 0x160], R14D
+0x18003c92c: MOV qword ptr [RBP + -0x78], R15
+0x18003c930: MOV qword ptr [RBP + -0x8], RBX
+0x18003c934: TEST EBX, EBX
+0x18003c936: JLE 0x18003cbcc
+0x18003c93c: MOV R15, qword ptr [RBP + -0x20]
+0x18003c940: ADD R15, 0x24
+0x18003c944: MOV qword ptr [RBP + -0x68], RBX
+0x18003c948: MOV qword ptr [RBP + -0x28], R15
+0x18003c94c: NOP dword ptr [RAX]
+0x18003c950: CMP byte ptr [R15 + -0x24], 0x0
+0x18003c955: JZ 0x18003caf2
+0x18003c95b: MOVSXD R8, dword ptr [R15 + -0x10]
+0x18003c95f: MOV EAX, dword ptr [R15]
+0x18003c962: MOV RDI, qword ptr [RBP + 0x150]
+0x18003c969: MOV EBX, dword ptr [R15 + -0x4]
+0x18003c96d: MOV R11D, dword ptr [R15 + -0xc]
+0x18003c971: MOV R12D, dword ptr [R15 + -0x8]
+0x18003c975: MOV dword ptr [RSP + 0x78], EAX
+0x18003c979: MOV RAX, qword ptr [RBP + -0x18]
+0x18003c97d: MOV dword ptr [RBP + -0x7c], EBX
+0x18003c980: MOVSXD RAX, dword ptr [RAX + R8*0x4]
+0x18003c984: IMUL RDX, RAX, 0x68
+0x18003c988: MOV RAX, qword ptr [RDI + 0x38]
+0x18003c98c: MOV RCX, qword ptr [RAX + 0x8]
+0x18003c990: MOV RAX, qword ptr [RCX + 0x1f0]
+0x18003c997: MOV RCX, qword ptr [RBP + -0x50]
+0x18003c99b: MOVUPS XMM0, xmmword ptr [RDX + RAX*0x1 + 0x40]
+0x18003c9a0: MOV EAX, dword ptr [R15 + -0x20]
+0x18003c9a4: CMP EAX, R9D
+0x18003c9a7: CMOVLE EAX, R9D
+0x18003c9ab: MOV R9D, dword ptr [R15 + -0x18]
+0x18003c9af: MOV dword ptr [RBP + 0x160], EAX
+0x18003c9b5: MOV RAX, qword ptr [RDI + 0x40]
+0x18003c9b9: MOVUPS xmmword ptr [RBP + 0x50], XMM0
+0x18003c9bd: MOV RCX, qword ptr [RAX + RCX*0x8]
+0x18003c9c1: MOV RAX, qword ptr [RCX + 0xe0]
+0x18003c9c8: MOV RCX, qword ptr [RAX + R8*0x8]
+0x18003c9cc: MOV RAX, qword ptr [RBP + -0x10]
+0x18003c9d0: ADD RAX, RAX
+0x18003c9d3: MOVSXD RDX, dword ptr [RCX + RAX*0x8]
+0x18003c9d7: MOV R8, qword ptr [RCX + RAX*0x8 + 0x8]
+0x18003c9dc: MOV qword ptr [RBP + -0x38], RDX
+0x18003c9e0: TEST RDX, RDX
+0x18003c9e3: JLE 0x18003cb8e
+0x18003c9e9: IMUL R9D, R11D
+0x18003c9ed: LEA R15, [R8 + 0xc]
+0x18003c9f1: MOV qword ptr [RBP + -0x40], R15
+0x18003c9f5: MOV dword ptr [RBP + -0x58], R9D
+0x18003c9f9: NOP dword ptr [RAX]
+0x18003ca00: MOV EAX, dword ptr [R15 + -0x8]
+0x18003ca04: MOV R13D, dword ptr [R15 + -0xc]
+0x18003ca08: MOVSXD RDI, dword ptr [R15]
+0x18003ca0b: ADD R13D, dword ptr [RBP + 0x58]
+0x18003ca0f: MOV R8D, dword ptr [RBP + 0x168]
+0x18003ca16: ADD R13D, R9D
+0x18003ca19: MOV RCX, qword ptr [RBP + -0x70]
+0x18003ca1d: MOV R9D, EDI
+0x18003ca20: MOVSXD RSI, dword ptr [R15 + 0x4]
+0x18003ca24: MOV EDX, R13D
+0x18003ca27: MOV dword ptr [RBP + -0x60], EAX
+0x18003ca2a: MOV EAX, dword ptr [R15 + -0x4]
+0x18003ca2e: IMUL R9D, EBX
+0x18003ca32: MOV dword ptr [RSP + 0x7c], EAX
+0x18003ca36: MOV dword ptr [RBP + -0x5c], R13D
+0x18003ca3a: CALL 0x1800d80c0
+0x18003ca3f: MOV RDX, RAX
+0x18003ca42: MOV EBX, R14D
+0x18003ca45: TEST R12D, R12D
+0x18003ca48: JLE 0x18003cab1
+0x18003ca4a: MOVSXD RAX, dword ptr [RBP + -0x60]
+0x18003ca4e: MOV R14, RDI
+0x18003ca51: IMUL EDI, dword ptr [RSP + 0x78]
+0x18003ca56: MOVSXD R13, dword ptr [RSP + 0x7c]
+0x18003ca5b: MOV R15, qword ptr [RBP + -0x78]
+0x18003ca5f: SHL RSI, 0x3
+0x18003ca63: SHL R14, 0x3
+0x18003ca67: MOVSXD RCX, EDI
+0x18003ca6a: ADD RCX, RAX
+0x18003ca6d: LEA RDI, [RDX + RCX*0x8]
+0x18003ca71: NOP dword ptr [RAX]
+0x18003ca75: NOP word ptr [RAX + RAX*0x1]
+0x18003ca80: MOV EAX, EBX
+0x18003ca82: MOV R8, RSI
+0x18003ca85: IMUL EAX, dword ptr [RSP + 0x70]
+0x18003ca8a: MOV RDX, RDI
+0x18003ca8d: MOVSXD RCX, EAX
+0x18003ca90: ADD RCX, R13
+0x18003ca93: LEA RCX, [R15 + RCX*0x8]
+0x18003ca97: CALL 0x18015eae4
+0x18003ca9c: INC EBX
+0x18003ca9e: ADD RDI, R14
+0x18003caa1: CMP EBX, R12D
+0x18003caa4: JL 0x18003ca80
+0x18003caa6: MOV R15, qword ptr [RBP + -0x40]
+0x18003caaa: XOR R14D, R14D
+0x18003caad: MOV R13D, dword ptr [RBP + -0x5c]
+0x18003cab1: MOV R8D, dword ptr [RBP + 0x168]
+0x18003cab8: MOV EDX, R13D
+0x18003cabb: MOV RCX, qword ptr [RBP + -0x70]
+0x18003cabf: CALL 0x1800d86f0
+0x18003cac4: MOV R9D, dword ptr [RBP + -0x58]
+0x18003cac8: ADD R15, 0x14
+0x18003cacc: SUB qword ptr [RBP + -0x38], 0x1
+0x18003cad1: MOV EBX, dword ptr [RBP + -0x7c]
+0x18003cad4: MOV qword ptr [RBP + -0x40], R15
+0x18003cad8: JNZ 0x18003ca00
+0x18003cade: MOV RSI, qword ptr [RBP + -0x78]
+0x18003cae2: MOV R15, qword ptr [RBP + -0x28]
+0x18003cae6: MOV R13D, dword ptr [RBP + 0x168]
+0x18003caed: JMP 0x18003cb89
+0x18003caf2: MOV EDI, dword ptr [R15 + -0xc]
+0x18003caf6: MOV R8D, R13D
+0x18003caf9: IMUL EDI, dword ptr [RSP + 0x74]
+0x18003cafe: MOV R9D, dword ptr [R15 + -0x4]
+0x18003cb02: MOV RAX, qword ptr [RBP + 0x150]
+0x18003cb09: MOV EBX, dword ptr [R15]
+0x18003cb0c: IMUL R9D, R10D
+0x18003cb10: MOV RAX, qword ptr [RAX + 0x38]
+0x18003cb14: MOV RCX, qword ptr [RAX + 0x8]
+0x18003cb18: MOV RAX, qword ptr [RCX + 0x1f0]
+0x18003cb1f: MOV RCX, qword ptr [RBP + -0x30]
+0x18003cb23: MOVUPS XMM2, xmmword ptr [RAX + R12*0x1 + 0x30]
+0x18003cb29: MOV R12D, dword ptr [R15 + -0x8]
+0x18003cb2d: PSRLDQ XMM2, 0xc
+0x18003cb32: MOVD EAX, XMM2
+0x18003cb36: ADD EDI, EAX
+0x18003cb38: ADD EDI, EDX
+0x18003cb3a: MOV EDX, EDI
+0x18003cb3c: CALL 0x1800d80c0
+0x18003cb41: IMUL EBX, dword ptr [RSP + 0x70]
+0x18003cb46: MOV ECX, R12D
+0x18003cb49: IMUL ECX, dword ptr [RSP + 0x70]
+0x18003cb4e: MOVSXD R8, ECX
+0x18003cb51: MOVSXD RCX, EBX
+0x18003cb54: SHL R8, 0x3
+0x18003cb58: LEA RDX, [RAX + RCX*0x8]
+0x18003cb5c: MOV RCX, RSI
+0x18003cb5f: CALL 0x18015eae4
+0x18003cb64: MOV RCX, qword ptr [RBP + -0x30]
+0x18003cb68: MOV R8D, R13D
+0x18003cb6b: MOV EDX, EDI
+0x18003cb6d: CALL 0x1800d86f0
+0x18003cb72: MOV RCX, qword ptr [RBP + -0x30]
+0x18003cb76: MOV R8D, R12D
+0x18003cb79: IMUL R8D, dword ptr [RSP + 0x70]
+0x18003cb7f: MOV R9D, R13D
+0x18003cb82: MOV EDX, EDI
+0x18003cb84: CALL 0x1800d87b0
+0x18003cb89: MOV R10D, dword ptr [RSP + 0x70]
+0x18003cb8e: MOV R9D, dword ptr [RBP + 0x160]
+0x18003cb95: ADD R15, 0x28
+0x18003cb99: MOV EDX, dword ptr [RBP + 0x158]
+0x18003cb9f: IMUL R12D, R10D
+0x18003cba3: SUB qword ptr [RBP + -0x68], 0x1
+0x18003cba8: MOV qword ptr [RBP + -0x28], R15
+0x18003cbac: MOVSXD RAX, R12D
+0x18003cbaf: MOV R12, qword ptr [RBP + -0x48]
+0x18003cbb3: LEA RSI, [RSI + RAX*0x8]
+0x18003cbb7: MOV qword ptr [RBP + -0x78], RSI
+0x18003cbbb: JNZ 0x18003c950
+0x18003cbc1: MOV EDI, dword ptr [RBP + -0x80]
+0x18003cbc4: MOV R8, qword ptr [RBP + -0x8]
+0x18003cbc8: MOV R15, qword ptr [RBP]
+0x18003cbcc: MOVSXD RAX, R9D
+0x18003cbcf: MOV qword ptr [RBP + -0x68], RAX
+0x18003cbd3: TEST R9D, R9D
+0x18003cbd6: JLE 0x18003cde6
+0x18003cbdc: MOV RCX, qword ptr [RBP + -0x68]
+0x18003cbe0: MOV RAX, R14
+0x18003cbe3: MOVAPS xmmword ptr [RSP + 0x1f0], XMM6
+0x18003cbeb: MOVSD XMM6, qword ptr [0x180162800]
+0x18003cbf3: MOVAPS xmmword ptr [RSP + 0x1e0], XMM7
+0x18003cbfb: MOVSD XMM7, qword ptr [0x180162e30]
+0x18003cc03: MOV qword ptr [RBP + -0x78], RAX
+0x18003cc07: TEST R8, R8
+0x18003cc0a: JLE 0x18003cdbc
+0x18003cc10: MOV RSI, qword ptr [RBP + -0x20]
+0x18003cc14: MOV R12, R8
+0x18003cc17: ADD RSI, 0x14
+0x18003cc1b: NOP dword ptr [RAX + RAX*0x1]
+0x18003cc20: MOV ECX, dword ptr [RSI + -0x10]
+0x18003cc23: CMP R14D, ECX
+0x18003cc26: JGE 0x18003cd92
+0x18003cc2c: CMP byte ptr [RSI + -0x14], 0x0
+0x18003cc30: JZ 0x18003cd9f
+0x18003cc36: MOV EAX, dword ptr [RSI + 0x8]
+0x18003cc39: MOV R8D, dword ptr [RSI + -0x8]
+0x18003cc3d: MOV R13D, dword ptr [RSI + 0x4]
+0x18003cc41: MOV dword ptr [RSP + 0x7c], EAX
+0x18003cc45: MOV EAX, dword ptr [RSI + 0x10]
+0x18003cc48: MOV dword ptr [RBP + -0x7c], EAX
+0x18003cc4b: LEA EAX, [RCX + -0x1]
+0x18003cc4e: CMP R14D, EAX
+0x18003cc51: MOV EAX, EDI
+0x18003cc53: JL 0x18003cc58
+0x18003cc55: MOV EAX, dword ptr [RSI + -0xc]
+0x18003cc58: MOV dword ptr [RSP + 0x78], EAX
+0x18003cc5c: MOV R9D, EDI
+0x18003cc5f: LEA EAX, [R8 + -0x1]
+0x18003cc63: CMP R14D, EAX
+0x18003cc66: JL 0x18003cc6c
+0x18003cc68: MOV R9D, dword ptr [RSI + -0x4]
+0x18003cc6c: MOVSXD RDI, dword ptr [RSI]
+0x18003cc6f: MOV RAX, qword ptr [RBP + -0x18]
+0x18003cc73: MOV dword ptr [RSP + 0x74], R9D
+0x18003cc78: IMUL R9D, dword ptr [RSI + 0xc]
+0x18003cc7d: IMUL R13D, R8D
+0x18003cc81: MOVSXD RAX, dword ptr [RAX + RDI*0x4]
+0x18003cc85: MOV R8D, dword ptr [RBP + 0x168]
+0x18003cc8c: IMUL RDX, RAX, 0x68
+0x18003cc90: MOV RAX, qword ptr [RBP + 0x150]
+0x18003cc97: MOV RAX, qword ptr [RAX + 0x38]
+0x18003cc9b: MOV RCX, qword ptr [RAX + 0x8]
+0x18003cc9f: MOV RAX, qword ptr [RCX + 0x1f0]
+0x18003cca6: MOV RCX, qword ptr [RBP + -0x70]
+0x18003ccaa: MOVUPS XMM2, xmmword ptr [RDX + RAX*0x1 + 0x40]
+0x18003ccaf: PSRLDQ XMM2, 0x8
+0x18003ccb4: MOVD EBX, XMM2
+0x18003ccb8: LEA EDX, [RBX + R13*0x1]
+0x18003ccbc: ADD EDX, R14D
+0x18003ccbf: CALL 0x1800d80c0
+0x18003ccc4: MOV ECX, dword ptr [RSP + 0x74]
+0x18003ccc8: LEA R9, [RSP + 0x7c]
+0x18003cccd: IMUL ECX, dword ptr [RBP + -0x7c]
+0x18003ccd1: LEA R8, [RSP + 0x70]
+0x18003ccd6: MOVSD qword ptr [RBP + -0x48], XMM6
+0x18003ccdb: MOVSD qword ptr [RBP + -0x50], XMM7
+0x18003cce0: MOV byte ptr [RBP + 0x158], 0x4e
+0x18003cce7: MOV byte ptr [RBP + 0x160], 0x54
+0x18003ccee: MOVSXD RCX, ECX
+0x18003ccf1: LEA RDX, [RAX + RCX*0x8]
+0x18003ccf5: MOV RAX, qword ptr [RBP + 0x8]
+0x18003ccf9: MOV RAX, qword ptr [RAX + 0x18]
+0x18003ccfd: MOV RCX, qword ptr [RAX + RDI*0x8]
+0x18003cd01: MOV RAX, qword ptr [RBP + -0x10]
+0x18003cd05: MOV RAX, qword ptr [RCX + RAX*0x8]
+0x18003cd09: LEA RCX, [RSP + 0x70]
+0x18003cd0e: MOV qword ptr [RSP + 0x60], RCX
+0x18003cd13: LEA RCX, [RBP + -0x48]
+0x18003cd17: MOV qword ptr [RSP + 0x58], R15
+0x18003cd1c: MOV qword ptr [RSP + 0x50], RCX
+0x18003cd21: LEA RCX, [RSP + 0x74]
+0x18003cd26: MOV qword ptr [RSP + 0x48], RCX
+0x18003cd2b: LEA RCX, [RSP + 0x78]
+0x18003cd30: MOV qword ptr [RSP + 0x40], RDX
+0x18003cd35: LEA RDX, [RBP + 0x158]
+0x18003cd3c: MOV qword ptr [RSP + 0x38], RCX
+0x18003cd41: MOV RCX, qword ptr [RBP + -0x78]
+0x18003cd45: MOV RAX, qword ptr [RAX + RCX*0x8]
+0x18003cd49: LEA RCX, [RBP + 0x160]
+0x18003cd50: MOV qword ptr [RSP + 0x30], RAX
+0x18003cd55: LEA RAX, [RBP + -0x50]
+0x18003cd59: MOV qword ptr [RSP + 0x28], RAX
+0x18003cd5e: LEA RAX, [RSP + 0x78]
+0x18003cd63: MOV qword ptr [RSP + 0x20], RAX
+0x18003cd68: CALL 0x18015d12e
+0x18003cd6d: MOV RCX, qword ptr [RBP + -0x70]
+0x18003cd71: LEA EDX, [RBX + R13*0x1]
+0x18003cd75: MOV R13D, dword ptr [RBP + 0x168]
+0x18003cd7c: ADD EDX, R14D
+0x18003cd7f: MOV R8D, R13D
+0x18003cd82: CALL 0x1800d86f0
+0x18003cd87: MOV EAX, dword ptr [RSP + 0x7c]
+0x18003cd8b: MOV R10D, dword ptr [RSP + 0x70]
+0x18003cd90: JMP 0x18003cd95
+0x18003cd92: MOV EAX, dword ptr [RSI + 0x8]
+0x18003cd95: IMUL EAX, R10D
+0x18003cd99: CDQE
+0x18003cd9b: LEA R15, [R15 + RAX*0x8]
+0x18003cd9f: MOV EDI, dword ptr [RBP + -0x80]
+0x18003cda2: ADD RSI, 0x28
+0x18003cda6: SUB R12, 0x1
+0x18003cdaa: JNZ 0x18003cc20
+0x18003cdb0: MOV RAX, qword ptr [RBP + -0x78]
+0x18003cdb4: MOV RCX, qword ptr [RBP + -0x68]
+0x18003cdb8: MOV R8, qword ptr [RBP + -0x8]
+0x18003cdbc: MOV EDI, dword ptr [RBP + -0x80]
+0x18003cdbf: INC RAX
+0x18003cdc2: MOV R15, qword ptr [RBP]
+0x18003cdc6: INC R14D
+0x18003cdc9: MOV qword ptr [RBP + -0x78], RAX
+0x18003cdcd: CMP RAX, RCX
+0x18003cdd0: JL 0x18003cc07
+0x18003cdd6: MOVAPS XMM7, xmmword ptr [RSP + 0x1e0]
+0x18003cdde: MOVAPS XMM6, xmmword ptr [RSP + 0x1f0]
+0x18003cde6: MOV EDX, dword ptr [RBP + -0x54]
+0x18003cde9: MOV R8D, R13D
+0x18003cdec: MOV RCX, qword ptr [RBP + -0x70]
+0x18003cdf0: CALL 0x1800d86f0
+0x18003cdf5: ADD RSP, 0x208
+0x18003cdfc: POP R15
+0x18003cdfe: POP R14
+0x18003ce00: POP R13
+0x18003ce02: POP R12
+0x18003ce04: POP RDI
+0x18003ce05: POP RSI
+0x18003ce06: POP RBX
+0x18003ce07: POP RBP
+0x18003ce08: RET

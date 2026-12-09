@@ -1,0 +1,7 @@
+[+0.0s] ok   asm_mfwdred (procedure_assembly) 0.0s 175B + asm_mfwdred.asm + asm_mfwdred.meta.json
+[+0.0s] ok   asm_mbwdupd (procedure_assembly) 0.0s 175B + asm_mbwdupd.asm + asm_mbwdupd.meta.json
+[+0.1s] ok   asm_mbwdupdfwd (procedure_assembly) 0.0s 175B + asm_mbwdupdfwd.asm + asm_mbwdupdfwd.meta.json
+[+0.1s] ok   asm_mbwdredlast (procedure_assembly) 0.0s 175B + asm_mbwdredlast.asm + asm_mbwdredlast.meta.json
+[+0.1s] ok   asm_mbwdupdonly (procedure_assembly) 0.0s 175B + asm_mbwdupdonly.asm + asm_mbwdupdonly.meta.json
+[+0.1s] ok   asm_mcleanup (procedure_assembly) 0.0s 175B + asm_mcleanup.asm + asm_mcleanup.meta.json
+[+0.4s] ok   alloc_funcs (batch_decompile) 0.3s 694B + alloc_funcs.c + alloc_funcs.meta.json

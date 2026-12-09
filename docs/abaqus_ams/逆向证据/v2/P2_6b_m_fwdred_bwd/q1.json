@@ -1,0 +1,4 @@
+[
+ {"name":"main_tasks","tool":"batch_decompile","args":{"addresses":["0x18003e1b0","0x18003c770","0x18003c140","0x18003bb00","0x18003e850","0x18003ec20"]}},
+ {"name":"updonly_helpers","tool":"batch_decompile","args":{"addresses":["0x18003ce10","0x18003d3c0","0x18003da70","0x18003dd80","0x18003d5c0","0x18003d080"]}}
+]

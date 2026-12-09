@@ -1,0 +1,7 @@
+[
+ {"name":"sturmfactor_pt","tool":"procedure_pseudo_code","args":{"procedure":"0x18007c3b0"}},
+ {"name":"sturm_helpers","tool":"batch_decompile","args":{"addresses":["0x18007bd20","0x18007abb0","0x18007af70","0x18002b610","0x18002b680","0x18002ae30"]}},
+ {"name":"xref_sturmfailed_str","tool":"xrefs","args":{"address":"0x1801643a0"}},
+ {"name":"search_cmodestrips","tool":"search_procedures","args":{"pattern":"Create(MC|SDC|VDC)ModeStrips","mode":"regex"}},
+ {"name":"asm_sturmfactor_pt","tool":"procedure_assembly","args":{"procedure":"0x18007c3b0"}}
+]

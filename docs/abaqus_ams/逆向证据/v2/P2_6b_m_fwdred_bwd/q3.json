@@ -1,0 +1,6 @@
+[
+ {"name":"setup_funcs","tool":"batch_decompile","args":{"addresses":["0x18004f5d0","0x18004f610","0x18004f660","0x18007e190","0x18007ea90","0x18004f9e0"]}},
+ {"name":"callers_createmstrips","tool":"procedure_callers","args":{"procedure":"0x18004f660"}},
+ {"name":"callers_formphi","tool":"procedure_callers","args":{"procedure":"0x18007e190"}},
+ {"name":"asm_mbwdred","tool":"procedure_assembly","args":{"procedure":"0x18003c140"}}
+]

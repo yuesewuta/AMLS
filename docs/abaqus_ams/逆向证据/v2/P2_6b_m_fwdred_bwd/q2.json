@@ -1,0 +1,8 @@
+[
+ {"name":"search_modestrip","tool":"search_procedures","args":{"pattern":"ModeStrip","mode":"literal"}},
+ {"name":"search_formphi","tool":"search_procedures","args":{"pattern":"FormPhi","mode":"literal"}},
+ {"name":"search_fwdred","tool":"search_procedures","args":{"pattern":"FwdRed","mode":"literal"}},
+ {"name":"asm_updmubwd","tool":"procedure_assembly","args":{"procedure":"0x18003da70"}},
+ {"name":"asm_mbwdred","tool":"procedure_assembly","args":{"procedure":"0x18003c140"}},
+ {"name":"xref_writeoutorgm","tool":"xrefs","args":{"address":"0x18003ec20"}}
+]

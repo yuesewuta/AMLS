@@ -1,0 +1,46 @@
+{
+ "evidence_id": "ev_e16a2890f1c2558d4ea8b38422105092b47a522e9f4e2f5f05962991c3910c5d",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x18004f5d0",
+   "0x18004f610",
+   "0x18004f660",
+   "0x18007e190",
+   "0x18007ea90",
+   "0x18004f9e0"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x18004f5d0",
+   "name": "SMAEqsPmeSMPAuxData::CreateMCModeStrips",
+   "status": "ok"
+  },
+  {
+   "address": "0x18004f610",
+   "name": "SMAEqsPmeSMPAuxData::CreateMLastModeStrips",
+   "status": "ok"
+  },
+  {
+   "address": "0x18004f660",
+   "name": "SMAEqsPmeSMPAuxData::CreateMModeStrips",
+   "status": "ok"
+  },
+  {
+   "address": "0x18007e190",
+   "name": "SMAEqsPmeSubstrEVTask::FormPhiBuffers",
+   "status": "ok"
+  },
+  {
+   "address": "0x18007ea90",
+   "name": "SMAEqsPmeSubstrEVTask::FormPhiLastBuffers",
+   "status": "ok"
+  },
+  {
+   "address": "0x18004f9e0",
+   "name": "SMAEqsPmeSMPAuxData::FormChildModeStrips",
+   "status": "ok"
+  }
+ ]
+}

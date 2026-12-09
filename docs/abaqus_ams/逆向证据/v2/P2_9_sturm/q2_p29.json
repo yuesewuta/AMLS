@@ -1,0 +1,5 @@
+[
+ {"name":"dbgwarn_resolve","tool":"resolve_containing_procedure","args":{"address":"0x1800217c0"}},
+ {"name":"dbgwarn_cmodestrips","tool":"batch_decompile","args":{"addresses":["0x1800217c0","0x18004f5d0","0x18004f710","0x18004f860"]}},
+ {"name":"search_kshfactor_pt","tool":"search_procedures","args":{"pattern":"^SMAEqsPmeKShFactorTask::","mode":"regex"}}
+]

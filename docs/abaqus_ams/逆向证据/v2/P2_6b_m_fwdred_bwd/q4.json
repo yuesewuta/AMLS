@@ -1,0 +1,5 @@
+[
+ {"name":"formmodestrips","tool":"batch_decompile","args":{"addresses":["0x180050d70"]}},
+ {"name":"resolve_xref1","tool":"resolve_containing_procedure","args":{"address":"0x1801dc2bc"}},
+ {"name":"resolve_xref2","tool":"resolve_containing_procedure","args":{"address":"0x18019e328"}}
+]
