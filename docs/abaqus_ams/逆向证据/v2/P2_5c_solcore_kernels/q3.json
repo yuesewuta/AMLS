@@ -1,0 +1,8 @@
+[
+ {"name":"c_trirect_var","tool":"batch_decompile","args":{"addresses":["0x180030550","0x1800311b0","0x180031ea0"]}},
+ {"name":"c_loadaux_var","tool":"batch_decompile","args":{"addresses":["0x180001410","0x180002610","0x180003730"]}},
+ {"name":"c_rowaux_var","tool":"batch_decompile","args":{"addresses":["0x1800046e0","0x180004990"]}},
+ {"name":"x_dispflag","tool":"xrefs","args":{"address":"0x1801a52b8"}},
+ {"name":"a_recttri","tool":"procedure_assembly","args":{"procedure":"0x180008800"}},
+ {"name":"a_rectrect","tool":"procedure_assembly","args":{"procedure":"0x180008760"}}
+]

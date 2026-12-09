@@ -1,0 +1,10 @@
+[
+ {"name":"asm_bwdpass","tool":"procedure_assembly","args":{"procedure":"0x1800321b0"}},
+ {"name":"asm_kupdext","tool":"procedure_assembly","args":{"procedure":"0x18003aa20"}},
+ {"name":"asm_kstackext","tool":"procedure_assembly","args":{"procedure":"0x18003a530"}},
+ {"name":"writeoutorgk","tool":"procedure_pseudo_code","args":{"procedure":"0x180033240"}},
+ {"name":"kstackext_flops","tool":"procedure_pseudo_code","args":{"procedure":"0x18003a460"}},
+ {"name":"search_setusedsize","tool":"search_procedures","args":{"pattern":"SetUsedSize","mode":"literal"}},
+ {"name":"search_allocpsibuf","tool":"search_procedures","args":{"pattern":"AllocatePsiBuffers","mode":"literal"}},
+ {"name":"search_accessblock","tool":"search_procedures","args":{"pattern":"DmpBlockManager::Access","mode":"literal"}}
+]

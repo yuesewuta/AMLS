@@ -1,0 +1,8 @@
+[
+ {"name":"s_square","tool":"search_procedures","args":{"pattern":"square","mode":"regex"}},
+ {"name":"s_auxiliar","tool":"search_procedures","args":{"pattern":"auxiliar|rowaux","mode":"regex"}},
+ {"name":"s_blkas","tool":"search_procedures","args":{"pattern":"^DmpBlockAssemble|^DmpAssemble|^DmpComputeAssemble|^DmpStrip|^DmpSymmetric","mode":"regex"}},
+ {"name":"c_loadaux","tool":"batch_decompile","args":{"addresses":["0x1800013b0","0x1800046a0"]}},
+ {"name":"c_updates","tool":"batch_decompile","args":{"addresses":["0x180008760","0x180008800","0x1800304f0"]}},
+ {"name":"c_assemblesquare","tool":"procedure_pseudo_code","args":{"procedure":"0x180001000"}}
+]

@@ -1,0 +1,10 @@
+[
+ {"name":"search_trirect","tool":"search_procedures","args":{"pattern":"tri_rectupdate","mode":"literal"}},
+ {"name":"search_recttri","tool":"search_procedures","args":{"pattern":"rect_triupdate","mode":"literal"}},
+ {"name":"bwdpass_lhs","tool":"procedure_pseudo_code","args":{"procedure":"0x1800321b0"}},
+ {"name":"copyfactor","tool":"procedure_pseudo_code","args":{"procedure":"0x1800b6790"}},
+ {"name":"invertdiag","tool":"procedure_pseudo_code","args":{"procedure":"0x180152b40"}},
+ {"name":"kcleanup_pt","tool":"procedure_pseudo_code","args":{"procedure":"0x180032f30"}},
+ {"name":"psicleanup_pt","tool":"procedure_pseudo_code","args":{"procedure":"0x180043220"}},
+ {"name":"kcleanupwide_pt","tool":"procedure_pseudo_code","args":{"procedure":"0x180033660"}}
+]

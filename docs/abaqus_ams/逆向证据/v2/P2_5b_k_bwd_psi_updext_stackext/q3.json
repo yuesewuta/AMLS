@@ -1,0 +1,6 @@
+[
+ {"name":"setusedsize","tool":"procedure_pseudo_code","args":{"procedure":"0x1800d87b0"}},
+ {"name":"allocpsibuffers","tool":"procedure_pseudo_code","args":{"procedure":"0x18004e880"}},
+ {"name":"accessblock","tool":"procedure_pseudo_code","args":{"procedure":"0x1800d7fd0"}},
+ {"name":"xref_writeoutorgk","tool":"xrefs","args":{"address":"0x180033240"}}
+]

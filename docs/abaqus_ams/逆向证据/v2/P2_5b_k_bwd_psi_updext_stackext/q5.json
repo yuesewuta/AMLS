@@ -1,0 +1,4 @@
+[
+ {"name":"smpauxdata_ctor","tool":"procedure_pseudo_code","args":{"procedure":"0x18004dd40"}},
+ {"name":"computeassembleinfo","tool":"procedure_pseudo_code","args":{"procedure":"0x18004f2b0"}}
+]

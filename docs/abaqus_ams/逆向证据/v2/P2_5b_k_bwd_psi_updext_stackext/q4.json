@@ -1,0 +1,4 @@
+[
+ {"name":"auxiliarbuffer","tool":"procedure_pseudo_code","args":{"procedure":"0x18003a440"}},
+ {"name":"search_smpauxdata","tool":"search_procedures","args":{"pattern":"SMPAuxData::","mode":"literal"}}
+]

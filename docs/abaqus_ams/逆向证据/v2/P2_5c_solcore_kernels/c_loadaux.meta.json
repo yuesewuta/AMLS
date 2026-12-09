@@ -1,0 +1,22 @@
+{
+ "evidence_id": "ev_c644e6b42d12ccb545217ca6b51b1bb55817a0b57c5b511e5f02f138102139f7",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x1800013b0",
+   "0x1800046a0"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x1800013b0",
+   "name": "loadauxiliar",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800046a0",
+   "name": "loadauxiliar_rowaux",
+   "status": "ok"
+  }
+ ]
+}

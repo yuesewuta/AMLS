@@ -1,0 +1,4 @@
+[
+ {"name":"pm_shiftedsquare","tool":"procedure_pseudo_code","args":{"procedure":"0x180001000"}},
+ {"name":"pm_assemblesquare","tool":"procedure_pseudo_code","args":{"procedure":"0x180001b00"}}
+]

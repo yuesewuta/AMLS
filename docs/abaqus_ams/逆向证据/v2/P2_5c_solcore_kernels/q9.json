@@ -1,0 +1,5 @@
+[
+ {"name":"s_gpu","tool":"search_procedures","args":{"pattern":"gpu|cuda|Accelerator|accelerator","mode":"regex"}},
+ {"name":"c_loadaux_base","tool":"procedure_pseudo_code","args":{"procedure":"0x180003730"}},
+ {"name":"c_bwddrv","tool":"procedure_pseudo_code","args":{"procedure":"0x1800c5c50"}}
+]

@@ -1,0 +1,8 @@
+[
+ {"name":"s_loadaux","tool":"search_procedures","args":{"pattern":"loadauxiliar","mode":"regex"}},
+ {"name":"s_updates","tool":"search_procedures","args":{"pattern":"triupdate|rectupdate","mode":"regex"}},
+ {"name":"s_assemble","tool":"search_procedures","args":{"pattern":"assemblesquare|assembleshifted","mode":"regex"}},
+ {"name":"s_combos","tool":"search_procedures","args":{"pattern":"tri_tri|tri_rect|rect_tri|rect_rect","mode":"regex"}},
+ {"name":"s_dmpclique","tool":"search_procedures","args":{"pattern":"^pme_Dmp|^std_Dmp|dmp","mode":"regex"}},
+ {"name":"s_shift","tool":"search_procedures","args":{"pattern":"shift","mode":"regex"}}
+]

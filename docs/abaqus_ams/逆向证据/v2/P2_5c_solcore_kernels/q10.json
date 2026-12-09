@@ -1,0 +1,4 @@
+[
+ {"name":"c_gpu_sn","tool":"procedure_pseudo_code","args":{"procedure":"0x18005a720"}},
+ {"name":"c_gpu_ctx","tool":"procedure_pseudo_code","args":{"procedure":"0x18005bc80"}}
+]

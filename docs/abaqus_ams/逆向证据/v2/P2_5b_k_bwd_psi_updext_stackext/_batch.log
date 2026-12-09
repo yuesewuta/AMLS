@@ -1,0 +1,8 @@
+[+0.0s] ok   const_beta_800 (read_bytes) 0.0s 3672B
+[+0.0s] ok   const_alpha_e30 (read_bytes) 0.0s 3672B
+[+0.0s] ok   mapextint (procedure_pseudo_code) 0.0s 178B + mapextint.c + mapextint.meta.json
+[+0.1s] ok   formextintstrips (procedure_pseudo_code) 0.0s 178B + formextintstrips.c + formextintstrips.meta.json
+[+0.1s] ok   kupdext_ctor (procedure_pseudo_code) 0.0s 178B + kupdext_ctor.c + kupdext_ctor.meta.json
+[+0.1s] ok   kbwdpsi_ctor (procedure_pseudo_code) 0.0s 178B + kbwdpsi_ctor.c + kbwdpsi_ctor.meta.json
+[+0.1s] ok   buffermgr_search (search_procedures) 0.0s 4936B
+[+0.1s] ok   xref_15d074 (xrefs) 0.0s 4189B

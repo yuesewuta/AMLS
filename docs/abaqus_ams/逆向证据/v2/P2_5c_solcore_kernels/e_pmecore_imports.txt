@@ -1,0 +1,7 @@
+# PmeCore(ABQSMAEqsPmeCore.dll) 导入名表中与 ABQSMAEqsSolCore.dll 相关的字符串(原始字节上下文)
+offset 0x1d25ee: "l_stdio_printf_options\u0000_vfprintf_l\u0000_vsnprintf_l\u0000_vsprintf_l\u0000assembleshiftedsquare\u0000assemblesquare\u0000fprintf\u0000pme_SetAmsEigenSolverMemL"
+offset 0x1d2604: "\u0000_vfprintf_l\u0000_vsnprintf_l\u0000_vsprintf_l\u0000assembleshiftedsquare\u0000assemblesquare\u0000fprintf\u0000pme_SetAmsEigenSolverMemLimit\u0000pme_ddt\u0000pme_dgtmm"
+offset 0x1d34e2: "eset@sol_AcceleratorManager@@QEAAXXZ\u0000\u0000\u000b\ntrianglebackward\u0000\u0000\n\ntri_rectupdate\u0000\u0000\u0002\nrect_triupdate\u0000\u0000ÿ\tloadauxiliar_rowaux\u0000\u0005\nselim\u0000\u0001\nrect"
+offset 0x1d34f4: "orManager@@QEAAXXZ\u0000\u0000\u000b\ntrianglebackward\u0000\u0000\n\ntri_rectupdate\u0000\u0000\u0002\nrect_triupdate\u0000\u0000ÿ\tloadauxiliar_rowaux\u0000\u0005\nselim\u0000\u0001\nrect_rectupdate\u0000×\u0006?SMA"
+offset 0x1d3506: "\u0000\u0000\u000b\ntrianglebackward\u0000\u0000\n\ntri_rectupdate\u0000\u0000\u0002\nrect_triupdate\u0000\u0000ÿ\tloadauxiliar_rowaux\u0000\u0005\nselim\u0000\u0001\nrect_rectupdate\u0000×\u0006?SMAEqsSolCore_initial"
+offset 0x1d3524: "ctupdate\u0000\u0000\u0002\nrect_triupdate\u0000\u0000ÿ\tloadauxiliar_rowaux\u0000\u0005\nselim\u0000\u0001\nrect_rectupdate\u0000×\u0006?SMAEqsSolCore_initialize@@YAXAEAH@Z\u0000\u0000Ö\u0006?SMAEqsSolCo"

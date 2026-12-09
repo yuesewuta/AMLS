@@ -1,0 +1,22 @@
+{
+ "evidence_id": "ev_ff4a941b934ce68ab2633fa22d1c7e015f6dd9567b7185715f7765bbdbac7bb4",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x180001040",
+   "0x180001590"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x180001040",
+   "name": "FUN_180001040",
+   "status": "ok"
+  },
+  {
+   "address": "0x180001590",
+   "name": "FUN_180001590",
+   "status": "ok"
+  }
+ ]
+}

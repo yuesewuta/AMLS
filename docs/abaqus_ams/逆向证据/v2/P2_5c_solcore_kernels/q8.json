@@ -1,0 +1,3 @@
+[
+ {"name":"pm_shift_var","tool":"batch_decompile","args":{"addresses":["0x180001040","0x180001590"]}}
+]

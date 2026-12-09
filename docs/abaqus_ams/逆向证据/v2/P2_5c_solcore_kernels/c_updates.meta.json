@@ -1,0 +1,28 @@
+{
+ "evidence_id": "ev_608451aa147e1d92f706d4acaafb869577dcfd97074c74f82bd57889955c31b4",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x180008760",
+   "0x180008800",
+   "0x1800304f0"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x180008760",
+   "name": "rect_rectupdate",
+   "status": "ok"
+  },
+  {
+   "address": "0x180008800",
+   "name": "rect_triupdate",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800304f0",
+   "name": "tri_rectupdate",
+   "status": "ok"
+  }
+ ]
+}

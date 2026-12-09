@@ -1,0 +1,8 @@
+[
+ {"name":"rb_transchars","tool":"read_bytes","args":{"address":"0x18013fbf0","length":16}},
+ {"name":"c_flaginit","tool":"procedure_pseudo_code","args":{"procedure":"0x180051050"}},
+ {"name":"r_flagxrefs","tool":"resolve_containing_procedure","args":{"address":"0x180052dbe"}},
+ {"name":"c_disp550tail","tool":"procedure_assembly","args":{"procedure":"0x180030550"}},
+ {"name":"c_asq_asm","tool":"procedure_assembly","args":{"procedure":"0x180001000"}},
+ {"name":"c_rowaux_asm","tool":"procedure_assembly","args":{"procedure":"0x1800046e0"}}
+]

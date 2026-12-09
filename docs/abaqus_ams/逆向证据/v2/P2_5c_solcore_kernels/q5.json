@@ -1,0 +1,10 @@
+[
+ {"name":"s_initialize","tool":"search_procedures","args":{"pattern":"^SMAEqsSolCore_initialize$","mode":"regex"}},
+ {"name":"c_flag52db0","tool":"procedure_pseudo_code","args":{"procedure":"0x180052db0"}},
+ {"name":"c_51070","tool":"procedure_pseudo_code","args":{"procedure":"0x180051070"}},
+ {"name":"cl_rowaux","tool":"procedure_callers","args":{"procedure":"0x1800046a0"}},
+ {"name":"cl_updates","tool":"procedure_callers","args":{"procedure":"0x180008760"}},
+ {"name":"cl_recttri","tool":"procedure_callers","args":{"procedure":"0x180008800"}},
+ {"name":"cl_trirect","tool":"procedure_callers","args":{"procedure":"0x1800304f0"}},
+ {"name":"a_rowaux_base","tool":"procedure_assembly","args":{"procedure":"0x180004990"}}
+]

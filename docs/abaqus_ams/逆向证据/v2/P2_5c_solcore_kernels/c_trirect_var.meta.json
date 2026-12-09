@@ -1,0 +1,28 @@
+{
+ "evidence_id": "ev_223b93ab16be78dfea6a061113381c57ec66ceb02327c1ebb0072f79f62277be",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x180030550",
+   "0x1800311b0",
+   "0x180031ea0"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x180030550",
+   "name": "FUN_180030550",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800311b0",
+   "name": "FUN_1800311b0",
+   "status": "ok"
+  },
+  {
+   "address": "0x180031ea0",
+   "name": "FUN_180031ea0",
+   "status": "ok"
+  }
+ ]
+}
