@@ -34,7 +34,7 @@ SUB = 4      # 每根构件细分的单元数（单元长 1 m）
 SEC = (0.2, 0.2)  # 矩形截面宽×高（m）
 # fmax（Hz）：CAL = LANCZOS 标定后的值；未标定的规模用 INIT 初值
 # S 档标定：nev=40 的 LANCZOS 第 40 阶 = 32.300 Hz（result_lanczos.json）
-CAL = {"S": 32.3}
+CAL = {"S": 32.3, "M": 77.412}
 INIT = {"S": 200.0, "M": 60.0, "L": 30.0}
 
 

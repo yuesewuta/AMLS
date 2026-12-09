@@ -32,7 +32,7 @@ H = 30.0
 THICK = 0.1
 # fmax（Hz）：CAL = LANCZOS 标定后的值；未标定的规模用 INIT 初值
 # S 档标定：nev=40 的 LANCZOS 第 40 阶 = 38.761 Hz（result_lanczos.json）
-CAL = {"S": 38.761}
+CAL = {"S": 38.761, "M": 141.836}
 INIT = {"S": 300.0, "M": 20.0, "L": 15.0}
 
 

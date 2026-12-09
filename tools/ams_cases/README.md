@@ -68,7 +68,11 @@ python tools/ams_cases/run_case.py bench_abaqus/v2/<case>_S --eigensolver AMS   
 
 ## fmax 怎么定
 
-AMS 的耗时正比于 **fmax 以下的模态数**（它先算出 fmax 以下全部模态，再按 nev 截断输出）。`nev` 只影响输出条数，不影响求解量。规则：先用较大的 fmax 跑 LANCZOS，找到第 `2×nev` 阶频率，把它作为该算例的 fmax 写回 `build()` 的 `info`，再跑 AMS。
+AMS 的耗时正比于 **fmax 以下的模态数**（它先算出 fmax 以下全部模态，再按 nev 截断输出）。`nev` 只影响输出条数，不影响求解量。
+
+现行规则（P1.5 起，S 档已标定值不变，M / L / XL 档按此重新标定）：先用较大的 fmax 跑 LANCZOS（nev 建议 80），取第 40 阶频率 f40；fmax 从 f40 起逐次翻倍跑 AMS，直到 AMS 对 Lanczos 前 20 阶逐阶相对偏差的最大值 ≤ 1e-4，取满足条件的最小 fmax 写回 `build()` 的 `info`（`CAL` 表），并记录当时的缩聚维数 p（`.ams` 的 `number Of substructure modes`）。标定流程已脚本化：`tools/ams_probe/calibrate_fmax.py`；探针采集与汇总见 `tools/ams_probe/collect_probes.py`。
+
+原规则（“fmax 取第 `2×nev` 阶 Lanczos 频率”，即 nev=20 时的 f40）已废弃，原因：它只控制了起始截断宽度，不保证精度——实测 `shell_plate_M` 在 fmax = 3 Hz（原 f40 标定值）时 64 个叶子里 62 个没保留任何局部模态，AMS 第一阶频率偏高 6.16%；fmax 翻到 20 Hz 偏差 3.4e-4、40 Hz 偏差 5.7e-5。误差随 fmax 增大单调下降且恒为正（Rayleigh-Ritz 上界）。实测数据见 `docs/abaqus_ams/逆向证据/v2/P3_0_ams_probe/report.md` §7。
 
 ## Abaqus 关键字注意事项（踩过的坑）
 

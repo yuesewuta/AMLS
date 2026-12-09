@@ -29,7 +29,7 @@ SIZES = {"S": (60, 12), "M": (120, 24), "L": (300, 60), "XL": (600, 100)}
 THICK = 0.1
 # fmax（Hz）：CAL = LANCZOS 标定后的值；未标定的规模用 INIT 初值
 # S 档标定：nev=40 的 LANCZOS 第 40 阶 = 12.269 Hz（result_lanczos.json）
-CAL = {"S": 12.269}
+CAL = {"S": 12.269, "M": 47.8576}
 INIT = {"S": 100.0, "M": 3.0, "L": 0.5, "XL": 0.15}
 
 
