@@ -1,0 +1,11 @@
+[
+  {"name":"search_recoveryphase","tool":"search_procedures","args":{"pattern":"AmsRecoveryPhase","mode":"regex"}},
+  {"name":"search_recoverfull","tool":"search_procedures","args":{"pattern":"RecoverFullEigenModesWith|RecoverEigenModes@|RecoverSelectiveEigenModes","mode":"regex"}},
+  {"name":"search_recoverymgr","tool":"search_procedures","args":{"pattern":"SmpRecoveryManager|FullRecoveryThreadTask|FullRecoveryTask","mode":"regex"}},
+  {"name":"AmsRecoveryPhase_Execute","tool":"procedure_pseudo_code","args":{"procedure":"0x1800a6ef0"}},
+  {"name":"AmsRecovery_RecoverEigenModes","tool":"procedure_pseudo_code","args":{"procedure":"0x18009fd60"}},
+  {"name":"AmsRecovery_ExpTrans","tool":"procedure_pseudo_code","args":{"procedure":"0x1800a0540"}},
+  {"name":"AmsRecovery_ImpTrans","tool":"procedure_pseudo_code","args":{"procedure":"0x1800a0820"}},
+  {"name":"pmeSmp_RecoverEigenModes","tool":"procedure_pseudo_code","args":{"procedure":"0x180113410"}},
+  {"name":"pmeSmp_SmpRecoverFullUsingStack","tool":"procedure_pseudo_code","args":{"procedure":"0x180114d90"}}
+]

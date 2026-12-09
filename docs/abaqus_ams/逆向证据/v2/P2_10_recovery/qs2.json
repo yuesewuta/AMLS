@@ -1,0 +1,4 @@
+[
+  {"name":"xref_permonly","tool":"xrefs","args":{"address":"0x183b351e0"}},
+  {"name":"xref_fullrec_start","tool":"xrefs","args":{"address":"0x183b351a0"}}
+]

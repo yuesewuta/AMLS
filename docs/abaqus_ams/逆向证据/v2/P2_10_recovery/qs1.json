@@ -1,0 +1,5 @@
+[
+  {"name":"str_permutation_only","tool":"search_strings","args":{"pattern":"Permutation Only","mode":"literal"}},
+  {"name":"str_full_recovery","tool":"search_strings","args":{"pattern":"FULL RECOVERY","mode":"literal"}},
+  {"name":"search_permuteglobalmodes","tool":"search_procedures","args":{"pattern":"PermuteGlobalModes|RECOVERGLOBALMODES|RecoverGlobalModes|RecoverMode","mode":"regex"}}
+]

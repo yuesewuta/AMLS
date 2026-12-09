@@ -1,0 +1,10 @@
+[
+  {"name":"SMAEqs_SetupSubstrTransData","tool":"procedure_pseudo_code","args":{"procedure":"0x180068870"}},
+  {"name":"SMAEqs_CreateReducedEigenModesBM","tool":"procedure_pseudo_code","args":{"procedure":"0x18005f550"}},
+  {"name":"bytes_alpha","tool":"read_bytes","args":{"address":"0x180162800","length":8}},
+  {"name":"bytes_beta","tool":"read_bytes","args":{"address":"0x180162e30","length":8}},
+  {"name":"resolve_phase5printer","tool":"resolve_containing_procedure","args":{"address":"0x18010197f"}},
+  {"name":"resolve_selfull_print1","tool":"resolve_containing_procedure","args":{"address":"0x180058d72"}},
+  {"name":"resolve_selfull_print2","tool":"resolve_containing_procedure","args":{"address":"0x18010d00b"}},
+  {"name":"AmsRecoveryPhase_ctor","tool":"procedure_pseudo_code","args":{"procedure":"0x1800a6e50"}}
+]

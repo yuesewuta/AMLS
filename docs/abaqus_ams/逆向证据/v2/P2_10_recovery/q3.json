@@ -1,0 +1,10 @@
+[
+  {"name":"SMAEqs_MultiplyBmPsiByBmModeStack","tool":"procedure_pseudo_code","args":{"procedure":"0x180064bb0"}},
+  {"name":"SMAEqs_MultiplyBmTransByBmPhiA","tool":"procedure_pseudo_code","args":{"procedure":"0x180064f10"}},
+  {"name":"SMAEqs_PushCurrentStackToChildrenStack","tool":"procedure_pseudo_code","args":{"procedure":"0x180066fb0"}},
+  {"name":"SMAEqs_CreateMapChildrenFrontToCurrentSubstr","tool":"procedure_pseudo_code","args":{"procedure":"0x18005ee40"}},
+  {"name":"SMAEqs_CreateGlobalModesBlockManager","tool":"procedure_pseudo_code","args":{"procedure":"0x18005ebd0"}},
+  {"name":"SMAEqs_CreateModesStackBlockManager","tool":"procedure_pseudo_code","args":{"procedure":"0x18005f2e0"}},
+  {"name":"SMAEqs_SmpFullRecMgr_Init","tool":"procedure_pseudo_code","args":{"procedure":"0x180077550"}},
+  {"name":"SMAEqs_ComputeEigenModesAndRhsSolnOfSubstr","tool":"procedure_pseudo_code","args":{"procedure":"0x18005a500"}}
+]

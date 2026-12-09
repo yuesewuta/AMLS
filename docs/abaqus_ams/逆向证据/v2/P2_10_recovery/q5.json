@@ -1,0 +1,10 @@
+[
+  {"name":"SMAEqs_ComputeTij","tool":"procedure_pseudo_code","args":{"procedure":"0x18005b690"}},
+  {"name":"pmeSmp_ComputeTransCouplingij","tool":"procedure_pseudo_code","args":{"procedure":"0x18010f390"}},
+  {"name":"AmsRecovery_RecoverFullUsingTrans","tool":"procedure_pseudo_code","args":{"procedure":"0x18009fe20"}},
+  {"name":"xref_phase5string","tool":"xrefs","args":{"address":"0x180171298"}},
+  {"name":"xref_selfull_string","tool":"xrefs","args":{"address":"0x180168428"}},
+  {"name":"MultiplyBmPsi_asm","tool":"procedure_assembly","args":{"procedure":"0x180064bb0"}},
+  {"name":"str_header","tool":"search_strings","args":{"pattern":"number of global dofs","mode":"literal"}},
+  {"name":"SMAEqs_RecoverSelectiveEigenModes","tool":"procedure_pseudo_code","args":{"procedure":"0x18006d8c0"}}
+]

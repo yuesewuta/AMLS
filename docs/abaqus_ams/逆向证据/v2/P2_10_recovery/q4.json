@@ -1,0 +1,10 @@
+[
+  {"name":"SMAEqs_Recovery_ctor","tool":"procedure_pseudo_code","args":{"procedure":"0x1800588e0"}},
+  {"name":"SMAEqs_ComputeModalOperators","tool":"procedure_pseudo_code","args":{"procedure":"0x18005ae60"}},
+  {"name":"ComputeTij_callers","tool":"procedure_callers","args":{"procedure":"0x18005b690"}},
+  {"name":"search_transcoupling","tool":"search_procedures","args":{"pattern":"ComputeTransCouplingij","mode":"regex"}},
+  {"name":"str_modalproj","tool":"search_strings","args":{"pattern":"MODAL PROJECTION","mode":"literal"}},
+  {"name":"str_phase5","tool":"search_strings","args":{"pattern":"Phase5 Timing","mode":"literal"}},
+  {"name":"str_selfull","tool":"search_strings","args":{"pattern":"selective or full recovery","mode":"literal"}},
+  {"name":"SelectRecoveryTask_Run","tool":"procedure_pseudo_code","args":{"procedure":"0x180058450"}}
+]
