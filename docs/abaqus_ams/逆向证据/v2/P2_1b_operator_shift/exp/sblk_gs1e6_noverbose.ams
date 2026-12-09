@@ -1,0 +1,301 @@
+======================================================================
+===                     Start of PAMS Solver                       ===
+======================================================================
+=== PAMS Reduction Phase Information ===============================
+Number of equations ................... 4158
+Maximum frequency of interest ......... 400.000000
+Minimum frequency of interest ......... 0.000000
+AMS cutoff1 ........................... 5.000000
+AMS cutoff2 ........................... 1.700000
+AMS cutoff3 ........................... 1.100000
+AMS cutoff1 for acoustic supernodes ... 5.000000
+Distillation cutoff ................... 3.000000
+Number of requested modes ............. 20
+Number of selected dofs ............... 0
+Number of residual vectors ............ 0
+Number of rhs vectors ................. 6
+Number of rhs solution vectors ........ 0
+Structural damping .................... No
+Viscous damping ....................... No
+Global shift value .................... 1000000.000000
+
+Number of supernodes .................. 23
+Number of residual supernodes ......... 0
+Largest internal size ................. 300
+Smallest internal size ................ 120
+Largest external size ................. 342
+
+Number of separate trees .............. 1
+Factorization flop count stiffness .... 4.873e+08
+Factorization flop count mass ......... 8.504e+08
+Factorization flop count s-damping .... 0.000e+00
+Factorization flop count v-damping .... 0.000e+00
+
+Number of threads ..................... 4
+Number of gpus ........................ 0
+
+Number of retained dofs ............... 0
+Last supernode size ................... 198
+Wide scheduler ........................ No
+
+Block size for CPU .................... 144
+Block size for GPU .................... 576
+Block size for GPU BwdUpdOnly ......... 18432
+
+Number of acoustic dofs (FCA) ......... 0
+Acoustic Factor         (FCA) ......... 1.000000
+Number of acoustic supnernodes ........ 0
+====================================================================
+ ***LocalPkgIncore for BMs = TRUE
+ o Elapsed Time for FILL ORIGINAL RHS BLOCKMANAGER =       0.00 sec.
+ o Initial Number of GPU Tasks ............ 0
+ o Number of GPU Tasks In GPU Queue ....... 0
+ o Number of Leave  Items ................. 8
+ o Number of Branch Items ................. 15
+------------------------------------------------------------
+ o Elapsed time for parallel AMS reduction phase =      0.21    
+------------------------------------------------------------
+ o Final  number of GPU Tasks ............. 0
+ o Actual number of GPU Tasks ............. 0
+ o Maximum Gpu Queue Size ................. 0
+=====================   Substructure Tree Data   =====================
+ number of original substructures =         23
+ number of trimmed substructures  =         23
+ number of total dofs             =       3960
+
+ ===================  Start of PAMS Reduced EigenSolver  ====================
+ --- Basic Information -----------------------------
+ minimum cutoff frequency     =      0.000 Hz
+ global  cutoff frequency     =    430.500 Hz
+ substr  cutoff factor        =      5.000
+ distil  cutoff factor        =      3.000
+ branch  cutoff factor        =      1.700
+ subtree cutoff factor        =      1.100
+ number of requested modes    =         20
+ subtree target size          =       3000
+ low     cutoff frequency     =    159.155 Hz
+ number Of substructures      =         23
+ number Of substructure modes =       3960
+ block size used              =        144
+ number of threads            =          4
+ number of gpus available     =          0
+ is GPU available for use     =      false
+ memory available for phase4  =    12898.980706 MB
+ ill-conditioned ratio        =    1.000000e+06
+ ---------------------------------------------------
+[PAMS4] Phase4 Solve-Start
+*============= Rigid Body Modes Manager =============*
+ RBM: Upper limit for rigid body eigenvalues = 4.00000e-03
+ RBM: numRigidBodyModes =          0
+ RBM: numDofs           =       3960
+ RBM: numDeflatedDofs   =       3960
+ number of subtrees        = 2
+ number of branch substrs  = 1
+ number of superstructures = 3
+ number of approximate global modes = 56
+ problem Size for Direct Solve: 3000
+[PAMS4] Distillation-Start
+ TASKSCHD: gpuQueueSize = 0
+ TASKSCHD: cpuQueueSize = 3
+[PAMS4] Distillation-End
+ Number of Superstructures = 3
+ ---------------------------------------------------------------------
+    spsID      nDof    nModes    height    isLeaf    parent     fDesc 
+ ---------------------------------------------------------------------
+        0      1782      1486         1         1         2         0 
+        1      1980      1658         1         1         2         1 
+        2       198       198         0         0         3         0 
+ ---------------------------------------------------------------------
+
+[PAMS4] One Subspace Iteration-Start
+***NOTE: Total number of v1 columns = 98
+ Number of V1 Blocks     = 52
+ Memory Allowance for V1 = 1 MB
+[PAMS4] One Subspace Iteration-End
+***NOTE: Amount of memory required for dense eigenproblem = 0.073273 MB
+[PAMS4] Stiffness Matrix Projection-Start
+ Ritz Projection: UPLO = U
+ Ritz Projection: Maximum blocksize =     37
+ Ritz Projection: Workspace size    = 3 MB
+ TASKSCHD: gpuQueueSize = 0
+ TASKSCHD: cpuQueueSize = 3
+[PAMS4] Stiffness Matrix Projection-End
+[PAMS4] Mass Matrix Projection-Start
+ Ritz Projection: UPLO = U
+ Ritz Projection: Maximum blocksize =     37
+ Ritz Projection: Workspace size    = 3 MB
+ TASKSCHD: gpuQueueSize = 0
+ TASKSCHD: cpuQueueSize = 3
+[PAMS4] Mass Matrix Projection-End
+[PAMS4] Solve Ritz Eigenproblem-Start
+ ====================   START OF SmpDenseEigenSolver   ==================== 
+ SDESOL: Eigenproblem size   =              98
+ SDESOL: Min. cutoff value   =      0.00000000
+ SDESOL: Max. cutoff value   = 7316546.81669718
+ SDESOL: Number of threads   =               4
+ SDESOL: Dgemm block size    =             144
+ SDESOL: Modified numThreads =               1
+ SDESOL: Switched to Upper Triangluar!
+ SDESOL: Copy time to switch to Lower =  0.00 sec.
+***INFO: A good shift was found :  5.10025624e-07
+         + istart = 0; nsing  = 0
+ SDESOL: Shifting                            =       0.00 sec.
+ SDESOL: SHIFT VALUE:  5.10025624e-07
+ SDESOL: DPOTRF                              =       0.00 sec.
+ SDESOL: block size for SDESOL:dsygst = 144
+ SDESOL: block size for LAPACK:dsygst = 64
+   dsygs2  time                   =       0.00 sec. 
+   dtrsm   time                   =       0.00 sec. 
+   dsymm   time                   =       0.00 sec. 
+   dsyr2k  time                   =       0.00 sec. 
+ SDESOL: DSYGST                              =       0.00 sec.
+ SDESOL: DSYTRD                              =       0.00 sec.
+ SDESOL: DSTEVR                              =       0.00 sec.
+ SDESOL: Number of eigenvalues found =    46
+ SDESOL: DORMTR                              =       0.00 sec.
+ SDESOL: DTRSM                               =       0.00 sec.
+ SDESOL: SHIFT EIGENSOLUTION                 =       0.00 sec.
+ SDESOL: SMP SOLVER TIME                     =       0.03 sec.
+ ====================   END   OF SmpDenseEigenSolver   ==================== 
+[PAMS4] Solve Ritz Eigenproblem-End
+***WARNING: TOTAL 46 EIGENMODES ARE COMPUTED BELOW THE MAXIMUM FREQUENCY OF INTEREST. HOWEVER, 26 OF THEM ARE TRUNCATED BECAUSE THE NUMBER OF REQUESTED EIGENMODES IS SET TO 20. IF RESIDUAL MODES ARE REQUESTED THE TRUNCATED MODES ARE EXCLUDED FOR RESIDUAL MODES COMPUTATION.
+ memory allowance for eigenvectors:        0.604248 MB
+[PAMS4] Recover Reduced Eigenvectors-Start
+ available memory from CacheManager  =    12187.824076 MB
+ eigenvector block size for recovery = 20
+ number of eigenvector column blocks = 1
+ number of tasks for recovery        = 3
+ TASKSCHD: gpuQueueSize = 0
+ TASKSCHD: cpuQueueSize = 3
+[PAMS4] Recover Reduced Eigenvectors-End
+[PAMS4] Phase4 Solve-End
+
+ ==================== Phase4 Timing Data ====================
+  STEP                                    | Time (sec.)
+ ------------------------------------------------------------
+ Create Superstructures                   |       0.01
+ Distillation                             |       3.09
+ One Subspace Iteration                   |       0.01
+ Projection of K_V                        |       0.01
+ Projection of M_V                        |       0.02
+ Solve Ritz Eigenvalue Problem            |       0.04
+ Eigenvector Recovery                     |       0.02
+ ----- Detailed timing --------------------------------------
+ Solve Subtree Eigenproblem               |       5.33
+ Set Superstr Eigenvectors                |       0.02
+ Update Distilled Mass blocks             |       0.16
+ Assemble Subtree Operators               |       0.04
+ Solve Subtree Std Eigenproblem           |       5.20
+ Subtree Eigenvector Recovery             |       0.09
+ ------------------------------------------------------------
+ Total Elapsed Time                       |       3.19
+ ------------------------------------------------------------
+
+ ===================  End   of PAMS Reduced EigenSolver  ====================
+
+ -----------------------------------------------
+ * Global Eigenvalues -- numModesFound =    20
+ -----------------------------------------------
+      1 |   4.11583964e+03
+      2 |   1.29359397e+04
+      3 |   3.83261705e+04
+      4 |   1.04435373e+05
+      5 |   1.69276454e+05
+      6 |   1.85161095e+05
+      7 |   3.41225503e+05
+      8 |   5.43633852e+05
+      9 |   8.05858019e+05
+     10 |   9.50192952e+05
+     11 |   1.15884968e+06
+     12 |   1.32297506e+06
+     13 |   1.40824674e+06
+     14 |   1.41250169e+06
+     15 |   1.59210256e+06
+     16 |   1.86978810e+06
+     17 |   1.93795866e+06
+     18 |   2.19287630e+06
+     19 |   2.31742941e+06
+     20 |   2.44578753e+06
+ -----------------------------------------------
+ CreateSubstrTransData-Start
+ CreateSubstrTransData-End
+*** SmpRecoveryManager: numRoots = 1
+
+ ===================  Start of PAMS Recovery Phase  ===================
+
+ number of global dofs         =       4158
+ number of global modes        =         20
+ number of substructure modes  =       3960
+ number of retained dofs       =          0
+ number of substructures       =         23
+ selective or full recovery?   =       full
+ number of threads             =          4
+ number of worker threads      =          4
+ number of solver threads      =          4
+ number of gpus available      =          0
+ is GPU available for use      =      false
+ block size for block managers =        144
+ memory available for recovery =    12913.539117 MB
+  ***** FULL RECOVERY OF EIGENMODES USING STACK APPROACH ***** 
+ Memory for temporary work space                  =        0.045776 MB
+ Maximum substructure dofs                        =             300     
+ Maximum substructure modes                       =             300     
+ BDM::RowBlockSize                                =            1024     
+ BDM::ColBlockSize                                =              32     
+ Number of Solution Rhs Vectors                   =               0     
+ Psi data size                                    =             7.183136 MB
+ Global Eigenmodes data size                      =             0.634460 MB
+ Solution Rhs Vectors data size                   =             0.000000 MB
+ Memory allowance for global modes        =        0.045776 MB
+ Memory allowance for global modes stack  =        0.052185 MB
+ ---------------------------------------------------------
+* Elapsed time for full recovery thread task =       0.01
+ ---------------------------------------------------------
+***NOTE: Moving Eigen Modes to BDM                                             
+ + Moving Data in BM to BDM 
+  - Elapsed time for reading data from BM    =       0.00
+  - Elapsed time for writing data to   DM    =       0.00
+  - Elapsed time for copying data to memory  =       0.00
+  - Elapsed time for deleting data in  BM    =       0.00
+ ---------------------------------------------------------
+* Elapsed time for move BlockManager to BDM  =       0.00
+ ---------------------------------------------------------
+  ***** MODAL PROJECTION *****
+ viscous    damping =         No
+ structural damping =         No
+ load vectors       =        Yes
+ num load vectors   =          6
+ ProjectLoadVectors-Start
+ ProjectLoadVectors-End
+
+ ==================== Phase5 Timing Data ====================
+  STEP                                    | Time (sec.)
+ ------------------------------------------------------------
+ (CS) Copy Reduced EigenModes to BM       |       0.00
+ (M3) Project Rhs Vectors                 |       0.01
+ (R2) Compute global modes                |       0.01
+ (R3) Push to Children Stack              |       0.00
+ (R4) Write Global Modes to BM            |       0.00
+ (R5) Move Eigenmodes to BDM              |       0.00
+ (R6) Delete Psi or Stack data            |       0.00
+ --- Detailed timing data -----------------------------------
+ ------------------------------------------------------------
+ Total Elapsed Time                       |       0.02
+ ------------------------------------------------------------
+
+ ===================  End  of PAMS Recovery Phase  ====================
+
+
+ ====================  PAMS Timing Data  ====================
+  PHASE                                   | Time (sec.)
+ ------------------------------------------------------------
+  Reduction Phase                         |       0.23
+  Reduced Eigensolution Phase             |       3.25
+  Recovery Phase                          |       0.06
+ ------------------------------------------------------------
+  Total Elapsed Time                      |       3.54
+ ============================================================
+
+======================================================================
+===                       End of PAMS Solver                       ===
+======================================================================

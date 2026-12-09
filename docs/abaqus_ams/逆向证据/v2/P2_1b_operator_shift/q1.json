@@ -1,0 +1,10 @@
+[
+ {"name":"g1_genops_c","tool":"procedure_pseudo_code","args":{"procedure":"0x183917770"}},
+ {"name":"g2_r1839219e0","tool":"resolve_containing_procedure","args":{"address":"0x1839219e0"}},
+ {"name":"g3_r1839078d0","tool":"resolve_containing_procedure","args":{"address":"0x1839078d0"}},
+ {"name":"g4_r183921c80","tool":"resolve_containing_procedure","args":{"address":"0x183921c80"}},
+ {"name":"g5_r18391b0f0","tool":"resolve_containing_procedure","args":{"address":"0x18391b0f0"}},
+ {"name":"g6_r18391e5a0","tool":"resolve_containing_procedure","args":{"address":"0x18391e5a0"}},
+ {"name":"g7_r183916850","tool":"resolve_containing_procedure","args":{"address":"0x183916850"}},
+ {"name":"g8_r183921a50","tool":"resolve_containing_procedure","args":{"address":"0x183921a50"}}
+]
