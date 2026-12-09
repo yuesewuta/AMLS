@@ -1,0 +1,6 @@
+[
+ {"name":"resolve_printfn","tool":"resolve_containing_procedure","args":{"address":"0x180021938"}},
+ {"name":"acc_enh_red","tool":"batch_decompile","args":{"addresses":["0x180034b20","0x180034b30"]}},
+ {"name":"procs_evp","tool":"search_procedures","args":{"pattern":"SMAEqsPmeSubstrEvpTask","mode":"regex"}},
+ {"name":"procs_evt","tool":"search_procedures","args":{"pattern":"SMAEqsPmeSubstrEVTask","mode":"regex"}}
+]

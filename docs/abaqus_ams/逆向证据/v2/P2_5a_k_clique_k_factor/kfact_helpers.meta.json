@@ -1,0 +1,40 @@
+{
+ "evidence_id": "ev_7bdbc2ec6c5de9841b65d58c0ea6456e2daa140392413ec552b606435e75fced",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x1800b6610",
+   "0x1800b6790",
+   "0x18015ac90",
+   "0x180152b40",
+   "0x1800a84c0"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x1800b6610",
+   "name": "CopyClique",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800b6790",
+   "name": "CopyFactor",
+   "status": "ok"
+  },
+  {
+   "address": "0x18015ac90",
+   "name": "pme_selim",
+   "status": "ok"
+  },
+  {
+   "address": "0x180152b40",
+   "name": "pme_InvertDiagonals",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800a84c0",
+   "name": "pme_AmsReductionExceptions::VerifyExceptions",
+   "status": "ok"
+  }
+ ]
+}

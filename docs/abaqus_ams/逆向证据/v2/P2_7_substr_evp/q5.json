@@ -1,0 +1,8 @@
+[
+ {"name":"const_1e9","tool":"read_bytes","args":{"address":"0x18016a390","length":16}},
+ {"name":"const_01_2","tool":"read_bytes","args":{"address":"0x18016ac08","length":32}},
+ {"name":"dbgprint_asm","tool":"procedure_assembly","args":{"procedure":"0x180021910"}},
+ {"name":"resolve_dbg_caller","tool":"resolve_containing_procedure","args":{"address":"0x18009ab50"}},
+ {"name":"xref_enh","tool":"xrefs","args":{"address":"0x18007f380"}},
+ {"name":"sturm_search","tool":"search_procedures","args":{"pattern":"Sturm|ModeCheck","mode":"regex"}}
+]

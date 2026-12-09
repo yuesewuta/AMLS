@@ -1,0 +1,6 @@
+[
+ {"name":"upd_distil_mass","tool":"procedure_pseudo_code","args":{"procedure":"0x180133070"}},
+ {"name":"upd_distil_mass_asm","tool":"procedure_assembly","args":{"procedure":"0x180133070"}},
+ {"name":"sturm_factor_ctor","tool":"search_procedures","args":{"pattern":"SturmFactorTask","mode":"regex"}},
+ {"name":"substr_modal_c","tool":"procedure_pseudo_code","args":{"procedure":"0x18012fbb0"}}
+]

@@ -1,0 +1,52 @@
+{
+ "evidence_id": "ev_d90da7c0efc3ada611f1774cc6879613f751380b9dd4bebd2813b6d8363568b1",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x18002f4b0",
+   "0x1800800a0",
+   "0x18007f640",
+   "0x18007f380",
+   "0x18007f820",
+   "0x18007fb20",
+   "0x180080310"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x18002f4b0",
+   "name": "SMAEqsPmeSubstrEVTask::SMAEqsPmeSubstrEVTask",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800800a0",
+   "name": "SMAEqsPmeSubstrEVTask::PerformTask",
+   "status": "ok"
+  },
+  {
+   "address": "0x18007f640",
+   "name": "SMAEqsPmeSubstrEVTask::PerformNormalTask",
+   "status": "ok"
+  },
+  {
+   "address": "0x18007f380",
+   "name": "SMAEqsPmeSubstrEVTask::PerformEnhancedTask",
+   "status": "ok"
+  },
+  {
+   "address": "0x18007f820",
+   "name": "SMAEqsPmeSubstrEVTask::PerformSubGenNormalTask",
+   "status": "ok"
+  },
+  {
+   "address": "0x18007fb20",
+   "name": "SMAEqsPmeSubstrEVTask::PerformSubGenRetainedTask",
+   "status": "ok"
+  },
+  {
+   "address": "0x180080310",
+   "name": "SMAEqsPmeSubstrEVTask::PerformZeroShiftNormalTask",
+   "status": "ok"
+  }
+ ]
+}

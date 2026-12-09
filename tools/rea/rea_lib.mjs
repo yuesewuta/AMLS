@@ -28,6 +28,16 @@ export const BINARIES = {
     heap: "2G",
     note: "ABQSMAStsShare.dll：前后处理共享库（关键字→求解参数；MAXIMUM SIZE OF A SUBSTRUCTURE 字符串在此），7MB",
   },
+  MetCore: {
+    path: String.raw`D:\SIMULIA\EstProducts\2020\win_b64\code\bin\ABQSMAMETCORE.dll`,
+    heap: "1G",
+    note: "ABQSMAMETCORE.dll：METIS 4.x 全库（metC_ 前缀，305 个导出）；AMS 排序调 metC_METIS_NodeWND，288KB",
+  },
+  SolCore: {
+    path: String.raw`D:\SIMULIA\EstProducts\2020\win_b64\code\bin\ABQSMAEQSSOLCORE.dll`,
+    heap: "2G",
+    note: "ABQSMAEQSSOLCORE.dll：约化任务的块更新外部核（loadauxiliar_rowaux / rect_triupdate / tri_rectupdate / assemblesquare 等），1.8MB",
+  },
 };
 
 export function resolveBinary(key) {

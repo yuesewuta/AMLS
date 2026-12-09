@@ -1,0 +1,7 @@
+{
+ "evidence_id": "ev_f98014e4ee1e870e2f0d6c06f090a23552aaa68c4d83d7835dfea4511d74efde",
+ "operation": "procedure_pseudo_code",
+ "parameters": {
+  "procedure": "metC_srand48"
+ }
+}

@@ -1,0 +1,5 @@
+[
+ {"name":"resolve_coh1","tool":"resolve_containing_procedure","args":{"address":"0x18212ab30"}},
+ {"name":"resolve_coh2","tool":"resolve_containing_procedure","args":{"address":"0x18212c9a0"}},
+ {"name":"simpleadj_adjacencies","tool":"procedure_pseudo_code","args":{"procedure":"0x183901780"}}
+]

@@ -1,0 +1,3 @@
+[+0.0s] ok   resolve_coh1 (resolve_containing_procedure) 0.0s 4387B
+[+0.0s] ok   resolve_coh2 (resolve_containing_procedure) 0.0s 4387B
+[+0.0s] ok   simpleadj_adjacencies (procedure_pseudo_code) 0.0s 178B + simpleadj_adjacencies.c + simpleadj_adjacencies.meta.json

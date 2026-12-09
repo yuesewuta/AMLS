@@ -1,0 +1,34 @@
+{
+ "evidence_id": "ev_e0e83170a65459c6d41c7d0629f8029a0d1d087d44efbe61978921fd009d732f",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x180039a80",
+   "0x180038650",
+   "0x1800386b0",
+   "0x1800355d0"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x180039a80",
+   "name": "SMAEqsPmeKShFactorTask::PerformTask",
+   "status": "ok"
+  },
+  {
+   "address": "0x180038650",
+   "name": "SMAEqsPmeKMShCliqueTask::PerformTask",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800386b0",
+   "name": "SMAEqsPmeKMShCliqueTask::PerformZeroShiftNormalTask",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800355d0",
+   "name": "SMAEqsPmeKMShCliqueTask::PerformNormalTask",
+   "status": "ok"
+  }
+ ]
+}

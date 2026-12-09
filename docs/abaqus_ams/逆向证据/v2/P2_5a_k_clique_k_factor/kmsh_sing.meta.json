@@ -1,0 +1,22 @@
+{
+ "evidence_id": "ev_c14450e7cf3bf27e6784b200901a55b80a5c2f664a702f19db549a29553fbf57",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x180034920",
+   "0x180039800"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x180034920",
+   "name": "SMAEqsPmeKMShCliqueTask::CheckSingularity",
+   "status": "ok"
+  },
+  {
+   "address": "0x180039800",
+   "name": "SMAEqsPmeKMShCliqueTask::SetupSingularDofs",
+   "status": "ok"
+  }
+ ]
+}

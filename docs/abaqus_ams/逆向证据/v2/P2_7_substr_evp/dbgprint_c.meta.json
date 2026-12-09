@@ -1,0 +1,16 @@
+{
+ "evidence_id": "ev_97cae6d195a8e1167aad6c1df0194c35321197d01b399f7d3dd56b4ca9bdc50c",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x180021910"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x180021910",
+   "name": "SMAEqsPmeDbgPrintItemStruct",
+   "status": "ok"
+  }
+ ]
+}

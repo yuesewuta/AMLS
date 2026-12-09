@@ -1,0 +1,9 @@
+[
+ {"name":"resolve_metisdecomp_caller","tool":"resolve_containing_procedure","args":{"address":"0x18398fc10"}},
+ {"name":"resolve_parmdecomp_caller","tool":"resolve_containing_procedure","args":{"address":"0x1838a57b0"}},
+ {"name":"metisdecomp_ctor","tool":"procedure_pseudo_code","args":{"procedure":"0x1838e3550"}},
+ {"name":"callers_metisdecomp_createdm","tool":"procedure_callers","args":{"procedure":"0x1838e4490"}},
+ {"name":"callers_parmdecomp_createdm","tool":"procedure_callers","args":{"procedure":"0x1837e4110"}},
+ {"name":"callers_genorder","tool":"procedure_callers","args":{"procedure":"0x18390d5e0"}},
+ {"name":"parmdecomp_ctor","tool":"procedure_pseudo_code","args":{"procedure":"0x1837e3490"}}
+]

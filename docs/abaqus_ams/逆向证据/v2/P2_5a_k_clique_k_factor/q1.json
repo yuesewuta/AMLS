@@ -1,0 +1,5 @@
+[
+ {"name":"search_kclique","tool":"search_procedures","args":{"pattern":"KCliqueTask","mode":"regex"}},
+ {"name":"search_kfactor","tool":"search_procedures","args":{"pattern":"KFactorTask","mode":"regex"}},
+ {"name":"search_basetask","tool":"search_procedures","args":{"pattern":"SMAEqsPmeBaseTask::","mode":"regex"}}
+]

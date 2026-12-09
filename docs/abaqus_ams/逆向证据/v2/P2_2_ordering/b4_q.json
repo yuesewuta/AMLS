@@ -1,0 +1,9 @@
+[
+ {"name":"resolve_g1","tool":"resolve_containing_procedure","args":{"address":"0x1837d0fe0"}},
+ {"name":"resolve_g2","tool":"resolve_containing_procedure","args":{"address":"0x1837d11c0"}},
+ {"name":"resolve_g3","tool":"resolve_containing_procedure","args":{"address":"0x1838a1e20"}},
+ {"name":"resolve_g4","tool":"resolve_containing_procedure","args":{"address":"0x1838d3d00"}},
+ {"name":"resolve_g5","tool":"resolve_containing_procedure","args":{"address":"0x1838f37b0"}},
+ {"name":"std_getdecomposition","tool":"procedure_pseudo_code","args":{"procedure":"0x18398fc10"}},
+ {"name":"callers_getdecomposition","tool":"procedure_callers","args":{"procedure":"0x18398fc10"}}
+]

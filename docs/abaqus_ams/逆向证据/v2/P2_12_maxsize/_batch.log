@@ -1,3 +1,4 @@
 [+0.0s] ok   p7_x_largest (xrefs) 0.0s 3545B
 [+0.0s] ok   p7_x_largest2 (xrefs) 0.0s 3545B
-[+0.0s] ok   p7_printstat_c (
+[+0.0s] ok   p7_printstat_c (procedure_pseudo_code) 0.0s 178B + p7_printstat_c.c + p7_printstat_c.meta.json
+[+0.1s] ok   p7_printstat_callers (procedure_callers) 0.0s 3433B

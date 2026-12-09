@@ -1,0 +1,7 @@
+[+0.0s] ok   r_random_c (procedure_pseudo_code) 0.0s 178B + r_random_c.c + r_random_c.meta.json
+[+0.0s] ok   r_randominrange_c (procedure_pseudo_code) 0.0s 185B + r_randominrange_c.c + r_randominrange_c.meta.json
+[+0.0s] ok   r_randominrangefast_c (procedure_pseudo_code) 0.0s 189B + r_randominrangefast_c.c + r_randominrangefast_c.meta.json
+[+0.1s] ok   r_dorand48_c (procedure_pseudo_code) 0.0s 180B + r_dorand48_c.c + r_dorand48_c.meta.json
+[+0.1s] ok   r_srand48_c (procedure_pseudo_code) 0.0s 179B + r_srand48_c.c + r_srand48_c.meta.json
+[+0.1s] ok   r_randompermute_c (procedure_pseudo_code) 0.0s 185B + r_randompermute_c.c + r_randompermute_c.meta.json
+[+0.1s] ok   r_random_asm (procedure_assembly) 0.0s 175B + r_random_asm.asm + r_random_asm.meta.json

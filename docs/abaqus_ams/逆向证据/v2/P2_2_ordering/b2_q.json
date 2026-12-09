@@ -1,0 +1,9 @@
+[
+ {"name":"asm_genordernoopt","tool":"procedure_assembly","args":{"procedure":"0x18390de60"}},
+ {"name":"oh_small_methods","tool":"batch_decompile","args":{"addresses":["0x18390ba30","0x18390e860","0x18390f7f0","0x18390f710","0x18390f770","0x18390ad70","0x18390f6a0","0x18390e920"]}},
+ {"name":"callers_metisdecomp_ctor","tool":"procedure_callers","args":{"procedure":"0x1838e3550"}},
+ {"name":"callers_smgsst","tool":"procedure_callers","args":{"procedure":"0x1838e4eb0"}},
+ {"name":"callers_parmetisdecomp_ctor","tool":"procedure_callers","args":{"procedure":"0x1837e3490"}},
+ {"name":"parmdecomp_type","tool":"procedure_pseudo_code","args":{"procedure":"0x1837e42e0"}},
+ {"name":"setretainedordinals","tool":"procedure_pseudo_code","args":{"procedure":"0x1839a5af0"}}
+]

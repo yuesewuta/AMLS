@@ -1,0 +1,10 @@
+[
+ {"name":"const_1000","tool":"read_bytes","args":{"address":"0x1801768f8","length":8}},
+ {"name":"directsolve_str","tool":"search_strings","args":{"pattern":"ABA_PME4_DIRECTSOLVESIZE","mode":"literal"}},
+ {"name":"rbm_mgr_ctor","tool":"procedure_pseudo_code","args":{"procedure":"0x180046c40"}},
+ {"name":"distill_task_c","tool":"procedure_pseudo_code","args":{"procedure":"0x1801220f0"}},
+ {"name":"onesubiter_c","tool":"procedure_pseudo_code","args":{"procedure":"0x180124f50"}},
+ {"name":"updremvec_task","tool":"procedure_pseudo_code","args":{"procedure":"0x180133d40"}},
+ {"name":"sturm_check_proc","tool":"search_procedures","args":{"pattern":"SturmCheckTask","mode":"regex"}},
+ {"name":"truncate_c","tool":"procedure_pseudo_code","args":{"procedure":"0x180132cf0"}}
+]

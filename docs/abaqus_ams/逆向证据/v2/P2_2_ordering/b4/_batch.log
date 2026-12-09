@@ -1,0 +1,7 @@
+[+0.0s] ok   resolve_g1 (resolve_containing_procedure) 0.0s 4361B
+[+0.0s] ok   resolve_g2 (resolve_containing_procedure) 0.0s 4351B
+[+0.0s] ok   resolve_g3 (resolve_containing_procedure) 0.0s 4293B
+[+0.0s] ok   resolve_g4 (resolve_containing_procedure) 0.0s 4309B
+[+0.0s] ok   resolve_g5 (resolve_containing_procedure) 0.0s 4339B
+[+0.1s] ok   std_getdecomposition (procedure_pseudo_code) 0.0s 178B + std_getdecomposition.c + std_getdecomposition.meta.json
+[+0.1s] ok   callers_getdecomposition (procedure_callers) 0.0s 3453B

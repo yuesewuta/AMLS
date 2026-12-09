@@ -1,0 +1,22 @@
+{
+ "evidence_id": "ev_aef08c6e132b0f5414cdf92c9439ff3ce9483203dadd68cc8e3c0c35bc44f466",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x180034b20",
+   "0x180034b30"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x180034b20",
+   "name": "pme_AmsDataLight::EnhancedReduction",
+   "status": "ok"
+  },
+  {
+   "address": "0x180034b30",
+   "name": "pme_AmsDataLight::EnhancedRootShift",
+   "status": "ok"
+  }
+ ]
+}

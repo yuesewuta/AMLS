@@ -1,0 +1,6 @@
+[+0.1s] ok   modecheck_countinertia (batch_decompile) 0.1s 428B + modecheck_countinertia.c + modecheck_countinertia.meta.json
+[+0.2s] ok   sturm_perfs (batch_decompile) 0.1s 565B + sturm_perfs.c + sturm_perfs.meta.json
+[+0.2s] ok   exitdbg_c (batch_decompile) 0.0s 302B + exitdbg_c.c + exitdbg_c.meta.json
+[+0.2s] ok   tbl_bytes1 (read_bytes) 0.0s 3992B
+[+0.2s] ok   tbl_bytes2 (read_bytes) 0.0s 3736B
+[+0.3s] ok   fillin_const (read_bytes) 0.0s 3635B

@@ -1,0 +1,7 @@
+[+0.0s] ok   resolve_metisdecomp_caller (resolve_containing_procedure) 0.0s 4311B
+[+0.0s] ok   resolve_parmdecomp_caller (resolve_containing_procedure) 0.0s 4325B
+[+0.5s] ok   metisdecomp_ctor (procedure_pseudo_code) 0.4s 178B + metisdecomp_ctor.c + metisdecomp_ctor.meta.json
+[+0.5s] ok   callers_metisdecomp_createdm (procedure_callers) 0.0s 3453B
+[+0.5s] ok   callers_parmdecomp_createdm (procedure_callers) 0.0s 3481B
+[+0.5s] ok   callers_genorder (procedure_callers) 0.0s 3649B
+[+0.6s] ok   parmdecomp_ctor (procedure_pseudo_code) 0.1s 178B + parmdecomp_ctor.c + parmdecomp_ctor.meta.json

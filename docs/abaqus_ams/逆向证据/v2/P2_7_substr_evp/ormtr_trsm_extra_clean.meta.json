@@ -1,0 +1,52 @@
+{
+ "evidence_id": "ev_c899ac4c7cf7e9efbb53aa0e5491508a7d5015ebdf1920bf510bc7fb5e4e608a",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x180083c70",
+   "0x180087510",
+   "0x180087a50",
+   "0x180083410",
+   "0x18007cd10",
+   "0x18007cb10",
+   "0x18007cc90"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x180083c70",
+   "name": "SMAEqsPmeSubstrOrmtrTask::PerformTask",
+   "status": "ok"
+  },
+  {
+   "address": "0x180087510",
+   "name": "SMAEqsPmeSubstrTrsmTask::PerformTask",
+   "status": "ok"
+  },
+  {
+   "address": "0x180087a50",
+   "name": "SMAEqsPmeSubstrTrsmTask::SPC_SingularDofs",
+   "status": "ok"
+  },
+  {
+   "address": "0x180083410",
+   "name": "SMAEqsPmeSubstrExtraTask::PerformTask",
+   "status": "ok"
+  },
+  {
+   "address": "0x18007cd10",
+   "name": "SMAEqsPmeSubstrCleanTask::PerformTask",
+   "status": "ok"
+  },
+  {
+   "address": "0x18007cb10",
+   "name": "SMAEqsPmeSubstrCleanTask::CleanUpFactorEvp",
+   "status": "ok"
+  },
+  {
+   "address": "0x18007cc90",
+   "name": "SMAEqsPmeSubstrCleanTask::CleanUpStdQT",
+   "status": "ok"
+  }
+ ]
+}

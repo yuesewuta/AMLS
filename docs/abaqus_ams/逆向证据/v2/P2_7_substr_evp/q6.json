@@ -1,0 +1,8 @@
+[
+ {"name":"modecheck_countinertia","tool":"batch_decompile","args":{"addresses":["0x180042bf0","0x18007b0f0"]}},
+ {"name":"sturm_perfs","tool":"batch_decompile","args":{"addresses":["0x18007c0e0","0x18007b7c0","0x18007c110"]}},
+ {"name":"exitdbg_c","tool":"batch_decompile","args":{"addresses":["0x18009ab50"]}},
+ {"name":"tbl_bytes1","tool":"read_bytes","args":{"address":"0x18018a730","length":96}},
+ {"name":"tbl_bytes2","tool":"read_bytes","args":{"address":"0x1801de2f0","length":32}},
+ {"name":"fillin_const","tool":"read_bytes","args":{"address":"0x180162800","length":8}}
+]

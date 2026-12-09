@@ -1,0 +1,5 @@
+[
+ {"name":"callers_createorderinghandler","tool":"procedure_callers","args":{"procedure":"0x1838b5120"}},
+ {"name":"search_simpleadjacency","tool":"search_procedures","args":{"pattern":"SimpleAdjacency","mode":"literal"}},
+ {"name":"thunk_nodewnd_bytes","tool":"read_bytes","args":{"address":"0x1839c88c6","length":16}}
+]

@@ -1,0 +1,8 @@
+[
+ {"name":"assemble_noaux","tool":"batch_decompile","args":{"addresses":["0x1800c1980"]}},
+ {"name":"assemble_shiftnoaux","tool":"batch_decompile","args":{"addresses":["0x1800c5ea0"]}},
+ {"name":"double_helpers","tool":"batch_decompile","args":{"addresses":["0x18015a830","0x180152d00"]}},
+ {"name":"reduct_exc","tool":"batch_decompile","args":{"addresses":["0x1800a7b50","0x1800a80e0","0x1800a8200","0x1800a8330"]}},
+ {"name":"kshfactor_asm","tool":"procedure_assembly","args":{"procedure":"0x180039a80"}},
+ {"name":"search_blac","tool":"search_procedures","args":{"pattern":"blac_","mode":"regex"}}
+]

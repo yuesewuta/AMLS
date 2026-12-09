@@ -1,0 +1,7 @@
+[
+ {"name":"kmsh_main","tool":"batch_decompile","args":{"addresses":["0x180039a80","0x180038650","0x1800386b0","0x1800355d0"]}},
+ {"name":"kmsh_sub","tool":"batch_decompile","args":{"addresses":["0x180034b70","0x1800364b0","0x180037500","0x1800379e0","0x180034790"]}},
+ {"name":"kmsh_sing","tool":"batch_decompile","args":{"addresses":["0x180034920","0x180039800"]}},
+ {"name":"search_helpers","tool":"search_procedures","args":{"pattern":"rowaux|triupdate|rectupdate|VerifyExceptions|CopyClique","mode":"regex"}},
+ {"name":"kfact_helpers","tool":"batch_decompile","args":{"addresses":["0x1800b6610","0x1800b6790","0x18015ac90","0x180152b40","0x1800a84c0"]}}
+]

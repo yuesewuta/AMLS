@@ -1,0 +1,10 @@
+[
+ {"name":"evt_trunk","tool":"batch_decompile","args":{"addresses":["0x18002f4b0","0x1800800a0","0x18007f640","0x18007f380","0x18007f820","0x18007fb20","0x180080310"]}},
+ {"name":"evt_flatten","tool":"batch_decompile","args":{"addresses":["0x18007d610","0x18007d8a0","0x18007dc70","0x18007df20","0x180081960","0x180081d10"]}},
+ {"name":"evt_helpers","tool":"batch_decompile","args":{"addresses":["0x18007cf90","0x18007e190","0x18007ea90","0x180081310","0x180081100","0x18006faa0"]}},
+ {"name":"strings_fillin","tool":"search_strings","args":{"pattern":"FillIn","mode":"literal"}},
+ {"name":"strings_nmodes","tool":"search_strings","args":{"pattern":"nModes","mode":"literal"}},
+ {"name":"sygst_procs","tool":"batch_decompile","args":{"addresses":["0x1800854f0","0x180086240","0x180086360","0x1800851c0"]}},
+ {"name":"sytrd_stev_procs","tool":"batch_decompile","args":{"addresses":["0x180086eb0","0x180086a10","0x1800868e0","0x180084a70","0x1800840b0"]}},
+ {"name":"ormtr_trsm_extra_clean","tool":"batch_decompile","args":{"addresses":["0x180083c70","0x180087510","0x180087a50","0x180083410","0x18007cd10","0x18007cb10","0x18007cc90"]}}
+]

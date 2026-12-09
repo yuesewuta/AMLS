@@ -1,0 +1,6 @@
+[
+ {"name":"callers_kclique_ctor","tool":"procedure_callers","args":{"procedure":"0x18002a810"}},
+ {"name":"callers_kfactor_ctor","tool":"procedure_callers","args":{"procedure":"0x18002a880"}},
+ {"name":"callers_kshfactor_ctor","tool":"procedure_callers","args":{"procedure":"0x18002a8f0"}},
+ {"name":"callers_kmsh_ctor","tool":"procedure_callers","args":{"procedure":"0x18002f280"}}
+]

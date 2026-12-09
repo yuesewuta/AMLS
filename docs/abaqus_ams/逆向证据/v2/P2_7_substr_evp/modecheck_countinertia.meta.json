@@ -1,0 +1,22 @@
+{
+ "evidence_id": "ev_a021f80c9e60b2b33c0b236315073f5bbc829bc679801aaa684d9be2d5f07c2b",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x180042bf0",
+   "0x18007b0f0"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x180042bf0",
+   "name": "SMAEqsPmeModeCheckTask::PerformTask",
+   "status": "ok"
+  },
+  {
+   "address": "0x18007b0f0",
+   "name": "SMAEqsPmeSturmCheckTask::CountInertia",
+   "status": "ok"
+  }
+ ]
+}
