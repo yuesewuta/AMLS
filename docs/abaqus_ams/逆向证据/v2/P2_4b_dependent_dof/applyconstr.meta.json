@@ -1,0 +1,40 @@
+{
+ "evidence_id": "ev_52592a1f53b91e93a99741fab81a36ed97c131707ca7c0cb787ae7cac771924a",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x1800e1c60",
+   "0x1800e3350",
+   "0x1800e1320",
+   "0x1800e1190",
+   "0x1800e11f0"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x1800e1c60",
+   "name": "slv_NodeGraph::ApplyConstraints",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800e3350",
+   "name": "slv_NodeGraph::ApplyConstraintsNew",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800e1320",
+   "name": "slv_NodeGraph::ApplyConstraints2",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800e1190",
+   "name": "slv_NodeGraph::slv_NodeGraph",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800e11f0",
+   "name": "slv_NodeGraph::slv_NodeGraph",
+   "status": "ok"
+  }
+ ]
+}

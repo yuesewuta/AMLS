@@ -1,0 +1,28 @@
+{
+ "evidence_id": "ev_840ccab6a4c9d9f20787992eb097ac98cd166eaee06ed8e402b3a791d0371aef",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x1800c6590",
+   "0x1800fd900",
+   "0x18010f2a0"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x1800c6590",
+   "name": "SMAStsDetermineLMNodes",
+   "status": "ok"
+  },
+  {
+   "address": "0x1800fd900",
+   "name": "determineLMNodes",
+   "status": "ok"
+  },
+  {
+   "address": "0x18010f2a0",
+   "name": "slv_determineLMNodes",
+   "status": "ok"
+  }
+ ]
+}

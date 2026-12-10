@@ -1,0 +1,16 @@
+{
+ "evidence_id": "ev_500a47fa1a158b4a61b0b4314f98d7983a1dd3cbb450c4c91ac778f67456789d",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x1800e4f40"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x1800e4f40",
+   "name": "slv_NodeGraph::InsertAdjacency",
+   "status": "ok"
+  }
+ ]
+}
