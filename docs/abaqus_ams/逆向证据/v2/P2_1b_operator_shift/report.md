@@ -43,8 +43,8 @@
 
 5. **[RE] β 在 StaCore 只做两件事**（`pams_pseudocode.txt:45335–45585`）：
    - 写入 `SP+0x60`（行 45546）；默认 **2.0**，`ABA_PAMS_GLOBALSHIFT` 覆盖；`local_25a4`（= `param_28`，保留 dof 数，写入 `SP+0xa4`）非零或 `param_31`（声学/耦合标志）为真时强制 0（行 45345–45349）。
-   - 预先折进 λ 域截断常量：`dVar9 = (fmax·2π)² + β`（行 45566），`SP+0x78 = cutoff1²·dVar9`（行 45567）、`SP+0x98 = (cutoff1·FCA)²·dVar9`（行 45568；无声学 dof 时 `FCA=1`，等于 +0x78）、`SP+0x80 = last_cutoff²·dVar9`（行 45569；`last_cutoff` 已按 `dVar67 = (double)(int)dVar64` 取整，同一值写入 `SP+0x20`）、`SP+0x88 = (0.6·cutoff1·FCA)²·dVar9`（行 45570；与 C03、A1 的记录一致）；`SP+0x90 = min(dVar9, s)`，其中 `s` 默认 10.0，但当 `β==0 && local_254c==0` 时为 2.0（行 45571–45585；同一条件的字节标志写 `SP+0x10`，即 P2.7 的 Light+2）。
-   - 存在声学 dof（`iVar17 = SP+0xac ≠ 0`）时 cutoff1/2/3 与 0.6·cutoff1 再乘声学因子 `param_32`（`SP+0xb0`），行 45558–45565；此时 `SP+0x20` 改写为声学 dof 计数。
+   - 预先折进 λ 域截断常量：`dVar9 = (fmax·2π)² + β`（行 45566），`SP+0x78 = cutoff1²·dVar9`（行 45567）、`SP+0x98 = (cutoff1·FCA)²·dVar9`（行 45568；无声学 dof 时 `FCA=1`，等于 +0x78）、`SP+0x80 = last_cutoff²·dVar9`（行 45569；`last_cutoff` 已按 `dVar67 = (double)(int)dVar64` 取整，同一值写入 `SP+0x20`）、`SP+0x88 = (0.6·cutoff1·FCA)²·dVar9`（行 45570；与 C03、A1 的记录一致）；`SP+0x90 = min(dVar9, s)`，其中 `s` 默认 10.0，但当 `β==0 && local_254c==0` 时为 2.0（行 45571–45585；同一条件的字节标志写 `SP+0x02`——`ppVar37[2]` 按字节寻址——即 A2 表里的 +0x02 字节，P2.7 的 Light+2 由它复制而来）。
+   - 存在声学 dof（`iVar17 = SP+0xac ≠ 0`，即 DOF 类型 ==10 的计数）时 cutoff1/2/3 与 0.6·cutoff1 再乘声学因子 `param_32`（`SP+0xb0`），行 45558–45565。`SP+0x20` 始终是 `(double)(int)last_cutoff`（`iVar47` 在声学分支的循环结束后被重新赋值为 `local_2538`），与声学无关。
 
 6. **[RE] 收尾去移位**：`pme_AmsRedEigSolPhase::Execute`(0x1800a7390) 末尾 `if (SP+0x60 != 0) pme_EigenSolutionData::ShiftEigenvalues(−SP+0x60)`，随后打印 “Global Eigenvalues”（`P2_8_reduced_eigensolver/execute.c:120`）。`ShiftEigenvalues`(0x1800e6890) 对全部 `numEigen(this+0x408)` 个特征值（`this+0x418`）逐个加 δ。恢复阶段只动特征向量，与 shift 无关。
 
