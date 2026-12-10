@@ -1,0 +1,9 @@
+[
+ {"name":"d_symfctctor","tool":"procedure_pseudo_code","args":{"procedure":"0x180142a90"}},
+ {"name":"d_aggreg","tool":"procedure_pseudo_code","args":{"procedure":"0x1800a97b0"}},
+ {"name":"d_aamsfctctor","tool":"procedure_pseudo_code","args":{"procedure":"0x1800a9150"}},
+ {"name":"cr_evtask","tool":"procedure_callers","args":{"procedure":"0x18002f4b0"}},
+ {"name":"d_cpuevp","tool":"procedure_pseudo_code","args":{"procedure":"0x180078cb0"}},
+ {"name":"s_createmaps","tool":"search_procedures","args":{"pattern":"CreateMapsAndReorder|ComputeSubTrees$","mode":"regex"}},
+ {"name":"s_flagset","tool":"search_procedures","args":{"pattern":"SetItem|SetFlag|MarkItem|SetSpc","mode":"regex"}}
+]

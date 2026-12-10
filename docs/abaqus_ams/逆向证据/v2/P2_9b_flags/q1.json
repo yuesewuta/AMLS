@@ -1,0 +1,12 @@
+[
+ {"name":"d_heavy","tool":"procedure_pseudo_code","args":{"procedure":"0x180097f10"}},
+ {"name":"a_heavy","tool":"procedure_assembly","args":{"procedure":"0x180097f10"}},
+ {"name":"d_cstnew","tool":"procedure_pseudo_code","args":{"procedure":"0x1800a9f00"}},
+ {"name":"d_cro","tool":"procedure_pseudo_code","args":{"procedure":"0x180075af0"}},
+ {"name":"a_cro","tool":"procedure_assembly","args":{"procedure":"0x180075af0"}},
+ {"name":"d_applybc","tool":"procedure_pseudo_code","args":{"procedure":"0x180034790"}},
+ {"name":"a_tmctor","tool":"procedure_assembly","args":{"procedure":"0x18002ba00"}},
+ {"name":"s_smpams","tool":"search_procedures","args":{"pattern":"SMPAmsEigenSolver","mode":"regex"}},
+ {"name":"callers_heavy","tool":"procedure_callers","args":{"procedure":"0x180097f10"}},
+ {"name":"callers_cro","tool":"procedure_callers","args":{"procedure":"0x180075af0"}}
+]

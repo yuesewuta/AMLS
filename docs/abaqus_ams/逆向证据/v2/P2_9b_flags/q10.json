@@ -1,0 +1,5 @@
+[
+ {"name":"s_sta_ams","tool":"search_procedures","args":{"pattern":"SMPAmsEigenSolver|AmsSymbolicFactor|AmsDataHeavy|SubstrEVTask","mode":"regex"}},
+ {"name":"d_gfb","tool":"procedure_pseudo_code","args":{"procedure":"0x1837b3d30"}},
+ {"name":"s_q4","tool":"search_procedures","args":{"pattern":"ExtractSLoadModes|CalculateEnergyMatrix","mode":"regex"}}
+]

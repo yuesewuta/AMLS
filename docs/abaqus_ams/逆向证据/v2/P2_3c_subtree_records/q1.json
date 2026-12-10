@@ -1,0 +1,11 @@
+[
+ {"name":"s_struct","tool":"search_procedures","args":{"pattern":"CreateStructure$","mode":"regex"}},
+ {"name":"s_blkdata","tool":"search_procedures","args":{"pattern":"SmpBlockData::SMAEqsPmeSmpBlockData","mode":"regex"}},
+ {"name":"d_cstn","tool":"procedure_pseudo_code","args":{"procedure":"0x1800a9f00"}},
+ {"name":"a_cstn","tool":"procedure_assembly","args":{"procedure":"0x1800a9f00"}},
+ {"name":"d_cmr","tool":"procedure_pseudo_code","args":{"procedure":"0x1800aa0d0"}},
+ {"name":"a_cmr","tool":"procedure_assembly","args":{"procedure":"0x1800aa0d0"}},
+ {"name":"d_stpo","tool":"procedure_pseudo_code","args":{"procedure":"0x180145e30"}},
+ {"name":"a_stpo","tool":"procedure_assembly","args":{"procedure":"0x180145e30"}},
+ {"name":"c_cro","tool":"procedure_callers","args":{"procedure":"0x180075af0"}}
+]

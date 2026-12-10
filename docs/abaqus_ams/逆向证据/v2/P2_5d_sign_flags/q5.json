@@ -1,0 +1,6 @@
+[
+ {"name":"xr_W","tool":"xrefs","args":{"address":"0x180032130"}},
+ {"name":"xr_R","tool":"xrefs","args":{"address":"0x18003bac0"}},
+ {"name":"d_W2","tool":"procedure_pseudo_code","args":{"procedure":"0x180032130"}},
+ {"name":"s_fpb","tool":"search_procedures","args":{"pattern":"AccessBlockW|AccessBlockR|RecordBlock","mode":"regex"}}
+]

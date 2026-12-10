@@ -1,0 +1,5 @@
+[
+ {"name":"d_resn","tool":"procedure_pseudo_code","args":{"procedure":"0x180033cd0"}},
+ {"name":"d_nresn","tool":"procedure_pseudo_code","args":{"procedure":"0x18009ad20"}},
+ {"name":"d_sizemap","tool":"procedure_pseudo_code","args":{"procedure":"0x180146170"}}
+]

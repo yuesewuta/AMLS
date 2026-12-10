@@ -1,0 +1,5 @@
+[
+ {"name":"d_tbp_scalar","tool":"procedure_pseudo_code","args":{"procedure":"0x180035a10"}},
+ {"name":"d_tbp_sse","tool":"procedure_pseudo_code","args":{"procedure":"0x1800341d0"}},
+ {"name":"a_tbp_scalar","tool":"procedure_assembly","args":{"procedure":"0x180035a10"}}
+]

@@ -1,0 +1,6 @@
+[
+ {"name":"cl_5cbf0","tool":"procedure_callers","args":{"procedure":"0x18005cbf0"}},
+ {"name":"cl_6adc0","tool":"procedure_callers","args":{"procedure":"0x18006adc0"}},
+ {"name":"cl_5c6f0","tool":"procedure_callers","args":{"procedure":"0x18005c6f0"}},
+ {"name":"d_5cbf0","tool":"procedure_pseudo_code","args":{"procedure":"0x18005cbf0"}}
+]

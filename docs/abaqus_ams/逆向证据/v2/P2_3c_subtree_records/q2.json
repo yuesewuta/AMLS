@@ -1,0 +1,11 @@
+[
+ {"name":"d_struct","tool":"procedure_pseudo_code","args":{"procedure":"0x180099950"}},
+ {"name":"r_99630","tool":"resolve_containing_procedure","args":{"address":"0x180099630"}},
+ {"name":"d_blk","tool":"procedure_pseudo_code","args":{"procedure":"0x18006ec20"}},
+ {"name":"c_collapse","tool":"procedure_callers","args":{"procedure":"0x180143e00"}},
+ {"name":"c_aggleaves","tool":"procedure_callers","args":{"procedure":"0x1800a97b0"}},
+ {"name":"c_compst","tool":"procedure_callers","args":{"procedure":"0x1800a9890"}},
+ {"name":"s_wide_env","tool":"search_strings","args":{"pattern":"ABA_PAMS_WIDE_SCHEDULER","mode":"literal"}},
+ {"name":"s_widesched","tool":"search_strings","args":{"pattern":"Wide scheduler","mode":"literal"}},
+ {"name":"d_os","tool":"procedure_pseudo_code","args":{"procedure":"0x1801456e0"}}
+]

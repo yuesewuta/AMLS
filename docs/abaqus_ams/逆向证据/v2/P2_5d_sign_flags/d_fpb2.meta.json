@@ -1,0 +1,16 @@
+{
+ "evidence_id": "ev_9349a6d7829dbba98e7594f7adfcd5bc151d612ed15f6fe5ae366b91788994e0",
+ "operation": "batch_decompile",
+ "parameters": {
+  "addresses": [
+   "0x1800324f0"
+  ]
+ },
+ "items": [
+  {
+   "address": "0x1800324f0",
+   "name": "SMAEqsPmeKBwdPsiTask::FormPsiBuffers",
+   "status": "ok"
+  }
+ ]
+}

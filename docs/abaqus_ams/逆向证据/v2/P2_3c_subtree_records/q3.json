@@ -1,0 +1,11 @@
+[
+ {"name":"d_card","tool":"procedure_pseudo_code","args":{"procedure":"0x180099630"}},
+ {"name":"d_cro","tool":"procedure_pseudo_code","args":{"procedure":"0x180075af0"}},
+ {"name":"c_card","tool":"procedure_callers","args":{"procedure":"0x180099630"}},
+ {"name":"d_tsd","tool":"procedure_pseudo_code","args":{"procedure":"0x180068870"}},
+ {"name":"x_collapse","tool":"xrefs","args":{"address":"0x180143e00"}},
+ {"name":"x_aggleaves","tool":"xrefs","args":{"address":"0x1800a97b0"}},
+ {"name":"x_compst","tool":"xrefs","args":{"address":"0x1800a9890"}},
+ {"name":"x_widesched","tool":"xrefs","args":{"address":"0x1801640c0"}},
+ {"name":"a_struct","tool":"procedure_assembly","args":{"procedure":"0x180099950"}}
+]

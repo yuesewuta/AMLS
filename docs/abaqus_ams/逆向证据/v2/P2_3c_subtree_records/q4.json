@@ -1,0 +1,9 @@
+[
+ {"name":"r_a8950","tool":"resolve_containing_procedure","args":{"address":"0x1800a8950"}},
+ {"name":"r_a8ab0","tool":"resolve_containing_procedure","args":{"address":"0x1800a8ab0"}},
+ {"name":"r_fc53","tool":"resolve_containing_procedure","args":{"address":"0x18001fc53"}},
+ {"name":"b_vt1","tool":"read_bytes","args":{"address":"0x18019c570","length":96}},
+ {"name":"b_vt2","tool":"read_bytes","args":{"address":"0x18019c6a0","length":64}},
+ {"name":"b_vt3","tool":"read_bytes","args":{"address":"0x18018d990","length":96}},
+ {"name":"b_vt4","tool":"read_bytes","args":{"address":"0x180198760","length":48}}
+]

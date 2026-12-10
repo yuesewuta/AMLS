@@ -1,0 +1,6 @@
+[
+ {"name":"s_cfsn","tool":"search_procedures","args":{"pattern":"CreateFundamentalSuperNodes","mode":"literal"}},
+ {"name":"d_cmr","tool":"procedure_pseudo_code","args":{"procedure":"0x1800aa0d0"}},
+ {"name":"cr_symfctctor","tool":"procedure_callers","args":{"procedure":"0x180142a90"}},
+ {"name":"cr_symfctctor2","tool":"procedure_callers","args":{"procedure":"0x180142ce0"}}
+]

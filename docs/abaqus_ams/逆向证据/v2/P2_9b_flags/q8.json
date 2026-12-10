@@ -1,0 +1,4 @@
+[
+ {"name":"s_residual","tool":"search_procedures","args":{"pattern":"Residual","mode":"regex"}},
+ {"name":"cr_aamsfct","tool":"procedure_callers","args":{"procedure":"0x1800a9150"}}
+]

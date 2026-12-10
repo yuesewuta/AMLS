@@ -1,0 +1,6 @@
+[
+ {"name":"cl_W","tool":"procedure_callers","args":{"procedure":"0x180032130"}},
+ {"name":"cl_R","tool":"procedure_callers","args":{"procedure":"0x18003bac0"}},
+ {"name":"d_W","tool":"procedure_pseudo_code","args":{"procedure":"0x180032130"}},
+ {"name":"cl_bm2","tool":"procedure_callers","args":{"procedure":"0x18001ac70"}}
+]

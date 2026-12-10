@@ -1,0 +1,6 @@
+[
+ {"name":"d_crstruct","tool":"procedure_pseudo_code","args":{"procedure":"0x180099950"}},
+ {"name":"a_crstruct","tool":"procedure_assembly","args":{"procedure":"0x180099950"}},
+ {"name":"s_extractsl","tool":"search_procedures","args":{"pattern":"ExtractSLoadModes","mode":"regex"}},
+ {"name":"s_calenergy","tool":"search_procedures","args":{"pattern":"CalculateEnergyMatrix","mode":"regex"}}
+]

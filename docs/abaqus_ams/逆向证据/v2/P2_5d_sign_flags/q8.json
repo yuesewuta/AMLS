@@ -1,0 +1,7 @@
+[
+ {"name":"cl_ctcd","tool":"procedure_callers","args":{"procedure":"0x18005ba60"}},
+ {"name":"cl_csmc","tool":"procedure_callers","args":{"procedure":"0x18005b570"}},
+ {"name":"cl_ctdsm","tool":"procedure_callers","args":{"procedure":"0x18005bd20"}},
+ {"name":"d_W3","tool":"procedure_pseudo_code","args":{"procedure":"0x180032130"}},
+ {"name":"d_R3","tool":"procedure_pseudo_code","args":{"procedure":"0x18003bac0"}}
+]

@@ -1,0 +1,3 @@
+[
+ {"name":"s_tri","tool":"search_procedures","args":{"pattern":"^trianglebackward$|^triangleforward$|^rowbackward$|^rowforward$|^RectangleBackward|^RectangleForward|^selim$|^assembleBackStack","mode":"regex"}}
+]

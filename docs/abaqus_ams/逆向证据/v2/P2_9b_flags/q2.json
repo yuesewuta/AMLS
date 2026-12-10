@@ -1,0 +1,8 @@
+[
+ {"name":"s_createstruct","tool":"search_procedures","args":{"pattern":"CreateStructure","mode":"regex"}},
+ {"name":"d_smpams","tool":"procedure_pseudo_code","args":{"procedure":"0x18010c090"}},
+ {"name":"s_resitems","tool":"search_strings","args":{"pattern":"Number of res items","mode":"literal"}},
+ {"name":"s_selitems","tool":"search_strings","args":{"pattern":"Number of selected items","mode":"literal"}},
+ {"name":"s_evptask","tool":"search_procedures","args":{"pattern":"EvpTask","mode":"regex"}},
+ {"name":"s_evtask","tool":"search_procedures","args":{"pattern":"SubstrEVTask","mode":"regex"}}
+]

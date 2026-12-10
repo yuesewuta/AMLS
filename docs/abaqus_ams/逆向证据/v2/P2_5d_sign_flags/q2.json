@@ -1,0 +1,6 @@
+[
+ {"name":"d_tbp","tool":"procedure_pseudo_code","args":{"procedure":"0x180032930"}},
+ {"name":"a_tbp","tool":"procedure_assembly","args":{"procedure":"0x180032930"}},
+ {"name":"cl_tbp","tool":"procedure_callees","args":{"procedure":"0x180032930"}},
+ {"name":"d_rbp","tool":"procedure_pseudo_code","args":{"procedure":"0x180009180"}}
+]

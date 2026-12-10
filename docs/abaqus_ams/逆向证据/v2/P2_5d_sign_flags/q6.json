@@ -1,0 +1,5 @@
+[
+ {"name":"rb_vt","tool":"read_bytes","args":{"address":"0x18019c200","length":64}},
+ {"name":"xr_vt","tool":"xrefs","args":{"address":"0x18019c200"}},
+ {"name":"d_fpb2","tool":"batch_decompile","args":{"addresses":["0x1800324f0"]}}
+]
