@@ -38,6 +38,16 @@ export const BINARIES = {
     heap: "2G",
     note: "ABQSMAEQSSOLCORE.dll：约化任务的块更新外部核（loadauxiliar_rowaux / rect_triupdate / tri_rectupdate / assemblesquare 等），1.8MB",
   },
+  StsSlvUtils: {
+    path: String.raw`D:\SIMULIA\EstProducts\2020\win_b64\code\bin\ABQSMAStsSlvUtils.dll`,
+    heap: "2G",
+    note: "ABQSMAStsSlvUtils.dll：求解器工具（SMAStsDetermineLMNodes 识别拉格朗日乘子/边界 dof、slv_NodeGraph::ApplyConstraints*、CreateNodeGraph），1.7MB",
+  },
+  CstSolver: {
+    path: String.raw`D:\SIMULIA\EstProducts\2020\win_b64\code\bin\ABQSMAEqsConstraintSolverModule.dll`,
+    heap: "1G",
+    note: "ABQSMAEqsConstraintSolverModule.dll：约束方程消元器（SMAEqsConstraintSolver::Init/Reduce/GetConstraint；从 dof 选择策略在此），72KB",
+  },
 };
 
 export function resolveBinary(key) {
