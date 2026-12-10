@@ -1,0 +1,4 @@
+[+0.0s] ok   search_factorize2 (search_procedures) 0.0s 3510B
+[+0.1s] ok   factorize2_asm (procedure_assembly) 0.0s 175B + factorize2_asm.asm + factorize2_asm.meta.json
+[+0.1s] ok   search_cfsn (search_procedures) 0.0s 3527B
+[+0.1s] ok   cfsn_asm (procedure_assembly) 0.0s 175B + cfsn_asm.asm + cfsn_asm.meta.json

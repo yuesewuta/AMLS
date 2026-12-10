@@ -1,0 +1,155 @@
+== solid_blk_S ==
+inp: solid_blk_S/solid_blk.inp  nodes=1386 elements=1000 totalDof=4158 (node-order=label)
+ams: solid_blk_S/solid_blk_diag.ams  rows=23 sumIntSize=4158
+graph=pairs nbr=sorted: nvtxs=1386 nnz=28870
+
+variant         rows  IntSize  ExtSize  Level  allOK  first-mismatch (row: ref vs cur)
+cfg               23       23       23     23     23  
+
+cfg supernode table (sID IntSize ExtSize Level):
+   0    150    228    0
+   1    300    306    1
+   2    120    150    0
+   3    168    234    1
+   4    162    288    2
+   5    120    204    0
+   6    168    336    1
+   7    150    174    0
+   8    300    198    1
+   9    162    288    2
+  10    180    198    3
+  11    120    204    0
+  12    168    342    1
+  13    150    174    0
+  14    300    198    1
+  15    162    288    2
+  16    120    204    0
+  17    168    336    1
+  18    150    174    0
+  19    300    198    1
+  20    162    288    2
+  21    180    198    3
+  22    198      0    4
+fundamental SNs=475  after collapse=23
+== shell_cyl_S ==
+inp: shell_cyl_S/shell_cyl.inp  nodes=656 elements=600 totalDof=3936 (node-order=label)
+ams: shell_cyl_S/shell_cyl_diag.ams  rows=31 sumIntSize=3936
+graph=pairs nbr=sorted: nvtxs=656 nnz=4910
+
+variant         rows  IntSize  ExtSize  Level  allOK  first-mismatch (row: ref vs cur)
+cfg               31       19       19     31     19  row 7: (126,108,0) vs (120,96,0)
+
+cfg supernode table (sID IntSize ExtSize Level):
+   0    120     96    0
+   1    174    150    1
+   2    108    174    2
+   3    156    114    0
+   4     84    138    1
+   5    108    162    2
+   6    114    192    3
+   7    120     96    0
+   8    138     66    0
+   9    174    144    1
+  10    156    114    0
+  11    126     66    0
+  12    162    126    1
+  13     84     96    2
+  14     96     96    4
+  15    120     96    0
+  16    174    150    1
+  17    108    174    2
+  18    156    114    0
+  19     84    138    1
+  20    108    162    2
+  21    114    192    3
+  22    156     72    0
+  23    126    108    0
+  24    162    150    1
+  25    120     60    0
+  26    138    102    0
+  27    174    120    1
+  28     84     96    2
+  29     96     96    4
+  30     96      0    5
+fundamental SNs=373  after collapse=31
+== shell_plate_S ==
+inp: shell_plate_S/shell_plate.inp  nodes=793 elements=720 totalDof=4758 (node-order=label)
+ams: shell_plate_S/shell_plate_diag.ams  rows=37 sumIntSize=4758
+graph=pairs nbr=sorted: nvtxs=793 nnz=5904
+
+variant         rows  IntSize  ExtSize  Level  allOK  first-mismatch (row: ref vs cur)
+cfg               37       18       18     26     17  row 0: (156,138,0) vs (132,114,0)
+
+cfg supernode table (sID IntSize ExtSize Level):
+   0    132    114    0
+   1     96    138    1
+   2     84    162    2
+   3    156    138    0
+   4    150    174    1
+   5    150    108    0
+   6     96    132    1
+   7    138    174    2
+   8    168    156    3
+   9    132    114    0
+  10    126    108    0
+  11     96    144    1
+  12    120    204    2
+  13    126    120    0
+  14    144    114    0
+  15    108    138    1
+  16    120    204    2
+  17    120    156    3
+  18    132     72    0
+  19    126    108    0
+  20     96    144    1
+  21    120    162    2
+  22    126     78    0
+  23    144    114    0
+  24    108    138    1
+  25    120    162    2
+  26    120     78    3
+  27    150     78    0
+  28     96    102    1
+  29    138    144    2
+  30    156     84    0
+  31    150    120    1
+  32    132    114    0
+  33     96    138    1
+  34     84    162    2
+  35    168     78    3
+  36    234      0    4
+fundamental SNs=445  after collapse=37
+== beam_frame_S ==
+inp: beam_frame_S/beam_frame.inp  nodes=560 elements=640 totalDof=3360 (node-order=label)
+ams: beam_frame_S/beam_frame_diag.ams  rows=24 sumIntSize=3360
+graph=pairs nbr=sorted: nvtxs=560 nnz=1280
+
+variant         rows  IntSize  ExtSize  Level  allOK  first-mismatch (row: ref vs cur)
+cfg               24       17       18     21     17  row 2: (120,30,0) vs (144,30,0)
+
+cfg supernode table (sID IntSize ExtSize Level):
+   0    300     48    0
+   1    150     60    1
+   2    144     30    0
+   3    138     54    1
+   4    102     60    2
+   5    120     30    0
+   6    120     48    1
+   7    156    114    3
+   8     90    102    4
+   9    258     72    0
+  10    168     42    0
+  11    162     30    0
+  12    126     90    1
+  13    168     42    0
+  14    168     66    1
+  15    186     42    0
+  16     84     48    1
+  17    120     90    2
+  18    138     96    3
+  19     90     84    5
+  20    114     72    6
+  21    114     48    7
+  22     84     18    8
+  23     60      0    9
+fundamental SNs=549  after collapse=24

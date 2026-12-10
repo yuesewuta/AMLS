@@ -1,0 +1,4 @@
+[
+ {"name":"search_random","tool":"search_procedures","args":{"pattern":"srand48|lrand48|drand48|RandomInRange|InitRandom","mode":"regex"}},
+ {"name":"dorand48_asm","tool":"procedure_assembly","args":{"procedure":"0x18002cef0"}}
+]

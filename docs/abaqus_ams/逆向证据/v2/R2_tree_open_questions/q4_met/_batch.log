@@ -1,0 +1,5 @@
+[+0.1s] ok   srand48_asm (procedure_assembly) 0.0s 175B + srand48_asm.asm + srand48_asm.meta.json
+[+0.2s] ok   lrand48_c (procedure_pseudo_code) 0.1s 178B + lrand48_c.c + lrand48_c.meta.json
+[+0.2s] ok   drand48_c (procedure_pseudo_code) 0.0s 178B + drand48_c.c + drand48_c.meta.json
+[+0.2s] ok   randfast_asm (procedure_assembly) 0.0s 175B + randfast_asm.asm + randfast_asm.meta.json
+[+0.3s] ok   initrandom_asm (procedure_assembly) 0.0s 175B + initrandom_asm.asm + initrandom_asm.meta.json

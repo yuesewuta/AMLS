@@ -1,0 +1,6 @@
+[
+ {"name":"search_factorize2","tool":"search_procedures","args":{"pattern":"^Factorize2$","mode":"regex"}},
+ {"name":"factorize2_asm","tool":"procedure_assembly","args":{"procedure":"0x180145180"}},
+ {"name":"search_cfsn","tool":"search_procedures","args":{"pattern":"^CreateFundamentalSuperNodes$","mode":"regex"}},
+ {"name":"cfsn_asm","tool":"procedure_assembly","args":{"procedure":"0x1801444c0"}}
+]

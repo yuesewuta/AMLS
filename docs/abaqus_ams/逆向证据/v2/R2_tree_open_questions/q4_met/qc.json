@@ -1,0 +1,7 @@
+[
+ {"name":"srand48_asm","tool":"procedure_assembly","args":{"procedure":"0x1800017a0"}},
+ {"name":"lrand48_c","tool":"procedure_pseudo_code","args":{"procedure":"0x18002ce60"}},
+ {"name":"drand48_c","tool":"procedure_pseudo_code","args":{"procedure":"0x18002cca0"}},
+ {"name":"randfast_asm","tool":"procedure_assembly","args":{"procedure":"0x180001740"}},
+ {"name":"initrandom_asm","tool":"procedure_assembly","args":{"procedure":"0x1800016d0"}}
+]

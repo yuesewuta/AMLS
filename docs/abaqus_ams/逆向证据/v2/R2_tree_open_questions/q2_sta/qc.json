@@ -1,0 +1,4 @@
+[
+ {"name":"oh_createNodeGraph","tool":"procedure_pseudo_code","args":{"procedure":"0x183907e00"}},
+ {"name":"search_nodegraph_sta","tool":"search_procedures","args":{"pattern":"CreateNodeGraph","mode":"regex"}}
+]
