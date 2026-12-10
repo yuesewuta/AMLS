@@ -1,6 +1,7 @@
 # AMS 算法技术文档 v2 —— 第 7–11 章：刚度约化 · 质量约化 · 局部特征问题与截断 · Sturm 检查与 mode_check · 缩聚特征求解
 
-> 来源说明：转写自 `docs/abaqus_ams/逆向证据/v2/` 下 P2_5a_k_clique_k_factor、P2_5b_k_bwd_psi_updext_stackext、P2_5c_solcore_kernels、P2_6a_m_clique_updext_stackext、P2_6b_m_fwdred_bwd、P2_7_substr_evp、A1_cutoffs、P2_0a_task_graph、P2_9_sturm、P2_8_reduced_eigensolver、P2_1b_operator_shift 各 `report.md`（第 11 章实测样例另核对了 `P2_1b_operator_shift/exp/sblk_beta2.ams` 原始行），覆盖最终文档第 7–11 章；转写日期 2026-12-10（W2b）。
+> 来源说明：转写自 `docs/abaqus_ams/逆向证据/v2/` 下 P2_5a_k_clique_k_factor、P2_5b_k_bwd_psi_updext_stackext、P2_5c_solcore_kernels、P2_5d_sign_flags、P2_6a_m_clique_updext_stackext、P2_6b_m_fwdred_bwd、P2_7_substr_evp、A1_cutoffs、P2_0a_task_graph、P2_9_sturm、P2_9b_flags、P2_3c_subtree_records、P2_8_reduced_eigensolver、P2_1b_operator_shift 各 `report.md`（第 11 章实测样例另核对了 `P2_1b_operator_shift/exp/sblk_beta2.ams` 原始行），覆盖最终文档第 7–11 章；转写日期 2026-12-10（W2b）。
+> 回填修订（2026-12-10，W4a）：psi 存储符号按 P2.5d 结案（+K̃_ss⁻¹K̃_se = −Ψ_cms）；随之更正回代 dgemm 实参次序（A=因子块、B=psi 块）、"packed 上三角"→"packed 下三角因子块"、k_stackext 乘的是 chunk=−Y；质量侧公式闭合为标准 CMS 的 TᵀM̃T（撤销"ΨᵀM_ssΨ 多算一次"怀疑）；块模板 +0x20=列 dof 起点、+0x24=行 dof 起点；ItemOffsets f04/f08 = factorSD/factorVD 块基；SolCore 导入 6 核（rectanglebackward 不在导入表）；EvpTask/EVTask 未接线；Heavy+0xe0 = retained dof 标志数组；rec+0x34/0x38/0x50/0x54/0x64/0x70 字段以 P2.3c 为准。
 > 约定：证据级别 `[RE]` 反编译 / `[ASM]` 汇编·原始字节 / `[实测]` 探针·数值实验 / `[D]` 官方文档 / `[论文]` / `[INF]` 推断 / `[未知]` 原样保留；符号、术语、冲突裁决遵照同目录 `_写作约定.md` §3/§4。地址均为 Ghidra 基址 0x180000000 + RVA。全局移位 β（$K\leftarrow K+\beta M$ 注入于 `pme_SMPAmsEigenSolver` 构造函数，约化全程在 $\tilde K$ / ω 域上工作）详见第 3 章（ch01）与 P2_1b §1–2；本章只在与本卷任务直接相关处引用。
 
 ---
@@ -18,25 +19,25 @@
    - BLAS 实参（Fortran 列主序）[ASM]（kshfactor_asm.asm 0x180039e98/ec0/ec7，与 k_factor case B 同构）：`blac_dgemm(&'T',&'N',&m,&bs,&bs,&1.0, aux,&bs, rowblk,&bs, &1.0, work,&m)`；`blac_daxpy(&n,&α,x,&1,y,&1)`（P2.5a §1.6）。KUpdExt/KMSh 的 dgemm α/β 槽取共享常量 **+1.0 @0x180162800**（P2.5b §1.4）。
 5. [RE] `k_updext`（每 item × 每 ext 条带 a）：重新从 FE 算子 + 子层 extStackK 装配原始耦合块 $K_{si}[i]$（`AssembleNoaux`，colDof=B·a+NS、rowDof=i·B），做左视修正 $C_i = K_{si}[i]^\top + \sum_{j<i} P_j^\top F[j,i]$（dgemm α=+1），再用 `pme_InvertDiagonals` + `tri_rectupdate` 对对角因子解出"条带 ψ 块"写入 **SMPAuxData 辅助缓冲条带**（AuxiliarBuffer），并把 $C_i$ 经 `CopyFactor` **覆写 externalK(S+0x88)**（P2.5b §1.1、Q2）。即 Ψ 的**前消元 + D 缩放**半段在 k_updext 完成（修正 P2.5a §1.9"Ψ 不在这 4 个任务里算"的说法——k_updext 也做三角求解，psi 块管理器只是 BwdPass 的输出）（P2.5b §5.1）。
 6. [ASM] `k_updext` 的左视修正 dgemm：`blac_dgemm('T','N', h_a, h_i, B, α=+1.0, A=辅助条带 chunk j (B×h_a, lda=B), Bm=k_factor 块 f00+tri(i)+j, β=+1.0, C=pdVar7 (ldc=h_a))`，XMM6=[0x180162800]=+1.0 同用于 α/β 槽（asm_kupdext.asm 0x18003acfe–0x18003ad82；P2.5b Q2）。
-7. [ASM] `k_bwd_psi`（每 item × 每 ext 条带）只做 **U 回代半段**：RHS = externalK 面板块 `f0c+PI*strip+i`；行块自底向上 i=NR−1..0：`blac_dgemm('N','N', m=h_i, n=h_strip, k=h_j, α=−1.0（0x180162e30，原始字节 00..f0bf）, A=psi(j,strip)（lda=h_j）, Bm=k_factor packed 上三角块 f00+tri(j)+i（lda=h_j）, β=+1.0（0x180162800，原始字节 00..f03f）, C=psi(i,strip)（ldc=B）)`，随后 `trianglebackward(&h_i,&h_strip, 对角块 f00+tri(i)+i, C)`（SolCore 外部核）。**没有对整个 Ψ 的 −1 缩放**（−1 只出现在消元减法里）；全 double（asm_bwdpass.asm 0x1800323ed–0x1800324ea；P2.5b Q1）。
+7. [ASM] `k_bwd_psi`（每 item × 每 ext 条带）只做 **U 回代半段**：RHS = externalK 面板块 `f0c+PI*strip+i`；行块自底向上 i=NR−1..0：`blac_dgemm('N','N', m=h_i, n=h_strip, k=h_j, α=−1.0（0x180162e30，原始字节 00..f0bf）, **A=k_factor 因子块 L̃[j,i] @f00+tri(j)+i**（行主 (h_j×h_i) 存储、按列主 ld=h_j 读出 → op(A)=L̃[j,i]ᵀ）, **B=psi(j,strip) 块（ldb=h_j）**, β=+1.0（0x180162800，原始字节 00..f03f）, C=psi(i,strip)（ldc=B）)`，即 `Ψ_i ← Ψ_i − L̃[j,i]ᵀ·Ψ_j`（标准单位上三角回代），随后 `trianglebackward(&h_i,&h_strip, 对角块 f00+tri(i)+i, C)`（SolCore 外部核）就地解 **L̃_iiᵀX = X**（全减号、只取严格下三角、不读 D、无取负；P2.5d §1 Q1(iii)）。**没有对整个 Ψ 的 −1 缩放**（−1 只出现在消元减法里）；全 double（asm_bwdpass.asm 0x1800323ed–0x1800324ea；P2.5b Q1；**P2.5d §5.3 更正 P2.5b §1.2**：dgemm 实参次序是 A=因子块、B=psi 块，"packed 上三角块"应为"packed 下三角因子块 L̃[j,i]"）。
 8. [RE] `k_stackext`（每 item × 每块对 (a,b)，a=列角色、b=行角色，b≤a，packed 索引 `f1c+tri(a)+b`）：先 `AssembleNoaux`（opmgr=NULL、target+0x30=1 禁 FE）纯 scatter 装配原始 $K_{ee}(a,b)$，然后：
    - a==b：`rect_triupdate(&h_a, &h_i, &0, externalK[i,a], 辅助条带a chunk i, target)`，i=0..PI−1；
    - a≠b：`blac_dgemm('T','N', h_a, h_b, h_i, α=+1.0（0x3ff0000000000000 立即数 [ASM]）, A=辅助条带a chunk i (h_i×h_a, lda=h_i), Bm=externalK[i,b] (h_i×h_b), β=+1.0, C=target (ldc=h_a))`。
-   合计 `extStackK(b,a) = K_ee(b,a) + Σ_i externalK[i,b]·ψaux[i,a]`（行主解释）（P2.5b Q3）。
-9. [RE][INF] **Schur 补的三项相消形式**：在三条硬约束（k_updext 递推 α=+1、BwdPass 回代 α=−1、extStack 单项乘积）联立下，唯一相容的指派为 `F[r,c]=D_r·L[c,r]ᵀ`、`C_i=z_iᵀ`（z=L⁻¹K_se 前消元耦合）、`P_i=−y_i`（y=D⁻¹z，或整体反号变体），由此 `extStackK = K_ee − K_es·K_ss⁻¹·K_se`（精确 Schur）。**K 侧的 $\Psi^\top K_{se}$ 项与 $\Psi^\top K_{ss}\Psi$ 项因消元恒等式相消，不出现**——extStack 只有一个乘积项 $\sum_i C_i P_i$，不显式形成中间矩阵（P2.5b §1.9、§5.6）。`ComputeTaskFlops`（0x3a460）flops = `NE²·(NS+1)/1e9` GFLOP，与 $\sum_i h_a h_i h_b \approx NE^2 NS$ 的三重乘积结构一致，佐证该公式；NS<1000 且显存估计 <0.9×可用（`*(Heavy+0x118)+0x18`）时清零（GPU 启发式）；KBwdPsi/KUpdExt 共用基类 flops=0（P2.5b §1.10）。
-10. [冲突] **ψ 的整体符号约定尚未裁决**：P2.5b §1.9/§5.4 的 K 侧闭环 + m_updext α=−1 拟合**倾向于 `psi = −K̃_ss⁻¹K̃_si`**（与 yin2013 式(7)、aams `psi *= −1` 一致）；P2.10（第 12 章来源）说 psi **存储为正号**、恢复时取 α=−1。两者矛盾，已派 P2.5d 裁决。本文按写作约定 §1.9 并列：**ψ 的量值为 $\tilde K_{ss}^{-1}\tilde K_{se}$，存储符号 [冲突] 待 P2.5d**——第 12 章恢复公式与本章 k_bwd_psi/m 系任务在复刻时必须用同一分支，且整链符号自由度只有"整体取反"一个。
+   合计 `extStackK(b,a) = K̃_ee(b,a) − Σ_i Y_iᵀD̃_i⁻¹Y_i = K̃_ee − K̃_es K̃_ss⁻¹ K̃_se`（**精确 Schur 补**）。两个乘法因子是 k_updext 产出的**辅助条带 chunk = −Y_i**（Y = L̃⁻¹K̃_se 的前消行，D 缩放前）与 **externalK[i,b] = +Z_iᵀ**（Z = D̃⁻¹Y），**不是 psi 本体**（psi 由 k_bwd_psi 另写；P2.5d §1 Q1）。
+9. [RE] **Schur 补的三项相消形式（P2.5d 消除符号二义，[RE+ASM]）**：k_updext 产出两份符号相反的量——chunk(a,i) = −Y_i（`tri_rectupdate` 的 `W[:,c]=−A'[:,c]`）与 externalK[i,a] = +Z_iᵀ——代入 extStack 的单项乘积即得精确 Schur 补，代数恒等式 $K̃_{es}K̃_{ss}^{-1}K̃_{se} = Y^\top D̃^{-1}Y$（由 L̃Y=K̃_se 推出 [INF]）。**K 侧的 $\Psi^\top K_{se}$ 项与 $\Psi^\top K_{ss}\Psi$ 项因消元恒等式相消，不出现**——extStack 只有一个乘积项 $\sum_i C_i P_i$，不显式形成中间矩阵（P2.5b §1.9、§5.6；**P2.5d §1 Q1：该等式只在 chunk=−Y、extK=+Zᵀ、ψ=+Ψ 指派下成立，P2.5b §4 Package D 的二义性消除**）。`ComputeTaskFlops`（0x3a460）flops = `NE²·(NS+1)/1e9` GFLOP，与 $\sum_i h_a h_i h_b \approx NE^2 NS$ 的三重乘积结构一致，佐证该公式；NS<1000 且显存估计 <0.9×可用（`*(Heavy+0x118)+0x18`）时清零（GPU 启发式）；KBwdPsi/KUpdExt 共用基类 flops=0（P2.5b §1.10）。
+10. **已结（P2.5d §1 Q1，[RE+ASM]）——psi(S+0xa8) 存储为正号 $+\tilde K_{ss}^{-1}\tilde K_{se}$（= $-\Psi_{cms}$），无整体负号、无转置**。曾经两说（P2.5b §1.9 倾向 psi=−K̃_ss⁻¹K̃_si；P2.10 说存储为正号、恢复取 α=−1），P2.5d 以三条独立证据链裁决：① BwdPassLeftHandSide 的右端是 `memcpy(psi 块, externalK)`，而 externalK = +Z_iᵀ（`tri_rectupdate` 的 D 缩放输出经 CopyFactor 原样转布局）；② 块间回代 dgemm α=−1、A=因子块 L̃[j,i]（读出即转置）、B=psi 块，即 `Ψ_i −= L̃[j,i]ᵀΨ_j`（主控已抽查 `bwdpass_lhs.c` 的常量字节）；③ `trianglebackward` 标量变体（0x180035a10）全 MULSD/SUBSD、只取严格下三角、从不读 D、无取负 → 就地解 L̃_iiᵀX=X。合成 psi = +Ψ；K 侧 Schur、M 侧 CMS 闭合、恢复 α=−1（yin2013 式 (22)）三条路交叉验证一致。**aams 的 `psi *= -1`（gauss_module.cpp:376）与 Abaqus 的存储符号相反**；Abaqus 的负号在每个消费点的 α=−1（恢复、m_updext、m_stackext、m_bwdupdonly）。
 11. [RE] SolCore 外部核的精确语义（ABQSMAEqsSolCore.dll，P2.5c）：
     - `loadauxiliar_rowaux(F, D, aux, &m, &bs)`：逐元素 `aux[i][j] = −F[i][j]·D[j]`，F 行主 m×bs（行距 bs）；**负号在核内部**（AVX 变体逐乘取负，SSE 变体 `^0x80000000`）；D 实参是**主元对角 D 原值**（非倒数）——即 aux = **−F·diag(D)**（P2.5c §1.2）。
     - `rect_rectupdate(m,n,k,A,B,C)` = 纯 `blac_dgemm('T','N', m,n,k, +1.0, A, lda=k, B, ldb=k, +1.0, C, ldc=m)`（a_rectrect.asm：R11=0x3ff0000000000000 两次；'T'@0x18013fbf0、'N'@0x18013fbf4）；核内无符号运算（P2.5c §1.3）。
     - `rect_triupdate(&m,&bs,&k0,F,aux,C)`：`C[上三角打包] += F·auxᵀ`（对 i≤j：`C[i][j] += Σ_k F[i][k]·aux[j][k]`），全加号（a_recttri.asm 91 条 ADDSD/MULSD、0 条 SUBSD/XORPD）；C 上三角行主打包（行 j 长 m−j，起点 S(j)=j·m−j(j−1)/2）；代入 aux=−F·diag(D) 得 **C −= F·diag(D)·Fᵀ**（P2.5a 的 [INF] 定死为 [RE+ASM]）（P2.5c §1.4）。
     - `tri_rectupdate(&bs,&m,Ltri,A,D,Dinv,W)`：对列主 m×bs 的 A 逐列做块内前代+除主元：`A'[:,c] = A[:,c] + Σ_{d<c} W[:,d]·Ltri(c,d)`；若 `D[c]==0.0`（非 NaN）则 `A'[:,c]=0`；`W[:,c] = −A'[:,c]`（= −D[c]·L[:,c]）；`A[:,c] = Dinv[c]·A'[:,c]`（= L[:,c]）；Ltri 为严格下三角按行打包（行 c 起点 tri(c−1)）（P2.5c §1.5）。
-    - `trianglebackward(&h_i,&h_strip,对角块,C)`：对角块回代（SolCore 导入 thunk 0x18015d06e，P2.5b §2）；精确算式 [未知] 待 P2.5d。
-    - 导入关系：P2.5c §1.1 的导入名表列出 **4 个核**（tri_rectupdate、rect_triupdate、loadauxiliar_rowaux、rect_rectupdate）+ `SMAEqsSolCore_initialize/finalize`；主控核对指出 **PmeCore 实际从 SolCore 导入 6 个核，另有 `selim` 与 `trianglebackward`**——`trianglebackward` 的导入 thunk 0x18015d06e 已由 P2.5b 独立证实，`selim` 的导入证据待核（P2.5c §1.9 提到 SolCore 内部有 `selim/sol_selim` 供 DmpFactorizationDriver 使用）。[未知] 建议对 ABQSMAEQSSOLCORE.dll 导入/导出表复核。
+    - `trianglebackward(&h_i,&h_strip,对角块,C)`（SolCore 导入 thunk 0x18015d06e / IAT 0x1801614b0；**已结，P2.5d §1 Q1(iii)**）：就地解 **L̃_iiᵀX = X**——标量变体（0x180035a10）逐元素只做 `X[r,:] ← X[r,:] − Σ_{k>r} X[k,:]·SL[k,r]`，乘子全部取自因子对角块**严格下三角**区、D 区从不读取、全函数无除法无取负；CPU 特征三分派（AVX 掩码 0x9d97ff / 0x117ff / 标量，AVX 变体未逐句核对 [INF：同构]）。
+    - 导入关系（**已结**）：PmeCore 从 SolCore 导入 **6 个核 + 2 个初始化函数 + 4 个设备管理项**——`rect_rectupdate`、`selim`、`loadauxiliar_rowaux`、`tri_rectupdate`、`trianglebackward`、`rect_triupdate` + `SMAEqsSolCore_initialize/finalize` + 设备管理 4 项（`SMAEqsDeviceManager` 构造与 `shutdown`、`sol_AcceleratorManager::Reset/Instance`；IAT 0x180161478–0x1801614d0，`objdump -p` 复核）。**`rectanglebackward` 不在导入表里**（它存在于 SolCore 内 0x180009180，同为分派壳，但 PmeCore 不导入；P2.5d 报告 §1 末"6 核含 rectanglebackward"的一句不准确，以主控 objdump 复核为准，核对清单 N21）。P2.5c §1.1 的"4 个核"名表不全。
     - 这 4 个 CPU 核的唯一调用者是 SolCore 内部 `DmpFactorizationDriver`（0x1800c2270，与 PmeCore k_factor 完全同构的分解驱动）+ PmeCore 各任务；CPU 特征调度（仅认 GenuineIntel，非 Intel → 掩码=1 走标量路径），各变体数学位级一致；**4 个 CPU 核不被 GPU 路径调用**（P2.5c §1.9–1.10）。
 12. [RE] **`assemblesquare` / `assembleshiftedsquare` 是 PmeCore 自带，不是 SolCore 导入**（写作约定 §4 第 3 条裁决；P2.5a 原说法作废）：两者是 PmeCore 自己的导出（pme_core_exports.txt 行 3153/3154：RVA 0x1000/0x1b00），两个 DLL 内的 assemblesquare 逐语句相同（同源文件分别编译）。
     - `assemblesquare(m, tw, col0, row0, ncols, nrows, colidx[], rowidx[], src, dst)`：`dst[(rowidx[r]−1)·tw + (colidx[c]−1)] += src[(row0+r)·m + col0+c]`，行/列索引数组 **1-based**（P2.5c §1.6）。
     - `assembleshiftedsquare(m, tw, col0, row0, ncols, nrows, colidx[], rowidx[], K, M, &shift, dst)`：`dst[..] += K[..] + (*shift)·M[..]`（shift 以 double* 传参、循环前读一次）；`pme_DmpBlockAssembleShiftNoaux`（0x1800c5ea0）的三缓冲加法 `w1+=Kc; Mslot+=Mc; w3+=Kc+shift*Mc`（P2.5c §1.7；P2.5a §1.2）。
-13. [RE] `k_sh_factor`（KShFactorTask，槽 7，countdown=1，前驱=sturm_check）分解 $K+\sigma M$：开头 `σ = *(rec+0x28)`（asm 0x39ab7，`MOVSD [RDI+RAX+0x28]` 后 `UCOMISD 0` 门控），**σ==0.0 整个任务直接返回**（纯 K 因子已在 S+0x38）；σ≠0 时逐块 `work = K块(来源 S+0x00；mode==2∧rec+4==0 时 S+0x68) + σ·(M 块来源 S+0x50；mode==2 时 S+0x70)`（`memcpy` + `blac_daxpy(α=+σ)`，**注意是加**）；`*(Heavy+0xe0)` int 掩码（按 dof 全局下标=块列基+行索引）非零处的对角 `+= 1e36`（BC）；之后与 k_factor 相同的左视 LDLᵀ，因子写 **S+0x48**（P2.5a §1.3；P2.9 §1.17）。
+13. [RE] `k_sh_factor`（KShFactorTask，槽 7，countdown=1，前驱=sturm_check）分解 $K+\sigma M$：开头 `σ = *(rec+0x28)`（asm 0x39ab7，`MOVSD [RDI+RAX+0x28]` 后 `UCOMISD 0` 门控），**σ==0.0 整个任务直接返回**（纯 K 因子已在 S+0x38）；σ≠0 时逐块 `work = K块(来源 S+0x00；mode==2∧rec+4==0 时 S+0x68) + σ·(M 块来源 S+0x50；mode==2 时 S+0x70)`（`memcpy` + `blac_daxpy(α=+σ)`，**注意是加**）；`Heavy+0xe0` 非空时对掩码（bool retained dof 标志数组，按 dof 全局下标=块列基+行索引）非零处的对角 `+= 1e36`（BC）——**普通频率提取下 Heavy+0xe0 为 NULL、此补丁空转**（P2.5a §1.3；P2.9 §1.17；P2.9b §1 Q2）。
 14. [RE] 清理任务（P2.5b Q4，均 `SetUsedSize(BM, idx, 0, grp)` 释放）：
     - `SMAEqsPmeKCleanUpTask`（0x32f30）：① k_factor(S+0x38) 全部 packed 上三角块（非对角 `f00+tri(i)+j` 尺寸 h_i·B，对角 `f00+tri(i)+i` 尺寸 (h_i+1)h_i/2）；② K 团 S+0x00 同索引同尺寸；③ externalK(S+0x88) 全部 `f0c+PI*j+i`（h_i·h_j）。
     - `SMAEqsPmeKCleanUpWideTask`（0x33660）：同上，且当 `item+0x05 == 0` 时额外清 K−λ1·M 因子 S+0x40（同索引）。
@@ -47,7 +48,7 @@
     - `VerifyExceptions(origDiag, D, 全局dof基址, n, tid)`：D==0→零枢轴（this+0x28/0x30/0x50 链表，16 字节项 {int dof, double ratio}）；|D/Dorig|≤tol→小/负枢轴（this+0x18/0x20/0x48）；其余 D<0→AddError（this+0x8/0x10/0x40）。容量 50 起，不足 +0x32(50) 扩容。
     - `CheckSingularity(Dorig,D,n)`（KMSh 内）：|D|≤1e-36 且 Dorig≠0，或 |D/Dorig|<2.22e-10 计为奇异；`SetupSingularDofs` 写 nsingular→ItemStruct+0x8、局部 dof 数组→+0x10（CAMPool 0x1f）。
     - `2.22e-10` 与 VerifyExceptions 的 `1e-9/1e-8` 是两个不同层次（奇异判定 vs 异常记录）；`pme_selim` 的 1e-36 是绝对枢轴地板（P2.5a §5.4）。
-16. [RE] 边界条件（固定 dof）用 1e36 加对角：`ApplyBoundaryConditions`（0x180034790）及 KShFactor/RetainedTask2 内联版：`A[对角] += 1e36`（标志位在 AmsDataHeavy+0xe0 字节数组，按 item 内 dof 索引）（P2.5a §1.12）。
+16. [RE] 边界条件（固定 dof）用 1e36 加对角：`ApplyBoundaryConditions`（0x180034790）及 KShFactor/RetainedTask2 内联版：`A[对角] += 1e36`。**标志位的真实身份（已结，P2.9b §1 Q2）**：`Heavy+0xe0` 是 `bool const*` **retained dof 标志数组**（不是"固定 dof 标志"、也不是 int 掩码——P2.9 把同一字节数组按 int 解释是 KSh 内联代码的读法），由 StaCore `std_pamsDriver` @0x18399ce36–0x18399cea3 **仅在缩聚类型为 CC（SP+0xa8==2）时创建**（长度 = nRetained=SP+0xa4，把每个保留 dof 在"求解 dof 末尾保留区"中的序号置 1），经 `pme_SMPAmsEigenSolver` ctor 第 14 参 → Heavy ctor 第 13 参传入（`MOV [RSI+0xe0],RAX` @0x180097ffd）；**普通频率提取下为 NULL，消费点"对角 +1e36"空转**。固定 dof 的 1e36 处理不依赖它：no-LM 路径 StaCore 的 `ApplyBoundaryConditions`（0x183916260）对 `ictlma==−1` 的 dof 直接写精确 1e36（P2.4 §1.9），PmeCore 的 SPC_TrivialEqns/SPC_SingularDofs 也不读它（P2.7 §1.8）。（P2.5a §1.12；P2.9b §1 Q2）
 17. [RE] 块大小 `bs = pme_AmsDataLight+4`（默认 0x90=144，P2.7 §1.2）；nb=ceil(n/bs)，尾块宽 n−(nb−1)bs。全部 double；无截断逻辑（截断属于第 9 章）（P2.5a §1.13；P2.5b §1.11）。
 18. [RE] （Wide 任务集）`k_msh_clique`（KMShCliqueTask，Wide 槽 1，countdown=2n）每列块同时装配并分解两个矩阵：work1=K（→因子块管理器 S+0x38）、work2=K−λ1·M（λ1=ItemStructure+0x18；→S+0x40）；同时把 M 矩阵完整装配进 S+0x50（`pme_DmpBlockAssembleShiftNoaux` 三缓冲加法，shift=−λ1）；对角消去用 `pme_DoubleSelim`（双矩阵 LDLᵀ + 奇异计数），`ItemStruct+0x78 += neg1`、`+0x7c += sing2`；ZeroShift 变体另写 `S+0x48 := wK + 0·M`，SubGenNormal 写 `S+0x48 := wK + ROOT_SHIFT·M`（Light+0x838）。（P2.5a §1.2–1.4、§4）
     - **shift 符号**：KMSh 传给装配器的是 **−λ1**（`-dVar1`）、KShFactor 是 **+σ**、Retained2/Enhanced 是 **+ROOT_SHIFT**——按名字猜符号会全部弄反（P2.5a §5.5）。
@@ -69,6 +70,7 @@
 | +0x40 | K−λ1·M 因子 | KMSh(Wide)/SturmFactorTask(Fine) 写 → sturm_check 计数 → KCleanUpWide/sturm_check 尾部条件清 | P2.5a §3；P2.9 §1.2、§1.9 |
 | +0x48 | ksh_factor 的 K+σM 因子（ZeroShift 存纯 K；SubGenNormal 存 K+ROOT_SHIFT·M） | k_sh_factor/KMSh 变体 → sygst(σ≠0)/trsm(σ≠0) → CleanUpKSh 收缩 | P2.5a §1.3；P2.7 §1.8、§1.14 |
 | +0x50 | factorM（M 矩阵；Fine 由 m_clique 装配，Wide 由 KMSh 装配） | m_clique/KMSh → m_updext/sygst/sturm_factor/ksh_factor → MCleanUp 清 | P2.6a §1.2；P2.7 §1.8；P2.9 §3 |
+| +0x58 / +0x60 | factorSD / factorVD（结构阻尼、粘性阻尼的因子网格；sprintf `%s_factorSD/%s_factorVD`） | CreateReductionBlockManagers 用 ItemOffsets f04/f08 总量建网格（按 rec byte0/byte1 门控）→ SD/VD 任务族（SDBwdUpdOnly 0x1800499d0、VDStackExt/VDBwdRed） | P2.5d §1 Q2、§3.4 [RE] |
 | +0x68 / +0x70 | 子生成 K 团 / M 团 | RetainedTask1/KClique(mode≠0) 写 → RetainedTask2/EvpTask mode2/PerformSpecialTask/KSh mode2 读 | P2.5a §3；P2.7 §1.6；P2.9 §1.7 |
 | +0x88 | externalK（面板：条带 j 行块 i 在 `f0c + PI*j + i`） | KUpdExt(CopyFactor 覆写) → BwdPass(RHS)/KStackExt 读 → KCleanUp 清 | P2.5b §3.2 |
 | +0x90 | externalM（MUpdExt 的转置副本） | MUpdExt 写 → MStackExt 读 | P2.6a §1.2 |
@@ -90,7 +92,7 @@
 | 偏移 | 类型 | 含义 |
 |---|---|---|
 | +0x00 / +0x01 | byte | 有 SD / 有 VD（UpdateTreeData 写 rec+0x84/+0x88 的条件） |
-| +0x02 | byte | PsiCleanUp 门控 |
+| +0x02 | byte | selective dof 关系标志（CreateStructure：SP+0x50<1 → 全 0；否则"所有孩子已标且选中 dof 列表命中本记录 dof 区间"置 1；**=1 时 PsiCleanUp 才释放 psi**，全谱运行全 0 → psi 保留至恢复） |
 | +0x03 | byte | ApplyClassicCutoffs 清 0；flagArr[i] 分支置 1 |
 | +0x04 | byte | 参与求解门控（KFactor/KMSh mode 选择；sturm_factor 门控） |
 | +0x05 | byte | 孤儿父标志（Classic 收尾扫描）；KCleanUpWide 的 S+0x40 保留门控（≠0 则不清） |
@@ -101,14 +103,14 @@
 | +0x20 | double | 截断值 B / λ2（= SP+0x88 或 0 或 SP+0x80） |
 | +0x28 | double | σ 局部奇异移位（SturmCheckTask 写；默认 0，仅 β=0 时可能非零） |
 | +0x30 | byte | acoustic（Classic 选 SP+0x98 vs SP+0x78 的开关） |
-| +0x34 | int | IntSize / NS（front/被消元 dof 数，Ψ 行维） |
-| +0x38 | int | ExtSize / NE（interface/ext dof 数，Ψ 列维） |
-| +0x3c | int | 第三块数（P2.0a NumHits 用） |
-| +0x50 | int | 每孩子在父 front 的界面 dof 数（FormPsiBuffers/FormExtIntStrips 用；P2.6b 标 [INF] 依用法） |
-| +0x54 | int | FE 算子寻径 id（传给装配 target+0x28）；P2.7 另读作 item 全局 dof 基址（AddNegativePivotError 实参）[冲突待核，两种读法并列] |
+| +0x34 | int | **IntSize** = 该超节点列区间内节点权之和 = 自身方程数（Ψ 行维；P2.3c §1 Q1-b [ASM] @0x180099f66，dsygst/dstevr 的 n） |
+| +0x38 | int | **ExtSize** = 该超节点全部 front 界面 dof 的权之和（Ψ 列维；根为 0；P2.3c [ASM] @0x18009a0b5） |
+| +0x3c | int | rhs 总列数（`SP+0x54≠0` 时由 RhsOperators 计数填充；P2.0a NumHits 用） |
+| +0x50 | int | **front 中落在父 SN 列区间内的权 Σ = 对父界面的 dof 数**（根恒 0；写入者 = CreateStructure [ASM] @0x18009a0be，P2.3c；FormPsiBuffers/strips 以它为 Ψ patch 条带数——P2.6b 的用法读法一致、P2.9b 的"子排序信息"措辞作废） |
+| +0x54 | int | **全局 dof 基址**（Σ_{j<i} IntSize，[ASM] `ADD R11D,R14D` @0x180099ff7；AddNegativePivotError 实参）——"FE 算子寻径 id"的旧读法作废，两者同值异名不成立（P2.3c §1 Q1-b） |
 | +0x5c | int | level |
 | +0x60 / +0x68 | int / int* | 孩子数 / 孩子 id 数组 |
-| +0x64 / +0x70 | int / ptr | =nChildren+1 / 孩子数组副本（AllocateRedBuffers 用法，[INF]；写入者未定位） |
+| +0x64 / +0x70 | int / ptr | **子树超节点数（含自身，1+Σ孩子；[ASM] @0x180099fa2/0x180099fe0）/ 子树超节点列表指针**（连续共享缓冲，各孩子子树列表依次 memcpy + 自身 id 写末位 = "孩子先、自身后"局部后序；P2.3c §1 Q1-b；P2.9b 的"叶子计数/子树叶子 dof 列表"措辞以此为准；AllocateRedBuffers 的用法读法兼容） |
 | +0x78 | int | nNeg（Sturm 惯性计数；Wide 由 KMSh DoubleSelim 累加） |
 | +0x7c | int | nSing |
 | +0x80 / +0x84 / +0x88 | int | nModes / nSD / nVD（UpdateTreeData 写） |
@@ -126,7 +128,7 @@
 | +0x1c | extStackK/M packed 基（`+=PI(PI+1)/2`） |
 | +0x28 | redM 基；+0x34/+0x38 fctredSD/VD 基；+0x44 SD 侧对应 |
 | +0x48 | MuBwd 基（`+=ceil((Σ_NU_self+Σ_child_NU)/bs)·PI`）；+0x4c/+0x50 bwdUpdSD/VD 基 |
-| f04(+0x04)/f08(+0x08) | [未知]（P2.5b §6.2 建议查 0x180075af0） |
+| f04(+0x04)/f08(+0x08) | **已结（P2.5d §1 Q2，[RE] create_red_off.c:208–225）**：= 该 level 在 **factorSD（S+0x58，结构阻尼）/ factorVD（S+0x60，粘性阻尼）因子网格中的块基**——+0x04 仅当 ItemStruct 字节 +0x00（K 侧 HasData）非 0 才累加 tri(NR)、+0x08 仅当字节 +0x01（M 侧 HasData）非 0 才累加；全局总量落在 S+0x1f8 的 [1]/[2]，被 `CreateReductionBlockManagers` 用作两个阻尼因子网格的块数；消费方为 SD/VD 任务族 |
 
 ### 7.2.4 `Aux` = SMAEqsPmeSMPAuxData（`*(task+0x40)[item]`）[RE]（P2.5b §3.4；P2.6b §3.3）
 
@@ -223,9 +225,11 @@ BwdPassLeftHandSide(NS, NE, strip, extK=S+0x88, f0c, factor=S+0x38, f00, psi=S+0
         memcpy(X, extK blk f0c+PI*strip+i)              # RHS = 覆写后的耦合块
         for j in i+1..NR-1:
             k=(j<NR-1 ? bs : NS-(NR-1)bs)
-            dgemm('N','N', bs,W,k, α=−1.0@[0x180162e30], X_j(psi blk, lda=k),
-                  F[i,j]@f00+tri(j)+i(lda=B), β=+1.0@[0x180162800], X, ldc=bs)
-        trianglebackward(H, W, diag@f00+tri(i)+i, X)    # SolCore；语义待 P2.5d [未知]
+            dgemm('N','N', bs,W,k, α=−1.0@[0x180162e30],
+                  A=因子块 F[j,i]@f00+tri(j)+i（行主存储、列主 ld=B 读出 → op(A)=F[j,i]ᵀ）,
+                  B=psi blk X_j(lda=k), β=+1.0@[0x180162800], X, ldc=bs)
+            # 即 Ψ_i −= F[j,i]ᵀ·Ψ_j（P2.5d 更正实参次序：A=因子块、B=psi 块）
+        trianglebackward(H, W, diag@f00+tri(i)+i, X)    # SolCore；就地解 L̃_iiᵀX=X（全减号、不读 D，P2.5d §1 Q1(iii)）
 FormPsiBuffers(item, strip, grp):                        # 0x324f0
     for f in fronts(rec+0x68):            # 共 rec+0x60 个
         for t in 0..ceil(front(+0x50)/bs)-1:
@@ -244,7 +248,8 @@ AssembleNoaux(tgt, blk=(PI+a,PI+b), colDof=bs*a+NS, rowDof=bs*b+NS,
 if diag: for i in 0..PI-1: rect_triupdate(hA, h_i, 0, extK[i,a]@S+0x88, auxChunk(a,i), tgt)
 else:    for i in 0..PI-1: dgemm('T','N', hA,hB,h_i, α=+1(0x3ff0…), auxChunk(a,i)@lda=h_i,
                                  extK[i,b]@lda=h_i, β=+1, tgt, ldc=hA)
-# 代数 [INF]: extStackK(b,a) = K_ee(b,a) − (K_es·K_ss⁻¹·K_se)(b,a)   ← 三项相消只剩一项
+# 代数 [RE+INF，P2.5d 结案]: extStackK(b,a) = K̃_ee(b,a) − (K̃_es·K̃_ss⁻¹·K̃_se)(b,a)
+#   （auxChunk=−Y、extK=+Zᵀ，恒等式 K_es·K_ss⁻¹·K_se = YᵀD̃⁻¹Y；精确 Schur，非 INF 拟合）
 
 # ---- k_sh_factor(item)：K+σM → S+0x48 ----               (P2.5a §4; P2.9 §1.17; 0x39a80)
 σ = rec+0x28; if σ==0: return                        # UCOMISD 0 门控 [ASM]
@@ -280,7 +285,7 @@ PsiCleanUp:    if rec+0x02!=0: SetUsedSize(S+0xa8 全部网格块)
 4. 不要照搬 aams 的"先求显式 Ψ 再做单个 gemm 堆叠"：PAMS 拆成 k_updext（前消元，且 K_si 重新从 FE 装配而非复用团块）→ k_bwd_psi（U 回代）→ k_stackext（双因子乘积 Σ C_iP_i 直接堆叠，不形成 K_esK_ss⁻¹K_se 中间矩阵）（P2.5b §5.5）。
 5. `CopyFactor` 执行转置（工作缓冲列主 → 因子块行主）；`CopyClique` 重排为"严格下三角+D@tri(bs−1)"；对角带槽按 bs×bs 分配（CopyClique 产物只有 tri(bs) 个元素但 dgemm 以 ld=bs 读 bs² 个，P2.5c §6.1 [未知]）。
 6. 符号注意：KMSh 的装配 shift 是 −λ1、KShFactor 是 +σ、Retained2/Enhanced 是 +ROOT_SHIFT；`loadauxiliar_rowaux` 负号在核内；W 落盘为 −D·L（P2.5a §5.5；P2.5c §1.5）。
-7. ψ 存储符号 [冲突] 待 P2.5d（见 7.1 结论 10）：在裁决落地前，实现时应把"K 侧闭环指派（psi=−K̃_ss⁻¹K̃_si）"与"整体反号变体"做成编译期开关，m_updext（第 8 章）与恢复（第 12 章）消费同一开关。
+7. ψ 存储符号**已结**（见 7.1 结论 10，P2.5d）：psi 网格存 +K̃_ss⁻¹K̃_se（=−Ψ_cms），不需要符号开关；实现时所有读取 psi 的消费点（m_updext/m_stackext/m_fwdred/m_bwdupdonly/恢复）统一携带 α=−1 或等价减号。aams 的 `psi *= -1`（gauss_module.cpp:376）与其相反，若沿用 aams 的 psi 定义则所有读取点统一差一个 −1（P2.5d §1 Q1、§5.6）。
 8. GPU 路径（GPUSolBlock 核）的求和次序未核实（P2.5c §6.2）；SMP 复刻只需 CPU 核。
 
 ## 7.5 与其他章的接口
@@ -291,16 +296,16 @@ PsiCleanUp:    if rec+0x02!=0: SetUsedSize(S+0xa8 全部网格块)
 
 ## 7.6 未解决问题
 
-1. [未知] ψ 存储符号：P2.5b（倾向 −K̃_ss⁻¹K̃_si）与 P2.10（存储为正号、恢复取 α=−1）冲突，已派 P2.5d；判据见 P2.5b §6.1（SolCore `trianglebackward`/`tri_rectupdate` 是否含转置+1/D 缩放+可选负号）。
-2. [未知] SolCore 导入核数目：P2.5c 导入名表只列 4 核，主控说 6 核（+`selim`、`trianglebackward`）；建议对 ABQSMAEQSSOLCORE.dll 导入表复核，并对 `trianglebackward`（0x18015d06e）建独立 REA 会话反编译。
+1. **已结（P2.5d §1 Q1，[RE+ASM]）**：ψ 存储符号 = +K̃_ss⁻¹K̃_se（=−Ψ_cms），无整体负号、无转置；负号在消费点的 α。P2.5b 的 −K̃_ss⁻¹K̃_si 分支不成立（见 7.1 结论 10）。
+2. **已结（P2.5d §5.4 更正 P2.5c §1.1；主控 objdump -p 复核 IAT 0x180161478–0x1801614d0）**：PmeCore 从 SolCore 导入 6 个核（rect_rectupdate、selim、loadauxiliar_rowaux、tri_rectupdate、trianglebackward、rect_triupdate）+ 2 个初始化函数 + 4 个设备管理项；`rectanglebackward` 在 SolCore 内但**不在 PmeCore 导入表**（核对清单 N21）。`trianglebackward` 语义已定（7.1 结论 11）。
 3. [未知] KFactor 与 KMSh-Normal 都把 K 因子写入 S+0x38，任务路由（哪些 item 走哪个）未定位：4 个任务 ctor（0x2a810/0x2a880/0x2a8f0/0x2f280）的 `procedure_callers` 返回空（虚表化创建）；建议对 RTTI 0x1801d7cb0 附近虚表做 xrefs（P2.5a §6.1）。
 4. [未知] rec+0x28（σ）的写入点=SturmCheckTask（第 10 章）已定位，但 P2.5a §6.2 提出的 ApplyEnhancedCutoffs 路径（0x180098f40）是否也写 +0x28 未查（A1 §1.8 证明该 standalone 函数无调用者、逻辑内联于 Heavy ctor，需在 Heavy ctor 内联段核对）。
-5. [未知] ItemOffsets f04/f08 字段语义：建议 `procedure_pseudo_code 0x180075af0`（CreateReductionOffsets）核对 0x68 步长内各 int 的写入值（P2.5b §6.2）。
-6. [未知] rec+0x02/+0x05 标志位写入点：建议 grep `+ 0x2) !=` / 对 ApplyClassicCutoffs(0x98980)/ApplyEnhancedCutoffs(0x98f40) 汇编确认（P2.5b §6.3）。
+5. **已结（P2.5d §1 Q2）**：ItemOffsets f04/f08 = factorSD（S+0x58）/factorVD（S+0x60）阻尼因子网格的块基（见 7.2.3）；阻尼因子的数学（K+is·C 形式？）仍未还原 [未知]（P2.5d §6.4）。
+6. **已结（P2.9b §1 Q1–Q2、P2.3c §1 Q1-b）**：rec+0x02 = selective dof 关系标志（CreateStructure :626–679）；rec+0x05 = 孤儿父（根）标志（ApplyClassicCutoffs 0x180098f1f 收尾扫描，Light+1 使能时对 intArr 越界者置 1）。消费语义：PsiCleanUp 仅当 +0x02≠0 才释放 psi（全谱运行 psi 保留到恢复）；KCleanUpWide 仅当 +0x05==0 才释放 S+0x40（P2.5d §1 Q2.2 引 P2.5b）。
 7. [未知] k_stackext 非对角 AssembleNoaux 的源记录内容（ext-ext 原始耦合来自 ExtExtStrips 数据指针还是 FE）：建议 `procedure_pseudo_code 0x180050460`（FormExtExtStrip）（P2.5b §6.5）。
-8. [未知] FormPsiBuffers 输出（Aux+0xf0 BufferManager）的消费者中，m_fwdred/恢复路径之外是否还有别的读者：对 `AccessBlockW/AccessBlockR` 做 procedure_callers（P2.5b §6.4）。
+8. **已结（P2.5d §1 Q3）**：FormPsiBuffers 输出（SMPAuxData+0xf0 patch 表）的唯一消费者 = `m_bwdupdonly` 的 `UpdateMuBwdBlock`（0x18003da70）/`UpdateMuBwdOneChildMultipleStrips`（0x18003dd80，'T'+α=−1 读 patch）；m_updext/m_stackext/m_fwdred 与恢复阶段直接读 psi BM（S+0xa8）；`AccessBlockW/AccessBlockR` 无直接代码调用者（仅 PE 重定位表项）。仍 [未知]：TransData/T_ij 家族（ComputeTransCouplingData 0x18005ba60 等）的 psi BM 实参是否转用 patch 表（入口 0x18005ce20/0x18006a4c0/0x18001de30/0x18006d170 未反编译，P2.5d §6.2）。
 9. [未知] k_factor case B 的 B 操作数块几何（对角带槽分配尺寸 bs×bs vs tri(bs)）：反编译 `pme_DmpBlockManager::AccessConstBlock`（0x1800d80c0）与 CopyClique 调用点的 Size 实参（P2.5c §6.1）。
-10. **已按裁决更正的原说法**：① P2.5a §1.5"assemblesquare/assembleshiftedsquare 是 SolCore 导入" → 按 §4 第 3 条更正为 PmeCore 自带（P2.5c §1.1）；② P2.5a §4"aux≈F·(D·列)" → 定死为 aux=−F·diag(D)，D 是主元原值非 D⁻¹，负号在核内（P2.5c §1.2）；③ P2.5a §1.9"Ψ 不在这 4 个任务里算" → k_updext 也做三角求解并产出 K 侧自用条带 ψ（P2.5b §5.2）；④ P2.6a §3.4 target 描述符 +0x20/+0x24 行/列标签互换 → 按 P2.5b 更正为 +0x20=列、+0x24=行。
+10. **已按裁决更正的原说法**：① P2.5a §1.5"assemblesquare/assembleshiftedsquare 是 SolCore 导入" → 按 §4 第 3 条更正为 PmeCore 自带（P2.5c §1.1）；② P2.5a §4"aux≈F·(D·列)" → 定死为 aux=−F·diag(D)，D 是主元原值非 D⁻¹，负号在核内（P2.5c §1.2）；③ P2.5a §1.9"Ψ 不在这 4 个任务里算" → k_updext 也做三角求解并产出 K 侧自用条带 ψ（P2.5b §5.2）；④ P2.6a §3.4 target 描述符 +0x20/+0x24 行/列标签互换 → **已结（P2.5d §1 Q4(a)，[RE+ASM]）**：块模板 **+0x20=列 dof 起点、+0x24=行 dof 起点**（`pme_DmpBlockAssembleNoaux` 的 colidx/rowidx 由 +0x20/+0x24 构造，mstackext 显式赋值同证）。
 
 ---
 
@@ -315,8 +320,8 @@ PsiCleanUp:    if rec+0x02!=0: SetUsedSize(S+0xa8 全部网格块)
    - #1 t=0..GW−1：`('N','N', M,N,bs, α=−1, A=factorM packed 列 GW 第 t 块(lda=M), B=psi(GI,t)(ldb=bs), β=+1, C(ldc=M))`；
    - #2（对角块 `pme_MapBlock` 展开 M×M 稠密）：`('T','N', M,N,M, α=−1, A=稠密对角, B=psi(GI,GW)(ldb=M), β=+1, C)`；
    - #3 t=GW+1..PB−1：`('T','N', M,N,kt, α=−1, A=factorM(t 列行 GW 块)(lda=kt), B=psi(GI,t)(ldb=kt), β=+1, C)`。
-   三段合计 = **$\mathrm{extTempM}(GI,GW) = M_{raw}(GI,GW) - \sum_t \mathrm{psi}(GI,t)\cdot \mathrm{FM}(:,GW)[t]$**（行主解释，即 $M̃ = M_{raw} - \Psi\cdot \mathrm{factorM}$ 的 (GI,GW) 块）；结果经 BM(+0x90)（externalM 同址 scratch）转置后 memcpy 到 extTempM(+0xc0) 块 `GI·PB+OFF+GW`，并把转置副本留在 externalM(+0x90) 同索引（P2.6a §1.4、§4.1）。
-5. [ASM] `m_stackext`（0x3f770）：任务列表枚举 (II,JJ)（II=数组2、JJ=数组1，来自 `*(Heavy+0x18)`，与 MClique 同源）；对角块先 `AssembleNoaux`（packed n(n+1)/2）+ `pme_MapBlockInPlace` 展开稠密（严格下三角清零），非对角块直接可写访问 extStackM；然后 t=0..PB−1 两次 dgemm：`('T','N', M,Nc,kt, α=−1, A=extTempM(JJ,t)(M×t), B=psi(II,t)(Nc×t), β=+1, C)` 与 `('T','N', M,Nc,kt, α=−1, A=psi(JJ,t)(M×t), B=externalM(II,t)(Nc×t), β=+1, C)`。合计 **$\mathrm{extStackM}(II,JJ) \mathrel{-}= \sum_t [\mathrm{psi}(II,t)\cdot\mathrm{extTempM}(JJ,t)^\top + \mathrm{externalM}(II,t)\cdot\mathrm{psi}(JJ,t)^\top]$**；由于 externalM(II,t)=extTempM(II,t)ᵀ，第二项 = [psi(JJ,t)·extTempM(II,t)]ᵀ，即对称更新 $\Delta(II,JJ)=Y(II,JJ)+Y(JJ,II)^\top$；对角块最后 `pme_MapBlockT` 只把稠密缓冲**上三角**打包写回（因累加结果对称，无信息丢失）（P2.6a §1.5、§4.2）。
+   三段合计（**已结，P2.5d §1 Q4(b)**）= **$\mathrm{extTempM}(GI,GW) = \tilde M_{if}(GI,GW) - \sum_t \Psi_{t,GI}^{\top}\,\tilde M_{ss}(t,GW) = \tilde M_{if} - \Psi^{\top}\tilde M_{ff}$**（interface×front 取向）；**`externalM(+0x90)` 保留原始 $\tilde M_{if}$**（工作缓冲=AssembleNoaux 装配的 M̃(front,interface)，手工转置成 M̃(interface,front) 后 `memcpy(extTempM块, externalM块)`，extTempM 再被三段 dgemm 更新、externalM 不动）（P2.6a §1.4、§4.1；P2.5d §1 Q4(b) mupdext_performtask.c:138–168）。
+5. [ASM] `m_stackext`（0x3f770）：任务列表枚举 (II,JJ)（II=数组2、JJ=数组1，来自 `*(Heavy+0x18)`，与 MClique 同源）；对角块先 `AssembleNoaux`（packed n(n+1)/2）+ `pme_MapBlockInPlace` 展开稠密（严格下三角清零），非对角块直接可写访问 extStackM；然后 t=0..PB−1 两次 dgemm（transa='T'/transb='N'、α=−1.0、β=+1.0 [ASM]）：`('T','N', …, A=extTempM(II,t)（'T'+行主=原样取向）, B=psi(JJ,t)=Ψ_{t,JJ})` → 块 −= Ψ_{t,JJ}ᵀ·extTempM(II,t)ᵀ；`('T','N', …, A=psi(II,t)=Ψ_{t,II}（'T' 读=Ψᵀ）, B=externalM(JJ,t)=M̃_if(JJ,t)（'N'+行主读=M̃_fi(t,JJ)）)` → 块 −= M̃_if(JJ,t)·Ψ_{t,II}。合计（**已结，P2.5d §1 Q4(c)**）：**$\mathrm{extStackM} = \tilde M_{ii} - \tilde M_{if}\Psi - \Psi^{\top}\tilde M_{fi} + \Psi^{\top}\tilde M_{ff}\Psi$**；对角块累加 = X+Xᵀ 形式（对称），最后 `pme_MapBlockT` 只把稠密缓冲**上三角**打包写回（无信息丢失）（P2.6a §1.5、§4.2；P2.5d §1 Q4(c) mstackext_performtask.c:168–215）。
 6. [RE][ASM] `m_fwdred`（0x3f3a0）= yin2013 式(16) 的 $\tilde\mu_{si}$：`dgemm('N','T', N,M,kt, α=+1, A=extTempM(GI,t)(N×kt, lda=kt), B=phi(GW,t)(M×kt, ldb=kt), β=(t==0?0:1), out(muFwd), ldc=N)`，行主语义 **$\mathrm{muFwd} = \Phi^\top \tilde M^\top = (\tilde M\,\Phi)^\top$**，形状 (自身保留模态 nModes × 外域 ExtSize)。muFwd 块基址 = li+0x0c（与 extTempM/psi/externalM 同值：create_red_off.c 中同步累加），网格 PI_E×PN_M，索引 `li0c + cM*PI_E + rE`；**memset 无、靠 β 首轮 0 清零**；块写完由 MBwdUpd 消费后 SetUsedSize 收缩。（asm_mfwdred.asm：[RBP+0xe8]=0x4e('N')、[RBP+0xf0]=0x54('T')、β=XORPS/XMM6；P2.6b §1.2–1.3、§4.1。注：P2.6a §4.4 把转置标志写作 ('T','N')，P2.6b 以汇编槽字节为准读作 ('N','T')；行主乘积语义两者一致，见 8.6 未解决问题。）
 7. [RE][ASM] `m_bwdupd` 族 = yin2013 式(17c)：对 MuBwd(+0x168，基 li+0x48) 的每个工作块 W(子树模态块 GI × 外域块 GW)（网格 P8c×PI_E，先 memset 0）：
    - 相位 1 按 strip 装配行段：自身模态段（strip+0x00==0）从 muFwd 块按行拷入（消费即 SetUsedSize 收缩）；孩子模态段按 aux+0xe0[childOrdinal] 的 5-int 块映射表从孩子 MuBwd 块拷入；
@@ -327,7 +332,7 @@ PsiCleanUp:    if rec+0x02!=0: SetUsedSize(S+0xa8 全部网格块)
 10. [ASM] `m_bwdredlast`（0x3bb00）：整函数体被 `CMP dword[Light+0x840],2`（GPU 模式 2）门控，不等直接返回；仅最后一个 item（root）有非零 NumHits（P2.0a AdjustNumHitsLast）。与普通 bwdred 差异：读 PhiBuffersMLast(aux+0x110，源 BlockData+0xb8 phiLast)、输出 PackedM(aux+0x140，dims aux+0x170)、n 维取 rec+0x34(IntSize) 而非 rec+0x80（mode2 下 root 走 PerformRetainedTask(mode==2)：Φlast=单位阵、nkeep=n、IntSize==nModes）；dgemm 与 bwdred 同参。**SMP 运行（cant_20.times 四线程）m_bwdredlast ≈ 0**（P2.6b §1.7）。
 11. [RE] `m_cleanup`（0x3e850）= 纯内存释放（SetUsedSize @0x1800d87b0，无 BLAS）：① 本 item factorM(+0x50)（基 li+0x00）：PB×PB packed 网格逐块收缩，对角块置 (n+1)n/2、非对角置 bs·bs；② externalM(+0x90) 与 extTempM(+0xc0)（基 li+0x0c）：PI_E×PN_I 网格全部块收缩为精确块尺寸；③ 每个**直接孩子**的 MuBwd(+0x168)（基 child li+0x48）：按孩子 rec+0x8c×rec+0x38 网格逐块收缩。总内存生命周期：muFwd 由 m_bwdupd(Fwd) 边消费边收缩；MuBwd 由父层消费、m_cleanup 回收（P2.6b §1.8、§4.4）。
 12. [RE] `MCleanUpTask::WriteOutOrgM`（0x3ec20）：把 factorM 的 packed 下三角展开成稠密并 `fprintf("%s.m%d")` 逐元素打印（调试口）；xrefs 仅两个数据地址（0x18019e328/0x1801dc2bc）→ 本 build 死代码（P2.6b §1.9）。
-13. [INF] 数学主线（与第 7 章衔接）：整条链实现 **$M_c = I(\text{对角}) + \sum_{\text{层}} m_c(\text{父子耦合})$**：m_updext 得 $M̃=M_{raw}-\Psi\cdot FM$；m_fwdred 得 $\tilde\mu_{self}=\Phi^\top M̃^\top$；m_bwdupd 得全子树 $\tilde\mu$（自身行=$M̃\Phi^\top$，孩子行=孩子 $\tilde\mu$ − Ψ·孩子 $\tilde\mu$）；m_bwdred 把 $\tilde\mu$ 与孩子 $\Phi^\top$ 收缩成父子耦合块 $m_c=(\tilde\mu\cdot Z)^\top$ 存 FlatBlocksM；逐层向上直到 root（P2.6b §1.11）。缩聚质量矩阵的最终组装在第 11 章完成：`AssembleSubtreeMassOperator` 从 mass BM(+0x2f8) + MassCouplingBlockData(+0x2f0) 组装 **$M_c = I + $ 质量耦合块**（P2.8 §1.12）。
+13. [INF→[RE+INF 代数]，已结] 数学主线（与第 7 章衔接）：整条链实现 **$M_c = I(\text{对角}) + \sum_{\text{层}} m_c(\text{父子耦合})$**：m_updext 得 $\mathrm{extTempM}=\tilde M_{if}-\Psi^{\top}\tilde M_{ff}$；m_fwdred 得 $\tilde\mu_{self}=\Phi^\top \tilde M^{\top}$；m_bwdupd 得全子树 $\tilde\mu$（自身行=$\tilde M\Phi^\top$，孩子行=孩子 $\tilde\mu$ − Ψ·孩子 $\tilde\mu$）；m_bwdred 把 $\tilde\mu$ 与孩子 $\Phi^\top$ 收缩成父子耦合块 $m_c=(\tilde\mu\cdot Z)^\top$ 存 FlatBlocksM；逐层向上直到 root（P2.6b §1.11）。**符号闭合（P2.5d §1 Q4(d)）**：代入 $\Psi_{cms}=-\Psi$，$\mathrm{extStackM}=\tilde M_{ii}-\tilde M_{if}\Psi-\Psi^{\top}\tilde M_{fi}+\Psi^{\top}\tilde M_{ff}\Psi = \tilde M_{ii}+\tilde M_{if}\Psi_{cms}+\Psi_{cms}^{\top}\tilde M_{fi}+\Psi_{cms}^{\top}\tilde M_{ff}\Psi_{cms}$ = **标准 CMS/AMLS 约化质量 $T^{\top}\tilde M T$（$T=[\Psi_{cms};I]$）的界面×界面块，逐项相等**；Abaqus 用 +Ψ 存储、所有减号在消费点 α=−1；**P2.6a 的 extTempM/externalM 分工读法正确，不存在 P2.5b §5.4 担心的"ΨᵀM_ssΨ 多算一次"**（该怀疑源于 psi=−K⁻¹K 假设，已被推翻）。缩聚质量矩阵的最终组装在第 11 章完成：`AssembleSubtreeMassOperator` 从 mass BM(+0x2f8) + MassCouplingBlockData(+0x2f0) 组装 **$M_c = I + $ 质量耦合块**（P2.8 §1.12）。
 14. [RE] mode strips（M/SD/VD）与 Last strips（P2.7 §1.16；P2.6b §3.3；P2.9 §1.13）：
     - EVTask/ExtraTask 尾部 `FormPhiBuffers`(0x7e190)/`FormPhiLastBuffers`(0x7ea90) 按孩子分段记录（Aux+0xe8[child]，4-int 记录）从 phi(+0xb0)/phiLast(+0xb8) 把各孩子 Φ 行段拷入池缓冲，挂 **Aux+0xf8/+0x100/+0x108（M/SD/VD strips）** 与 **Aux+0x110/+0x118/+0x120（Last strips）**；容器由 CreateM/SD/VDModeStrips（0x4f660/0x4f5d0/0x4f610）创建。
     - ModeCheckTask 另建孩子 Φ 列段描述 strips：`Create{MC,SDC,VDC}ModeStrips` → **aux+0x68/+0x90/+0xb8**，供 m/sd/vd_bwdupdonly·bwdred 系收集（第 10 章）。
@@ -414,11 +419,11 @@ PsiCleanUp:    if rec+0x02!=0: SetUsedSize(S+0xa8 全部网格块)
 
 ## 8.6 未解决问题
 
-1. [未知] extTempM/externalM 分工疑点（P2.5b §5.4 原样保留）：若 m_updext 的 memcpy 方向与 P2.6a 所读相反（extTempM=raw M_es、externalM=(M_es−𝒫ᵀM_ss)ᵀ），则 m_stackext 恰好复现标准 CMS 公式 $M̃_{ee}=M_{ee}+\Psi^\top M_{se}+M_{es}\Psi+\Psi^\top M_{ss}\Psi$；其现状读法会导致 ΨᵀM_ssΨ 多算一次。建议复核 m_updext_performtask.c 的 memcpy 目的/源与 m_stackext 的实参。
-2. [冲突待核] m_fwdred 转置标志：P2.6a §4.4 写 ('T','N')（依据 mfwdred_performtask.c 反编译），P2.6b §1.2 以 asm_mfwdred.asm 槽字节（[RBP+0xe8]=0x4e、[RBP+0xf0]=0x54）读作 ('N','T')。本文按 [ASM] 版（'N','T'）转写；行主乘积语义两者一致（muFwd=ΦᵀM̃ᵀ）。
+1. **已结（P2.5d §1 Q4(b)/(d)）**：extTempM/externalM 分工按 P2.6a 原读法成立——externalM(+0x90) 保留原始 $\tilde M_{if}$（interface×front）、extTempM(+0xc0) 被三段 dgemm 更新为 $\tilde M_{if}-\Psi^{\top}\tilde M_{ff}$；最终 $\mathrm{extStackM}=\tilde M_{ii}-\tilde M_{if}\Psi-\Psi^{\top}\tilde M_{fi}+\Psi^{\top}\tilde M_{ff}\Psi$ = 标准 CMS 的 $T^{\top}\tilde MT$。P2.5b §5.4"ΨᵀM_ssΨ 多算一次"的怀疑撤销（它源于 psi=−K⁻¹K 假设，已被 P2.5d Q1 推翻）。
+2. **已结**：m_fwdred 转置标志按 [ASM] 版（'N','T'，[RBP+0xe8]=0x4e、[RBP+0xf0]=0x54）为准——主控已抽查 asm_mfwdred.asm（核对清单 C23：'N','T'，α=+1.0）；P2.6a §4.4 的 ('T','N') 反编译读法作废，行主乘积语义两者一致（muFwd=ΦᵀM̃ᵀ）。
 3. [未知] NumHits 公式中 nh[] 索引与 rec 偏移的对应（P2.0a §6.6）：m_fwdred=nh[0]·nh[3]、m_bwdupdonly=nh[12]·nh[0]，P2.0a 只给出偏移清单（0x34/0x38/0x3c/0x80/0x84/0x88/0x8c/0x90/0x94/0x98/0x9c/0xa0，[9..11] 为差值）而未逐项定名；P2.6b 的网格读数（muFwd 行方向=ExtSize）暗示 nh[0] 应对应 ExtSize 列块数，与清单顺序矛盾。建议反编译 `SMAEqsPmeBaseTask::NumHits`(0x31ed0) 逐项核对。
 4. [未知] aux+0xe0（孩子 MuBwd 块映射表）与 aux+0xe8（Ψ/Φ 块描述表）的构建函数；MBwdUpd 的 B 基址用 child li+0x44 而写方用 li+0x48，差值补偿函数未定位：建议 batch_decompile [0x4f2b0(ComputeAssembleInfo), 0x50010(FormChildrenFrontArray), 0x4f490(ComputeStrips)]（P2.6b §6.1）。
-5. [未知] rec+0x50（孩子界面 dof 数）写入者：UpdateTreeData(0x81310) 邻域（P2.6b §6.2）。
+5. **已结（P2.3c §1 Q1-b，[ASM]）**：rec+0x50 的写入者 = `CreateStructure` @0x18009a0be，语义 = 该 SN 的 front 中落在父 SN 列区间内的权 Σ（对父界面的 dof 数，根恒 0；`CMP R15D,EDX; CMOVGE` 回退）。P2.6b 的用法读法（FormPsiBuffers/strips 的条带数）与之相容；P2.9b 的"子排序信息"措辞作废。
 6. [未知] FlatBlocksM/PackedM → MassCouplingBlockData(Heavy?+0x2f0)/mass BM(+0x2f8) 的搬运函数：建议 xrefs +0x2f0 写点或反编译 `pme_SMPAmsEigenSolver::Solve` 内 SetupSuperstructure 段（P2.6b §6.3）。
 7. [未知] plain MBwdUpd(0x3e1b0) 只在 Wide/GPU 路径使用的分支条件：查 `SMAEqsPmeItemManagerWide::Init`(0x31600) 任务表与 Heavy+0x40 写点（P2.6b §6.4）。
 8. [未知] m_stackext 的 AssembleNoaux 源列表内容：追 `SMAEqsPmeMCliqueTask::CreateAux` 与 `SMAEqsPmeSmpAuxData` 初始化函数（P2.6a §6.2）。
@@ -434,8 +439,8 @@ PsiCleanUp:    if rec+0x02!=0: SetUsedSize(S+0xa8 全部网格块)
 
 1. [RE] 任务基类字段（EVTask ctor 0x2f4b0）：+0x30=pme_AmsDataLight*、+0x38=pme_AmsDataHeavy*、+0x40=SMAEqsPmeSMPAuxData**（每 item 一个）；ctor 只存指针，Light 由 `pme_AmsDataLight::ctor`(0x9afb0) 用 pme_SolverParameters 构造（P2.7 Q1）。
 2. [RE] `pme_AmsDataLight` 关键字段（ctor + 访问器 acc_enh_red.c）：+0x4=块大小（ABA_PAMS_BLOCK_SIZE，默认 0x90=144）；+0x1=SP+2 字节（`EnhancedReduction()`，同时是 PerformTask 选 ZeroShift 的开关）；+0x2=(SP+0x60 shift==0) 标志（门控 SPC_SingularDofs）；+0x28=DistLimit=SP+0xa0（FindSubstrCutoffValue 的工作量阈值，`.ams` 的 "subtree target size 3000"）；+0x2c=ABA_PAMS_ROOT_FACTOR_M 标志（FlattenL/FlattenM 的 K/M 角色互换条件之一）；+0x830=−(SP+0x78)；+0x838=ROOT_SHIFT=SP+0x90（ABA_PAMS_ROOT_SHIFT 可覆盖）；+0x840=mode=SP+0xa8；+0x844=ABA_PAMS_VERBOSE；+0x848=ABA_DYN_DIAGNOSTICS 打开的 `<job>.ams` FILE*（P2.7 §1.2）。
-3. [RE] Wide 任务管理器（Heavy+0x40≠0）用单体 SubstrEVTask（P2.0a §4.5 "substr_ev"，Wide 槽 2）；Fine 管理器用七个分 stage 任务（本节 Q2）。EVTask 的 `PerformTask`(0x800a0) 分发：mode==0：Light+1≠0→PerformZeroShiftNormalTask，否则内联 PerformNormalTask（独立副本 0x7f640 无调用者）；mode≠0：rec+4≠0→PerformSubGenNormalTask，否则 PerformSubGenRetainedTask。普通路径求解门控：`rec+4!=0 && (rec+0x7c>0 || rec+0x78>0 || rec+3!=0)` 才调 FlattenL+FlattenM→SolveEigenProblem(item,tid,cut,0.0,L,M,&nkeep,false)；随后**无条件** UpdateTreeData + CreateM/SD/VDModeStrips + AllocatePhiBuffers/RedBuffers + FormPhiBuffers（P2.7 §1.3–1.4）。
-4. [RE] EvpTask（0x82810–0x82b70 区域，仅 7 个独立函数，其余与 EVTask/Extra/Clean ICF 折叠）：PerformTask 按 `rec+4==0`→PerformRetainedTask(mode=Light+0x840) 否则 PerformNormalTask。PerformNormalTask(0x81ff0) 与 EVTask 版差异：门控只有 `rec+0x78+rec+0x7c!=0`；A=FlattenFactor(σ==0?S+0x38:S+0x48)，B=FlattenMatrix(S+0x50)；nsingular>0 时 SPC_SingularDofs 后调 7 参 SolveEigenProblem（无 bool 模式参，恒取 λ=|1/θ−shift| 分支）；σ≠0 时调 CleanUpFactorEvp。PerformRetainedTask(0x82240)：mode==1→AllocEV(n)+EV 清零+Φ=单位阵(+0xb0)+nkeep=n；mode==2→完整求解（A=+0x48 因子、B=+0x70 子生成 M 团、shift=rec+0x28）+Φlast=单位阵(+0xb8)+Last strips。**EvpTask 由哪个管理器实例化 [未知]**（P2.7 §1.6、§6.3）。
+3. [RE] 任务组织（**已按 P2.9b §1 Q3 更正**）：普通频率分析跑 Fine 管理器 54 槽中的**槽 8–14 七个分 stage 任务**（Sygst/Sytrd/Stev/Ormtr/Trsm/Extra/Clean，本节 Q2）；单体 `SMAEqsPmeSubstrEVTask`/`SMAEqsPmeSubstrEvpTask` **不在 54 槽中、两个 DLL 都没有创建点（EVTask ctor 0x2f4b0 在 PmeCore 内无调用者、StaCore 符号搜索无命中），是未接线代码**——P2.0a "Wide 槽 2 = substr_ev" 只是 .times 的名字表槽位，没有对应的任务对象被创建。EVTask 的 `PerformTask`(0x800a0) 等函数体分析仍有效（ICF 折叠共享代码），但其门控结论应移植到对应分 stage 任务（P2.9b §5.3）。普通路径求解门控：`rec+4!=0 && (rec+0x7c>0 || rec+0x78>0 || rec+3!=0)` 才调 FlattenL+FlattenM→SolveEigenProblem(item,tid,cut,0.0,L,M,&nkeep,false)；随后**无条件** UpdateTreeData + CreateM/SD/VDModeStrips + AllocatePhiBuffers/RedBuffers + FormPhiBuffers（P2.7 §1.3–1.4）。`SMAEqsPmeSmpTaskScheduler::CpuEvpTask`（0x180078cb0）是稠密特征求解器的自测试例程（new n² 缓冲 + `pme_DenseStdEigenSolver` + "***ERROR: TESTING DENSE STANDARD EIGENSOLVER WAS FAILED"），不是 EVTask 的调度者（P2.9b §1 Q3）。
+4. [RE] EvpTask（0x82810–0x82b70 区域，仅 7 个独立函数，其余与 EVTask/Extra/Clean ICF 折叠）：PerformTask 按 `rec+4==0`→PerformRetainedTask(mode=Light+0x840) 否则 PerformNormalTask。PerformNormalTask(0x81ff0) 与 EVTask 版差异：门控只有 `rec+0x78+rec+0x7c!=0`；A=FlattenFactor(σ==0?S+0x38:S+0x48)，B=FlattenMatrix(S+0x50)；nsingular>0 时 SPC_SingularDofs 后调 7 参 SolveEigenProblem（无 bool 模式参，恒取 λ=|1/θ−shift| 分支）；σ≠0 时调 CleanUpFactorEvp。PerformRetainedTask(0x82240)：mode==1→AllocEV(n)+EV 清零+Φ=单位阵(+0xb0)+nkeep=n；mode==2→完整求解（A=+0x48 因子、B=+0x70 子生成 M 团、shift=rec+0x28）+Φlast=单位阵(+0xb8)+Last strips。**"EvpTask 由哪个管理器实例化"已结（P2.9b §1 Q3）：没有管理器实例化它**——Fine TaskManager 54 槽不含 EVTask/EvpTask、两个 DLL 无创建点，EvpTask 与 EVTask 同为未接线代码；其函数体结论按"该类存在但未在本 build 调度"处理（P2.7 §1.6、§6.3）。
 5. [RE] 结果存放：特征值 λ 数组由 `AllocEV`(0x6faa0) 从 S+0x238 的 CAMPool 分配，指针存 **S+0x208[item]**；Φ（√(1/θ) 缩放 + L⁻ᵀ 回代后）写 **S+0xb0(phi)**（Φ-last S+0xb8），块基址 = ItemOffsets(S+0x1f0)[item] 的 +0x10 起 16 字节；保留个数 nkeep 经 UpdateTreeData 写 rec+0x80 等（见结论 12）；Heavy+0xb0 累计全局已求模态数（P2.7 Q3）。
 
 **Q2 Fine 管线七步（substr_sygst → sytrd → stev → ormtr → trsm → extra → clean）**
@@ -448,7 +453,7 @@ PsiCleanUp:    if rec+0x02!=0: SetUsedSize(S+0xa8 全部网格块)
 11. [RE] **trsm**（0x87510）：门控同 ormtr；`FlattenFactor(σ==0?S+0x38:S+0x48)` 重建 **L·diag(√|D|)**（把逐点 LDLᵀ 的 D 开平方乘回 L，负 D 取 |D|——符号丢失，依赖 K̃+σM 实际正定）；rec+8≠0 且 Light+2 时对奇异局部 dof 把 L 对角置 1e36（TrsmTask 版 SPC_SingularDofs 0x87a50）；从 S+0x30 收集 Z，`blac_dtrsm('L','L','T','N', n, ncols, 1.0, L, n, Z, n)` → **$Z\leftarrow L^{-\top}Z$**（回代 φ=L⁻ᵀx），写 **S+0xb0(phi)**（P2.7 §1.12、§5.3）。
 12. [RE] **extra**（0x83410）：对 rec+4==0 的 item 写单位阵 Φ（mode==1→S+0xb0，块基址=ItemOffsets[item] 第 3 个 int(+0x18)；mode==2→S+0xb8，基址 0），然后做与 EVTask 尾部完全相同的 strips/Allocate*/FormPhiBuffers；mode==2 追加 MLast/SDLast/VDLast strips + AllocatePhiLastBuffers/RedLastBuffers + FormPhiLastBuffers（P2.7 §1.13）。
 13. [RE] **clean**（0x7cd10）：σ=rec+0x28≠0→对 S+0x48 各块 SetUsedSize 收缩回打包三角形（`CleanUpFactorEvp` 0x7cb10 = EVTask::CleanUpKSh）；rec+8≠0→Free(rec+0x10)（pool 0x1f）；`(rec+0x78+rec+0x7c!=0) && !(rec+4==0&&mode∈{1,2})`→SetUsedSize(S+0x18,n²)、SetUsedSize(S+0x20,3n)（`CleanUpStdQT` 0x7cc90，释放稠密 StdA 与 StdT）（P2.7 §1.14）。
-14. [RE] 单体 `EVTask::SolveEigenProblem`（0x80760，A1 已核、asm_sep.asm 复核）与七步管线等价：`dsygst(ITYPE=1,'L',n, B槽=FlattenM结果, lda, B槽2=FlattenL结果, ldb)`——**LAPACK 的 A 实参=质量阵 M（FlattenM），B 实参=chol(K̃+σM)（FlattenL/FlattenKSh+dpotrf）**（形参名与 LAPACK 槽位相反，勿搞反）；`dsytrd('L')`→`dstevr('V','A',…,abstol=2·dlamch('S'))`→手工过滤→`dormtr('L','L','N')`→`dtrsm('L','L','T','N')`（Z←L⁻ᵀZ）→Z 写 +0xb0。bool=false 恒取 λ=|1/θ−shift|；true 分支取 λ=θ/(θ·shift+1)、向量×sqrt(θ)（EvpTask 7 参版无此分支）。普通路径调用传 shift=0.0、ZeroShift 传 σ；A1 §1.11 观察到该函数读 Light+0x838(=ROOT_SHIFT) 作 shift——两报告对 shift 来源读法不同，[冲突] 并列待核（P2.7 §1.15、§4；A1 §1.11）。
+14. [RE] 单体 `EVTask::SolveEigenProblem`（0x80760，A1 已核、asm_sep.asm 复核）与七步管线等价：`dsygst(ITYPE=1,'L',n, B槽=FlattenM结果, lda, B槽2=FlattenL结果, ldb)`——**LAPACK 的 A 实参=质量阵 M（FlattenM），B 实参=chol(K̃+σM)（FlattenL/FlattenKSh+dpotrf）**（形参名与 LAPACK 槽位相反，勿搞反）；`dsytrd('L')`→`dstevr('V','A',…,abstol=2·dlamch('S'))`→手工过滤→`dormtr('L','L','N')`→`dtrsm('L','L','T','N')`（Z←L⁻ᵀZ）→Z 写 +0xb0。bool=false 恒取 λ=|1/θ−shift|；true 分支取 λ=θ/(θ·shift+1)、向量×sqrt(θ)（EvpTask 7 参版无此分支）。移位量是形参 `param_4`：下界 = `1/(cut+shift)`（cut=0 时取 1e-36）、上界 1e36、回代 `λ = |1/θ − shift|`。**函数体内没有任何对 Light+0x838 的引用**（主控核对 `A1_cutoffs/solve_eigen_problem_c.c` 全文，`0x838` 零命中），所以 shift 完全由调用者决定：普通路径调用传 shift=0.0、ZeroShift 传 σ；ROOT_SHIFT（Light+0x838）只有 dead code `PerformEnhancedTask` 会当 shift 传进来。A1 §1.11 写的“shift = `*(double*)(*(this+0x30)+0x838)`”把调用者读 ROOT_SHIFT 的位置误记成了函数内部，以 P2.7 的调用点分析为准（P2.7 §1.15、§4；A1 §1.11 勘误）。
 
 **Q3 截断值的分发（A1）**
 
@@ -465,7 +470,7 @@ PsiCleanUp:    if rec+0x02!=0: SetUsedSize(S+0xa8 全部网格块)
 
 19. [RE] `UpdateTreeData`（0x81310）写回字段：nkeep→`rec+0x80`（自身）；`rec+0x8c = Σ_child rec+0x8c + nkeep`（子树累计）；rec byte0≠0（有 SD）→ rec+0x84/+0x90；rec byte1≠0（有 VD）→ rec+0x88/+0x94；Heavy+0xb0 为全局已求模态计数器（在 stev 中 +=keep）（P2.7 §1.16、§3）。
 20. [RE] `FindGoodShiftValue`（EVTask 版 0x7cf90；SturmCheckTask 版 0x7b3c0）：dmax=max|K_ii|；tol=1e-9·dmax（0x18016a390=0x3E112E0BE826D695）；若所有 i 满足 K_ii≤tol 且 M_ii≤0 → 返回 0；否则返回 **Σ(K_ii/M_ii)/N**，只统计 K_ii>tol 且 M_ii>0 且比值>0.1（0x18016ac08）的项（P2.7 §1.21）。
-21. [RE] 失败处理：**无 LAPACK info 重试**。ZeroShift/SubGen/Enhanced 路径 `blac_dpotrf` 返回 info≠0 → `pme_AmsReductionExceptions::AddNegativePivotError(rec+0x54+info, tid)`（rec+0x54 按 P2.7 读作 item 全局 dof 基址，[冲突] 见 7.2.2）；dsygst/dsytrd/dstevr 的 info 未检查；dstevr 包裹 omn_disable/enableFPE。ZeroShift 路径的"重试"= FindGoodShiftValue 选 σ + `daxpy(A:=K+σ·M)` + 对角 1e36 补丁后再 dpotrf（P2.7 §1.24）。
+21. [RE] 失败处理：**无 LAPACK info 重试**。ZeroShift/SubGen/Enhanced 路径 `blac_dpotrf` 返回 info≠0 → `pme_AmsReductionExceptions::AddNegativePivotError(rec+0x54+info, tid)`（rec+0x54 = item 全局 dof 基址，**已由 P2.3c [ASM] @0x180099f6f 结案**，"FE 算子寻径 id"读法作废）；dsygst/dsytrd/dstevr 的 info 未检查；dstevr 包裹 omn_disable/enableFPE。ZeroShift 路径的"重试"= FindGoodShiftValue 选 σ + `daxpy(A:=K+σ·M)` + 对角 1e36 补丁后再 dpotrf（P2.7 §1.24）。
 22. [RE] **dead code 单列**（本 build 内无代码调用者，仅数据表引用）：`EVTask::PerformEnhancedTask`（0x7f380；地址出现在数据表 0x18018a778/0x18018a788/0x18019d664/0x1801de2fc，32 位 RVA 表+CFG 表）；`PerformNormalTask` 独立副本（0x7f640）；命名 ctor（SturmCheck 0x2b610 / SturmFactor 0x2b680 / ModeCheck 0x2ae30，第 10 章）。PerformEnhancedTask 与普通路径的差异（供参考，不实现）：解门控额外含 rec+5（孤儿父）；shift = (nsingular>0 || rec+5) ? ROOT_SHIFT(Light+0x838) : 0；nsingular>0 时 A=FlattenKSh(+0x48)+对角 0→1e36 补丁+`blac_dpotrf`（不再用 FindGoodShiftValue/重定移位），否则 A=FlattenL(+0x38)；orphan 时跳过 CleanUpFactorEvp；其余与普通路径相同（P2.7 §1.5、Q6）。
 
 **Q5 `.ams` 逐超节点表（列定义按写作约定 §4 第 7 条）**
@@ -483,7 +488,8 @@ PsiCleanUp:    if rec+0x02!=0: SetUsedSize(S+0xa8 全部网格块)
 ## 9.3 算法重建（伪代码）
 
 ```text
-# ===== 单体路径（Wide / EVTask::PerformTask 0x800a0；mode=Light+0x840）=====   (P2.7 §4)
+# ===== 单体路径（EVTask::PerformTask 0x800a0；mode=Light+0x840）=====   (P2.7 §4)
+# 注意：EVTask/EvpTask 是未接线代码（P2.9b §1 Q3）；普通频率分析跑下面 Fine 七步管线，此段仅作等价参照。
 if mode==0:
     if Light[+1]:  return PerformZeroShiftNormalTask(...)          # 增强归约开关
     cut = FindSubstrCutoffValue(item)      # Σchild(+0x8c) < Light+0x28 ? rec+0x18 : rec+0x20
@@ -565,12 +571,12 @@ if (Light.byte_01 != 0): ∀i: iarr[i] 越界 → rec.flag_05 = 1
 
 1. [未知] S+0x08 与 S+0x10 两个"打包约化阵"管理器的输入/输出角色（sygst 写两者、sytrd 读 +0x08 并收缩 +0x10）；StdA（ΨᵀMΨ）的逐块组装细节未完全还原：建议反编译 `SMAEqsPmeMCliqueTask::PerformTask`(0x3f010) 与 `CreateReductionBlockManagers`(0x70f50) 的 sprintf 名字（P2.7 §6.1）。
 2. [未知] SygstTask 中 S+0x70（子生成 M 团）分支是否可达：对 0x854f0 做 procedure_assembly 核对布尔分支（P2.7 §6.2）。
-3. [未知] EvpTask 的实例化位置与 Fine/Wide/Evp 三者关系：对 EvpTask RTTI 虚表做 xrefs，或搜 "EnhancedTaskManager|WideTaskManager|FineTaskManager" ctor（P2.7 §6.3）。
-4. [未知] rec+0x70 写入者；ExitDebugPrintout 的调用时机；`SMAEqsPmeDbgPrintItemStruct2` 各列语义（P2.7 §6.4）。
-5. [冲突] SolveEigenProblem 的 shift 来源：P2.7 的调用点分析（普通路径传 0.0、ZeroShift 传 σ）与 A1 §1.11（函数内读 Light+0x838=ROOT_SHIFT）不一致；建议字节级 diff 0x80760 的 shift 使用点。
-6. [冲突待核] rec+0x54 的双重读法（FE 算子寻径 id vs 全局 dof 基址，见 7.2.2）：反编译 AddNegativePivotError 调用点与 AssembleSolverBlock 寻径链确认是否同值异名。
+3. **已结（P2.9b §1 Q3，[ASM]+[RE]）**：EvpTask/EVTask 的实例化位置——不存在：Fine TaskManager 54 槽不含它们、两个 DLL 无创建点、StaCore 不导入；二者是未接线代码，普通频率分析跑槽 8–14 的七个分 stage 任务；`CpuEvpTask`（0x180078cb0）是稠密特征求解器自测试。
+4. **rec+0x70 写入者已结（P2.3c §1 Q1-b）**：= 子树超节点列表指针，CreateStructure :407–441 写（连续共享缓冲，各孩子子树列表依次 memcpy + 自身 id 写末位）。仍 [未知]：ExitDebugPrintout 的调用时机；`SMAEqsPmeDbgPrintItemStruct2` 除 cutoffD(rec+6) 外各列语义（P2.7 §6.4）。
+5. [已结] SolveEigenProblem 的 shift 来源：shift 是形参 `param_4`，函数体不读 Light+0x838（A1 §1.11 勘误，以 P2.7 为准；见 §9.6.5 第 14 条）。
+6. **已结（P2.3c §1 Q1-b，[ASM]）**：rec+0x54 = 全局 dof 基址（Σ_{j<i} IntSize，@0x180099f6f），AddNegativePivotError(rec+0x54+info) 的 dof 号由此而来；"FE 算子寻径 id"读法作废（装配寻径走 AssembleNoaux 的 target+0x28=id 字段，两者是不同对象）。
 7. [未知] Heavy ctor 内联 Enhanced 截断与 Light+1 的精确赋值源（SP+0xa2 字节）：在 StaCore `std_pamsDriver` 中查 SolverParameters+0xa2/+0xa8/+0xa0 的生成（P2.7 §6.6）。
-8. [未知] `pme_SymbolicFactor+0x30`（覆盖开关）与 +0x68（flagArr）、`pme_AmsSymbolicFactor+0x58`（intArr 父索引）的写入函数：建议反编译 `pme_SymbolicFactor::ctor`（RVA 0xa9450 附近）与 `pme_AmsSymbolicFactor::ComputeSubTreesNew`(0xa9f00)（A1 §6）。
+8. **已结（P2.3c §1 Q2）**：`pme_SymbolicFactor+0x30` = TailSNCount，写入者 `CreateFundamentalSuperNodes`；`+0x68` flagArr 写入者 = `OptimizeStack`（0x1801456e0，只标残差/尾保留区 SN，普通频率提取下恒 0）；`pme_AmsSymbolicFactor+0x58`（intArr，父索引/根 −1）由 `CreateMapsAndReorder` @0x1800aa519 填充（ch01 §6.8）。
 
 ---
 
@@ -601,7 +607,7 @@ if (Light.byte_01 != 0): ∀i: iarr[i] 越界 → rec.flag_05 = 1
 
 - rec 新确认：+0x06 byte=cutoffD 标志（StevTask 版 FindSubstrCutoffValue 取 rec+0x20 时置 1；表 2 列名 cutoffD）；+0x08 int nSing 镜像（=+0x7c 同步写；表 2 "nSPCs" 列，≠0 也触发表 2）（P2.9 §3）。
 - 块管理器：S+0x00=K 团、S+0x38=k_factor 纯 K 因子（CheckFactorK 读）、S+0x40=K−λ1M 因子（sturm_factor 写、sturm_check 计数并尾部收缩）、S+0x48=ksh_factor K+σM 因子（CleanUpKSh 0x7af70 收缩）、S+0x50=M 团、S+0x68/S+0x70=子生成 K/M 团（PerformSpecialTask 与 KSh mode2 分支用）（P2.9 §3）。
-- Heavy 字段：+0x18=两个 int 数组指针 {arr0,arr1}（下标=任务实例号 → 本实例的块 (行,列) 号，sturm_factor/ksh_factor 共用）；+0xe0=int* 奇异 dof 掩码（KShFactor 补 1e36 用；与 rec+0x10 数组的填充/同步关系 [未知]）（P2.9 §3）。
+- Heavy 字段：+0x18=两个 int 数组指针 {arr0,arr1}（下标=任务实例号 → 本实例的块 (行,列) 号，sturm_factor/ksh_factor 共用）；+0xe0 = **`bool const*` retained dof 标志数组（已结，P2.9b §1 Q2）**——由 StaCore `std_pamsDriver` 仅在缩聚类型为 CC（SP+0xa8==2）时创建（长度=nRetained，标记"solver dof 末尾保留区"中的保留 dof），普通频率提取下为 NULL、消费点"对角 +1e36"空转；与 SetupSingularDofs 写的 rec+0x10 数组**没有同步关系**（奇异 dof 数组只由 Sturm/KMSh 系写，二者独立）（P2.9 §3；P2.9b §1 Q2）。
 - 常量 [ASM/RE]：符号翻转掩码 0x180162820（XORPS 取负 −λ1）；CheckFactorK 判据 1e-9（反编译立即数）；CountInertia 1e-36/2.22e-10；KSh 对角补丁 1e36；FindGoodShiftValue 1e-9 @0x18016a390、0.1 @0x18016ac08。
 
 ## 10.3 算法重建（伪代码）
@@ -676,8 +682,8 @@ if ∃item: ((rec+0x80≠rec+0x78 ∧ rec+6==0) ∨ rec+0x8≠0):
 
 ## 10.6 未解决问题
 
-1. [未知] rec+3 / rec+4 的写入者与精确语义（P2.7 仅由使用点反推"参与门控/截断写 0"）：建议反编译 `pme_AmsDataHeavy` ctor 与 ApplyClassicCutoffs 调用链中对 rec+3/+4 的写点（P2.9 §6.1）。
-2. [未知] `Heavy+0xe0` 奇异 dof 掩码由谁填充、与 SetupSingularDofs 写的 rec+0x10 数组如何同步：建议 xrefs 0x7c110 调用者上下文 + 搜 "SingularDof" setter（P2.9 §6.2）。
+1. **已结（P2.9b §1 Q1，[ASM]）**：rec+4 由 `CreateStructure`(0x180099950) 写——0x180099c33 初值 1，0x180099c89 在 `SP+0xa4`(retained dofs)>0 且 i==n−1（根）时清 0；普通频率提取恒 1。rec+3 由 `ApplyClassicCutoffs`(0x180098980) 写——先清 0（0x180098a18 系），仅当 `pme_SymbolicFactor+0x30>0` 且 flagArr[i]（=ResidualSuperNode 数组=SymFct+0x68）非 0 时置 1（同时把该记录两个截断值清 0 → 全谱求解）；普通频率提取（res items=0）下 rec+3 全 0。
+2. **已结（P2.9b §1 Q2）**：`Heavy+0xe0` = `bool const*` retained dof 标志数组，由 `std_pamsDriver` @0x18399ce36–0x18399cea3 仅在缩聚类型 CC（SP+0xa8==2）时创建，经 SMP ctor 第 14 参/Heavy ctor 第 13 参（0x180097ffd）传入；普通频率提取下 NULL、消费点空转；与 rec+0x10（奇异局部 dof 数组，SetupSingularDofs 写）无同步关系。
 3. [未知] `pme_selim`（sturm_factor/ksh_factor 单矩阵版）与 `pme_DoubleSelim`(0x15a830) 的逐点公式 diff：建议 procedure_pseudo_code pme_selim（地址由 xrefs 从 0x7c3b0 调用点取）（P2.9 §6.3）。
 4. [未知] mode_check 的 CModeStrips 消费端细节（FormChildModeStrips 0x4f9e0 内部、aux+0x68 strips 的读取者 m_bwdupdonly）：建议反编译两者（P2.9 §6.4）。
 5. [未知] FindGoodShiftValue 的 SturmCheck 版(0x7b3c0) 与 EVTask 版(0x7cf90) 是否同码：两地址都反编译过但未做字节 diff（P2.7 §6.5）。
