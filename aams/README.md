@@ -26,18 +26,18 @@ spdlog；工程内预编译 METIS/GKlib（`../third_party`）。
 |---|---|---|
 | `std_pamsDriver`（主驱动，29 参数） | `src/ams/pams_driver.cpp` `AmsSolver::solve` | pams_pseudocode.txt:44335-44364 |
 | `pme_SolverParameters`（184 字节，6 个频率门槛） | `src/ams/solver_parameters.hpp` `PamsParameters` | pams_pseudocode.txt:45522-45586 |
-| `(2π·fmax)² + shift`（dVar9） | `PamsParameters::dVar9()` | 45566-45585 |
-| `ω1² = cutoff1²·dVar9`（主截断） | `omega1Sq()` | ApplyClassicCutoffs 44632+ |
-| `ωlast² = lastCutoff²·dVar9`（根层，默认 cutoff1×10） | `omegaLastSq()` | ABA_PAMS_LAST_CUTOFF [R] |
-| `ωif² = (0.6·cutoff1)²·dVar9`（第二截断） | `omegaInterfaceSq()` | ApplyClassicCutoffs 偏移 0x20 [INF] |
-| `ωenh² = 50²·dVar9`，叶起 level ≤ 3 生效 | `omegaEnhSq()` + 驱动逐节点分发 | ApplyEnhancedCutoffs 44880-44917 |
-| 子结构 level 从叶计数（叶=0） | 驱动内 `levelFromLeaf = maxDepth − rootDepth` | 45683-45713（`max(子level)+1`，无子=0） |
+| GLOBALSHIFT β=2.0 → 约化前就地 K̃=K+β·M，此后阈值/局部特征/频段全在 ω=λ+β 域，输出前减 β | `pams_driver.cpp` L179-188 / L438-444 | 技术文档第 3 章 §3.1/§3.3 |
+| `(2π·fmax)² + β`（dVar9=λmax） | `PamsParameters::lambdaMax()` | 技术文档 §2.3/§2.4 |
+| `SP+0x78 = cutoff1²·λmax`（局部截断高门槛） | `cutHigh()` | ApplyClassicCutoffs（§9.1 结论 15） |
+| `SP+0x80 = last_cutoff²·λmax`（根节点替换档，默认 last_cutoff=cutoff1） | `cutLast()` | §2.1.6（无残差节点机制，不再 ×10） |
+| `SP+0x88 = (0.6·cutoff1)²·λmax`（低门槛，FindSubstrCutoffValue 现场二选一） | `cutLow()` + `NodeTaskExecutor::localCutoff_` | §9.1 结论 18 |
+| 增强截断（ωenh²） | **dead code**（PerformEnhancedTask 无调用者）：env 存在仅警告并忽略 | §9.1 结论 22 |
 | `METIS ORDERING` → `BUILD TREE AFTER METIS` → `SYMBOLIC FACTOR` | `src/ams/tree_builder.cpp` `buildAbaqusTree`（NodeND 于网格节点图 + etree + exact 超节点 + Collapse2/AggregateLeaves） | stf 块分布标定（cant_10/cant_20） |
-| Reduction Phase（vtable[0x10]）：局部特征 `sygst→sytrd→stev→ormtr→trsm` | `NodeTaskExecutor` 局部 `dsygvx` 区间求解（稠密路径，区间空回退保 1 阶） | cant_20.times `substr_*` [A] |
+| Reduction Phase（vtable[0x10]）：局部特征 `dsygst→dsytrd→dstevr→ormtr→trsm`（谱变换，M 允许半正定） | `NodeTaskExecutor` 局部 `solveSpectralTransformed`（dpotrf/ZeroShift → dsygst A=M/B=chol(K̃) → 全谱 → θ≥1/(cut+σ) 过滤 → dtrsm 回代 √(1/θ) 归一；允许 0 模态节点，`--min-extract-order` 仅作对照） | 技术文档 §9.3/§9.4（结论 11/14/18） |
 | 约束模态 Ψ / 静力缩聚 | `gauss_module` / `temp_block_manager`（列压缩 Ψ/Schur/μ 传播） | StaticSubGenDriver SetDiagonal(1)+BackwardPass |
-| ApplyClassicCutoffs / ApplyEnhancedCutoffs 逐子结构分发 | `lambdaHiPerNode`（逐节点 λ_hi 向量） | 44632-44840 / 44880-44917 |
+| ApplyClassicCutoffs 常量分发（根=替换档）+ FindSubstrCutoffValue 双门槛 | `lambdaHiPerNode`（逐节点）+ `localCutoff_`（孩子子树累计 <3000 用高门槛否则低门槛，叶恒高） | §9.1 结论 15/16/18 |
 | Reduced Eigensolution（vtable[0x18]）— DSYEVR/FEAST 直接路径 | `--reduced direct`（默认）：`LapackDenseEigensolver::solveInterval` 频段 [fmin,fmax] + nev 截断 | DSYEVRCoreEigenSolver 0x37f2a50 |
-| Reduced Eigensolution — 蒸馏 + 一次子空间迭代 + Ritz | `--reduced distill`：`distill_solver`（cutoff2/cutoff3 定义起始子空间） | pme_SmpReducedEigenSolver 65 方法 |
+| Reduced Eigensolution — 蒸馏 + 一次子空间迭代 + Ritz | `--reduced distill`：`distill_solver`（ω 域窗口 [λmin,λmax] 由等效频率 f_eq=√(f²+β/4π²) 给出，见 `pams_driver.cpp` distill 接线注释） | pme_SmpReducedEigenSolver 65 方法 |
 | Recovery Phase（vtable[0x20]）：沿树 Ψ 传播恢复 + M 归一 | 分层并行回代 `X_i = Φ_i·z_i + Σ_a Ψ_{i,a}·X_a` + 反排列 | pme_SmpAmsRecovery ComputeTij/RecoverEigenModes |
 | Sturm 序列检查（不漏根） | 区间求解的 LAPACK 计数语义（复数特征值计数） | SturmFactorTask/SturmCheckTask |
 | 特征值表打印 | `aams_solve` `M O D E E X T R A C T I O N` 表（λ 与 f=√λ/2π） | std_PrintEigenvalueTable |
@@ -47,8 +47,13 @@ spdlog；工程内预编译 METIS/GKlib（`../third_party`）。
 
 数据行 `nev, fmin, fmax, cutoff1, cutoff2, cutoff3`（默认 5.0 / 1.7 / 1.1）：
 
-- **cutoff1**：子结构局部截断乘子，`λ_cut = (2π·cutoff1·fmax)² + shift` [R]。
-- **cutoff2/cutoff3**：蒸馏路径的起始子空间定义（direct 路径不消费）。
+- **cutoff1**：子结构局部截断乘子。约化前就地 `K̃ = K + β·M`（β = GLOBALSHIFT，
+  默认 2.0），此后全部阈值在 ω = λ + β 域：高门槛
+  `cut = cutoff1²·λmax`、低门槛 `= (0.6·cutoff1)²·λmax`，λmax = (2π·fmax)² + β；
+  孩子子树累计保留模态数 < 3000 用高门槛否则低门槛（FindSubstrCutoffValue），
+  输出前减回 β（技术文档第 2、3、9、11 章）。
+- **cutoff2/cutoff3**：V1 列数乘子——叶型超级结构 `cutoff2²·λmax`、子树型
+  `cutoff3²·λmax`（仅 distill 路径消费；非截断阈值）。
 - **nev**：不改变提取数量——按 `[fmin,fmax]` 窗口提取全部模态后输出截断到
   nev [R][A]（120Hz 实测 Abaqus 返回 12 阶；1000Hz 算 18206 阶截到 20）。
 - **fmin**：提取下界；**fmax**：唯一被 cutoff 乘的全局标量、Sturm 上界。
@@ -57,10 +62,10 @@ spdlog；工程内预编译 METIS/GKlib（`../third_party`）。
 
 | 变量 | 默认 | 作用 |
 |---|---|---|
-| `ABA_PAMS_GLOBALSHIFT` | 0 | 全局 shift 加入 (2π·fmax)² |
-| `ABA_PAMS_LAST_CUTOFF` | cutoff1×10 | 根层截断乘子 |
-| `ABA_PAMS_ENHANCED_CUTOFF` | （未启用） | 设置即启用增强截断（默认 50） |
-| `ABA_PAMS_ENHANCED_LEVEL` | 3 | 叶起 level ≤ 该值生效 |
+| `ABA_PAMS_GLOBALSHIFT` | 2.0（ctor 内置常量） | β = GLOBALSHIFT：约化前就地 K̃=K+β·M，阈值/频段在 ω=λ+β 域，输出前减 β |
+| `ABA_PAMS_LAST_CUTOFF` | cutoff1 | 根节点替换档乘子（无残差节点机制，不取 ×10） |
+| `ABA_PAMS_ENHANCED_CUTOFF` / `ABA_PAMS_ENHANCED_LEVEL` | — | 增强截断在 Abaqus 是 dead code（PerformEnhancedTask 无调用者）：存在仅打印警告并忽略 |
+| `ABA_PAMS_ENHANCEDSHIFTVALUE` | — | 只影响 ROOT_SHIFT（SP+0x90，dead code），不写进 β |
 
 CLI 覆盖：`--shift/--last-cutoff/--enhanced/--enhanced-cutoff/--enhanced-level`
 （显式给参时不再读环境变量）。

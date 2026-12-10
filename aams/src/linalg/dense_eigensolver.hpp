@@ -27,6 +27,25 @@ public:
     virtual void solveIndex(DenseMatrix& K, DenseMatrix& M, int64_t il,
                             int64_t iu, Vector& w, DenseMatrix& V) = 0;
 
+    /// Abaqus PAMS 局部特征问题的谱变换形式（技术文档 §9.1 Q2/§9.3
+    /// SolveEigenProblem；方案 §0"必须对齐"条）：
+    ///   1) 刚度因子 B：K 做正定分解（dpotrf）；失败时按 Abaqus ZeroShift
+    ///      语义 FindGoodShiftValue 选 σ>0，就地 K := K+σM 重分解；
+    ///   2) dsygst(ITYPE=1,'L')：A 槽=质量阵、B 槽=刚度因子 →
+    ///      C = B⁻¹·M·B⁻ᵀ（M 允许半正定——壳/梁节点转动 dof 无质量）；
+    ///   3) 解 C 的全部特征对 (θ,y)（dsyevd 全谱；与 Abaqus 的
+    ///      dsytrd+dstevr(RANGE='A')+dormtr 数学等价：同一对称标准问题的
+    ///      全谱，特征对只差列序与符号，经第 4 步过滤+排序后一致）；
+    ///   4) 只保留 θ ≥ lo 的特征对，lo = (cut==0) ? 1e-36 : 1/(cut+σ)；
+    ///      θ≤0（M 奇异时多出的方向）被自然丢掉；ω_i = 1/θ_i − σ，
+    ///      按 ω 升序（θ 降序）。保留条件等价于 ω ≤ cut；
+    ///   5) 回代 z = B⁻ᵀ·y（dtrsm 'L','L','T','N'），列乘 √(1/θ_i)。
+    ///      归一推导：M = B·C·Bᵀ ⇒ φᵀMφ = (1/θ)·yᵀCy = I。
+    /// K/M 被破坏（就地因子化）。返回保留模态数。
+    virtual int64_t solveSpectralTransformed(DenseMatrix& K, DenseMatrix& M,
+                                             Scalar cut, Vector& w,
+                                             DenseMatrix& V) = 0;
+
     virtual ~IDenseEigensolver() = default;
 };
 
@@ -46,6 +65,10 @@ public:
 
     void solveIndex(DenseMatrix& K, DenseMatrix& M, int64_t il, int64_t iu,
                     Vector& w, DenseMatrix& V) override;
+
+    int64_t solveSpectralTransformed(DenseMatrix& K, DenseMatrix& M,
+                                     Scalar cut, Vector& w,
+                                     DenseMatrix& V) override;
 };
 
 } // namespace aams

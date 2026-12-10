@@ -151,7 +151,35 @@ bool intervalGuaranteedEmpty(const DenseMatrix& K, const DenseMatrix& M,
 }
 }  // namespace
 
-bool NodeTaskExecutor::runSolveLocalEigenPair(int64_t nodeID) {    const auto& nd = tree_.node(nodeID);
+int64_t NodeTaskExecutor::subtreeKeptModes_(int64_t nodeID) const {
+    EigenPairSaver::View view;
+    int64_t total = 0;
+    if (saver_.getEigenPairView(nodeID, view))
+        total += static_cast<int64_t>(view.eigenvalues()->size());
+    for (int64_t c : tree_.node(nodeID).children)
+        total += subtreeKeptModes_(c);
+    return total;
+}
+
+double NodeTaskExecutor::localCutoff_(int64_t nodeID) const {
+    const auto& nd = tree_.node(nodeID);
+    const double high =
+        cfg_.lambdaHiPerNode != nullptr &&
+                static_cast<size_t>(nodeID) < cfg_.lambdaHiPerNode->size()
+            ? (*cfg_.lambdaHiPerNode)[static_cast<size_t>(nodeID)]
+            : cfg_.lambdaHi;
+    if (!cfg_.dualCutoff) return high;
+    // FindSubstrCutoffValue（StevTask 版 0x840b0，技术文档 §9.1 结论 18）：
+    // Σ_child rec+0x8c 严格 < Light+0x28（DistLimit=SP+0xa0）→ rec+0x18
+    // （高门槛），否则 rec+0x20（低门槛 (0.6·cutoff1)²·λmax）。叶子无
+    // 孩子 → 工作量 0 → 恒高门槛。
+    int64_t work = 0;
+    for (int64_t c : nd.children) work += subtreeKeptModes_(c);
+    return work < cfg_.subtreeTarget ? high : cfg_.cutLow;
+}
+
+bool NodeTaskExecutor::runSolveLocalEigenPair(int64_t nodeID) {
+    const auto& nd = tree_.node(nodeID);
     // 非叶：全部孩子的 KAccum/MAccum 必须完成（约化对角定稿）。
     for (int64_t child : nd.children) {
         if (!states_.isDone(child, NodeTaskKind::GaussKAccum) ||
@@ -182,9 +210,9 @@ bool NodeTaskExecutor::runSolveLocalEigenPair(int64_t nodeID) {    const auto& n
         }
     };
     static SegDump segDump;
-    // 就地重装载局部块。dsygvx 会破坏 A/B（B 变 Cholesky 因子、A 变标准化
-    // 矩阵）：空区间回退 solveIndex 前必须重取原始块，否则对三角因子再做
-    // 分解会得到 info=N+i 的假失败。
+    // 就地重装载局部块。谱变换求解会破坏 A/B（K 变刚度因子、M 槽变
+    // 标准化矩阵）：回退重解前必须重取原始块，否则对三角因子再做
+    // 分解会得到假失败。
     auto loadBlocks = [&]() -> bool {
         if (nd.children.empty()) {
             // 叶子：原始对角子块转稠密（局部行号 = 升序索引位置）。
@@ -235,28 +263,32 @@ bool NodeTaskExecutor::runSolveLocalEigenPair(int64_t nodeID) {    const auto& n
             const auto ss0 = std::chrono::steady_clock::now();
             Vector w;
             DenseMatrix V;
-            const double lambdaHi =
-                cfg_.lambdaHiPerNode != nullptr &&
-                        static_cast<size_t>(nodeID) <
-                            cfg_.lambdaHiPerNode->size()
-                    ? (*cfg_.lambdaHiPerNode)[static_cast<size_t>(nodeID)]
-                    : cfg_.lambdaHi;
-            if (intervalGuaranteedEmpty(K, M, lambdaHi)) {
-                // 区间必空（局部模态全高于 λhi）：直接保留最低
-                // minExtractOrder 阶，K/M 未被破坏，免重装载。
-                const int64_t keep = std::min<int64_t>(
-                    cfg_.minExtractOrder, K.rows());
-                cfg_.dense->solveIndex(K, M, 1, keep, w, V);
-            } else {
-                cfg_.dense->solveInterval(K, M, -1e300, lambdaHi, w, V);
-                if (w.size() == 0 && cfg_.minExtractOrder > 0) {
-                    // 区间空回退：保留最低 minExtractOrder 阶（对齐 PKU
-                    // allowZeroEigenPair=false 语义）。solveInterval 已就地
-                    // 破坏 K/M，先重装载再解。
-                    loadBlocks();
-                    const int64_t keep =
-                        std::min<int64_t>(cfg_.minExtractOrder, K.rows());
-                    cfg_.dense->solveIndex(K, M, 1, keep, w, V);
+            // 0 模态节点（区间空且不做保阶回退）也要提交 n×0 的 Φ：
+            // TempBlockManager::create 依赖 Φ 行数 = 块行数（μ 链）。
+            V.resize(K.rows(), 0);
+            const double lambdaHi = localCutoff_(nodeID);
+            // Gershgorin 空区间预判（纯剪枝，方案 P5.3(c) 保留）：局部块
+            // 已是 ω 域 K̃，λ_hi 同域，两边一致。预判通过也只在
+            // minExtractOrder>0（保阶补丁开）时才补阶，否则按 Abaqus
+            // 语义 0 模态。
+            if (!intervalGuaranteedEmpty(K, M, lambdaHi)) {
+                // Abaqus 谱变换形式（技术文档 §9.1 Q2/§9.3，方案 §0
+                // "必须对齐"条）：C = B⁻¹·M·B⁻ᵀ 全谱 → 过滤 θ ≥ 1/λ_hi
+                // （等价 ω ≤ λ_hi）。M 半正定（壳节点无质量转动 dof）
+                // 时 θ=0 方向被自然丢弃。K/M 被破坏。
+                cfg_.dense->solveSpectralTransformed(K, M, lambdaHi, w, V);
+            }
+            if (w.size() == 0 && cfg_.minExtractOrder > 0) {
+                // 0 模态回退：可开关的保阶补丁（P5.3b 起 minExtractOrder
+                // 默认 0 = 对齐 Abaqus 允许 0 模态节点）。重装载后取最低
+                // minExtractOrder 阶（cut=0 → 全谱，ω 升序）。
+                loadBlocks();
+                cfg_.dense->solveSpectralTransformed(K, M, 0.0, w, V);
+                const int64_t keepN =
+                    std::min<int64_t>(cfg_.minExtractOrder, w.size());
+                if (keepN < w.size()) {
+                    w.conservativeResize(static_cast<Eigen::Index>(keepN));
+                    V = V.leftCols(static_cast<Eigen::Index>(keepN)).eval();
                 }
             }
             if (std::getenv("AMLS_DEBUG_KEPT"))

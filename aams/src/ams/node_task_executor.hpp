@@ -20,8 +20,9 @@
 //   - NodeTaskStateStore 每任务独立原子状态（Unknown/Running/Done/Failed）+
 //     全局 firstFailure 短路；任务幂等（AlreadyDone 不重跑）。
 //   - 局部特征求解：叶子读 OriginalBlocks 原始对角块转稠密，非叶读约化
-//     对角块副本；统一稠密区间 dsygvx（-∞, λ_hi]，λ_hi=(2π·γ·maxFreq)²，
-//     空区间得 0 模态节点（allowZero 由 saver 承担）。
+//     对角块副本；统一 Abaqus 谱变换形式 solveSpectralTransformed
+//     （LDLᵀ→dsygst→全谱→θ≥1/λ_hi 过滤→回代归一，M 允许半正定），
+//     区间空得 0 模态节点（allowZero 由 saver 承担）。
 #include <array>
 #include <atomic>
 #include <condition_variable>
@@ -291,19 +292,28 @@ private:
 
 class NodeTaskExecutor {
 public:
-    /// 局部特征求解配置（统一稠密区间路径）。
+    /// 局部特征求解配置（Abaqus 谱变换路径）。
     struct LocalEigenConfig {
-        IDenseEigensolver<DefaultTraits>* dense = nullptr;  // 区间求解内核
+        IDenseEigensolver<DefaultTraits>* dense = nullptr;  // 求解内核
         const OriginalBlocks* blocks = nullptr;             // 叶子原始子块
-        double lambdaHi = 0.0;  // 局部截断上界 (2π·γ·maxFreq)²；区间 (-∞, λ_hi]
-        // 逐节点截断上界（ApplyClassicCutoffs/ApplyEnhancedCutoffs 的分发
-        // 语义，pme_core_pseudocode.txt:44632+：主截断=ω1²，根层=ωlast²，
-        // 增强标记=ωenh²；下标=节点 id）。非空时优先于 lambdaHi。
+        double lambdaHi = 0.0;  // 局部截断上界 cutoff1²·λmax（ω 域）；保留 ω ≤ λ_hi
+        // 逐节点截断高门槛（ApplyClassicCutoffs 的 rec+0x18 分发语义，
+        // 技术文档 §9.1 结论 15：主截断=SP+0x78，根=替换档 SP+0x80；
+        // 下标=节点 id）。非空时优先于 lambdaHi。
         const std::vector<double>* lambdaHiPerNode = nullptr;
-        // 区间空时回退保留的最低阶数（PKU allowZeroEigenPair=false 的默认
-        // 行为）：分隔节点约化对角谱整体高于 λ_hi 时至少保留 1 阶，否则其
-        // 质量耦合链（μ 经分隔节点传递）断裂，子空间出现成对伪模态。
-        int64_t minExtractOrder = 1;
+        // ---- 双门槛（P5.3b，FindSubstrCutoffValue，技术文档 §9.1 结论
+        // 18）：dualCutoff 时，现场累加各孩子子树的累计保留模态数
+        // （rec+0x8c），严格 < subtreeTarget 用高门槛（rec+0x18），否则
+        // 用低门槛 cutLow（rec+0x20 = (0.6·cutoff1)²·λmax）；叶子无孩子
+        // 恒用高门槛。
+        double cutLow = 0.0;
+        int64_t subtreeTarget = 3000;
+        bool dualCutoff = false;
+        // 区间空/过滤后 0 模态时回退保留的最低阶数：0 = 允许 0 模态节点
+        // （Abaqus 语义，技术文档 §9.1：无模态低于门槛就不解，Φ 为空）；
+        // >0 = 旧的"保 1 阶"补丁（理由曾记为"分隔节点 0 模态会断 μ 链
+        // 产生成对伪模态"，P5.3b 用最小算例验证后默认改 0）。
+        int64_t minExtractOrder = 0;
     };
 
     NodeTaskExecutor(const SeparatorTree& tree, GaussEliminationModule& gauss,
@@ -364,6 +374,15 @@ private:
     bool runCompressUpdate(int64_t nodeID);
     bool runCompressRight(int64_t nodeID);
     bool runCompressRelease(int64_t nodeID);
+
+    /// FindSubstrCutoffValue（技术文档 §9.1 结论 18）：dualCutoff 时按
+    /// "孩子子树累计保留模态数 Σ rec+0x8c 严格 < subtreeTarget ? 高门槛
+    /// : 低门槛" 现场选 cut；否则用逐节点高门槛（lambdaHiPerNode）。
+    /// 孩子均已完成（SolveLocalEigenPair 前置检查），故子树累计可读。
+    double localCutoff_(int64_t nodeID) const;
+    /// rec+0x8c（UpdateTreeData 语义）：本节点已保留模态数 + 各孩子子树
+    /// 累计。仅对 SolveLocalEigenPair 已完成的节点有意义。
+    int64_t subtreeKeptModes_(int64_t nodeID) const;
 
     bool runNodeParallelDag(int64_t nodeID, ThreadPool& branchPool);
     void execDagTask(const std::shared_ptr<void>& ctx, std::size_t taskIdx);

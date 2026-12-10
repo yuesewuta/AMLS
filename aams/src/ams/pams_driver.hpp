@@ -44,11 +44,23 @@ struct AmsOptions {
 
     // ---- 隐藏参数（默认 false 时由 applyEnv 按 ABA_PAMS_* 读取）----
     bool readEnv = true;
-    double globalShift = 0.0;
-    bool enhancedEnabled = false;
-    double enhancedCutoff = 50.0;
-    int enhancedLevel = 3;
-    double lastCutoff = 0.0;    // 0 = cutoff1×10
+    // β = GLOBALSHIFT（SP+0x60），默认 2.0（Abaqus ctor 内置常量）。约化前
+    // 就地 K ← K + β·M，阈值在 ω = λ + β 域，输出前减回 β（技术文档第 3 章）。
+    double globalShift = 2.0;
+    bool globalShiftSet = false;  // 显式 --shift 过（含显式 0），不再被 env 覆盖
+    bool enhancedEnabled = false;   // Abaqus dead code：仅打印警告并忽略
+    double enhancedCutoff = 50.0;   // 同上（保留解析，不参与计算）
+    int enhancedLevel = 3;          // 同上
+    double lastCutoff = 0.0;    // 0 = cutoff1（Abaqus 默认；无残差节点机制）
+    // 局部特征区间空/过滤后 0 模态时回退保留的最低阶数：0 = 允许 0 模态
+    // 节点（Abaqus 语义，默认）；>0 = 旧的"保 1 阶"补丁，仅作对照试验。
+    int64_t minExtractOrder = 0;
+    // FindSubstrCutoffValue 的子树累计保留模态数阈值（SP+0xa0，默认 3000）；
+    // 同时是蒸馏迭代子空间规模上限。
+    int64_t subtreeTarget = 3000;
+    // 双门槛规则（技术文档 §9.1 结论 18：孩子子树累计 < 3000 用
+    // cutoff1²·λmax，否则 (0.6·cutoff1)²·λmax；叶子恒高门槛）。
+    bool dualCutoff = true;
 
     // ---- 树构造（AbaqusTreeOptions 透传）----
     int     dofsPerNode = 0;          // 0=自动 3，1=逐 DOF

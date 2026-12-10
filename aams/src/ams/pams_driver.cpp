@@ -160,27 +160,32 @@ AmsSolver::Solution AmsSolver::solve(const Pencil<DefaultTraits>& KM,
     par.cutoff2 = opt.cutoff2;
     par.cutoff3 = opt.cutoff3;
     par.nev = opt.nev;
-    if (opt.subspaceMax > 0) par.subspaceMax = opt.subspaceMax;
+    if (opt.subspaceMax > 0) par.subtreeTarget = opt.subspaceMax;
     par.lastCutoff = opt.lastCutoff;
-    par.enhancedEnabled = opt.enhancedEnabled;
-    par.enhancedCutoff = opt.enhancedCutoff;
-    par.enhancedLevel = opt.enhancedLevel;
     par.numThreads = opt.numThreads;
+    par.beta = opt.globalShift;
+    if (opt.enhancedEnabled)
+        std::cerr << "[aams] 警告: --enhanced 在 Abaqus 中属 dead code "
+                     "（PerformEnhancedTask 无调用者），忽略\n";
     if (opt.readEnv) {
-        // 显式传入的 shift/增强设置优先：先读 opt 的值，再让环境变量补齐
-        // 未显式指定的部分（与 std_pamsDriver 的 getenv 分支一致）。
+        // 显式传入的 shift/last-cutoff 优先（std_pamsDriver 的 getenv 分支
+        // 同序：显式值写好后 env 只补未显式给的字段）。
         PamsParameters envOnly;
         envOnly.fmaxHz = par.fmaxHz;
         envOnly.applyEnv();
-        if (opt.globalShift != 0.0) par.globalShift = opt.globalShift;
-        else par.globalShift = envOnly.globalShift;
-        if (!opt.enhancedEnabled) {
-            par.enhancedEnabled = envOnly.enhancedEnabled;
-            par.enhancedCutoff = envOnly.enhancedCutoff;
-            par.enhancedLevel = envOnly.enhancedLevel;
-        }
+        if (!opt.globalShiftSet) par.beta = envOnly.beta;
         if (opt.lastCutoff == 0.0) par.lastCutoff = envOnly.lastCutoff;
     }
+    par.finalize();   // ω 域常量 +0x78/+0x80/+0x88/+0x90（技术文档 §2.4）
+
+    // ---- D2 全局移位（技术文档第 3 章 §3.1.1/§3.3.2）：约化前就地
+    //      K̃ = K + β·M（pme_SMPAmsEigenSolver ctor 的 ScaledAdd）。此后
+    //      所有 K 都是 K̃：建树、局部特征、阈值全在 ω = λ + β 域。
+    //      solve() 约定不改入参，取工作副本；Eigen 稀疏 += 自动并集
+    //      M 有而 K 无的位置（Abaqus 的归并路径对这种位置静默跳过，
+    //      因其 K/M 结构恒同构；本实现按任务要求并入）。
+    DefaultTraits::SparseMatrix kShifted = KM.K;
+    if (par.beta != 0.0) kShifted += par.beta * KM.M;
 
     // ---- [1][3][4] METIS ORDERING + BUILD TREE + SYMBOLIC FACTOR ----
     if (opt.verbosity > 0)
@@ -197,7 +202,7 @@ AmsSolver::Solution AmsSolver::solve(const Pencil<DefaultTraits>& KM,
     const bool profLog = std::getenv("AAMS_PROFILE") != nullptr;
     auto tpTree = Clock::now();
     const auto tkm = Clock::now();
-    DefaultTraits::SparseMatrix kmSum = KM.K + KM.M;
+    DefaultTraits::SparseMatrix kmSum = kShifted + KM.M;
     if (std::getenv("AAMS_PROFILE"))
         std::fprintf(stderr, "[prof] tree K+Madd=%.2fs\n",
                      seconds(tkm, Clock::now()));
@@ -209,7 +214,7 @@ AmsSolver::Solution AmsSolver::solve(const Pencil<DefaultTraits>& KM,
         renumberPostOrder(remapTreeToReordered(part.tree, part.perm));
     const int64_t nTreeNodes = tree.nNodes();
     Pencil<DefaultTraits> reordered;
-    reordered.K = permuteSymmetric(KM.K, part.perm);
+    reordered.K = permuteSymmetric(kShifted, part.perm);
     reordered.M = permuteSymmetric(KM.M, part.perm);
     const double permSec =
         std::chrono::duration<double>(Clock::now() - tpPerm).count();
@@ -254,28 +259,25 @@ AmsSolver::Solution AmsSolver::solve(const Pencil<DefaultTraits>& KM,
                      seconds(ts0, ts1) * 1e3, seconds(tg0, tg1) * 1e3,
                      seconds(tg1, tg2) * 1e3, seconds(tg2, Clock::now()) * 1e3);
 
-    // ApplyClassicCutoffs / ApplyEnhancedCutoffs 分发 [R]：
-    //   默认 ω1²；根层（rootDepth==0）ωlast²；增强标记（levelFromLeaf ≤
-    //   enhancedLevel，level 从叶计数 [R] 45683-45713）ωenh²。
+    // （恢复阶段的分层回代需要树深 maxDepth。）
     const int64_t maxDepth = [&] {
         int64_t d = 0;
         for (int64_t i = 0; i < nTreeNodes; ++i)
             d = std::max(d, static_cast<int64_t>(tree.ancestors(i).size()));
         return d;
     }();
+    // ApplyClassicCutoffs 常量分发 [ASM]（技术文档 §9.1 结论 15/16）：
+    //   每记录 rec+0x18 = SP+0x78 = cutoff1²·λmax（ω 域高门槛）、
+    //   rec+0x20 = SP+0x88 = (0.6·cutoff1)²·λmax（低门槛，P5.3b 起由
+    //   FindSubstrCutoffValue 规则现场选用）；根节点用替换档 SP+0x80
+    //   （last_cutoff²·λmax；无残差节点机制时 last_cutoff = cutoff1，
+    //   与高门槛同值）。增强截断是 Abaqus dead code，不再实现。
     std::vector<double> lambdaHi(static_cast<size_t>(nTreeNodes));
-    int64_t enhancedCount = 0;
     for (int64_t i = 0; i < nTreeNodes; ++i) {
         const int64_t rootDepth =
             static_cast<int64_t>(tree.ancestors(i).size());
-        const int64_t levelFromLeaf = maxDepth - rootDepth;
-        double cut = par.omega1Sq();
-        if (rootDepth == 0)
-            cut = par.omegaLastSq();
-        if (par.enhancedEnabled && levelFromLeaf <= par.enhancedLevel) {
-            cut = par.omegaEnhSq();
-            ++enhancedCount;
-        }
+        double cut = par.cutHigh();
+        if (rootDepth == 0) cut = par.cutLast();
         lambdaHi[static_cast<size_t>(i)] = cut;
     }
 
@@ -283,8 +285,13 @@ AmsSolver::Solution AmsSolver::solve(const Pencil<DefaultTraits>& KM,
     NodeTaskExecutor::LocalEigenConfig cfg;
     cfg.dense = &dense;
     cfg.blocks = &ob;
-    cfg.lambdaHi = par.omega1Sq();
+    cfg.lambdaHi = par.cutHigh();
     cfg.lambdaHiPerNode = &lambdaHi;
+    cfg.minExtractOrder = opt.minExtractOrder;
+    // P5.3b 双门槛：FindSubstrCutoffValue 规则（技术文档 §9.1 结论 18）。
+    cfg.cutLow = par.cutLow();
+    cfg.subtreeTarget = opt.subtreeTarget;
+    cfg.dualCutoff = opt.dualCutoff;
     NodeTaskExecutor exec(tree, gauss, temp, saver, states, cfg);
 
     const int threads =
@@ -341,14 +348,12 @@ AmsSolver::Solution AmsSolver::solve(const Pencil<DefaultTraits>& KM,
     if (opt.verbosity > 0)
         std::cout << "[aams] reduction done: substructures=" << nTreeNodes
                   << " threads=" << threads << "（节点池 " << nodeThreads
-                  << "） enhanced_marked=" << enhancedCount
-                  << " time=" << sol.timing["REDUCTION"] << "s\n";
+                  << "） time=" << sol.timing["REDUCTION"] << "s\n";
 
     // ---- [9] Reduced Eigensolution Phase：蒸馏 + 一次子空间迭代 + Ritz ----
     const auto t2 = Clock::now();
     DenseMatrix reducedK, reducedM;
     DenseMatrix recoveredVectors;   // 缩聚特征向量（p×m，缩聚坐标）
-    constexpr double kTwoPi = 6.283185307179586476925286766559;
     {
         const auto ta = Clock::now();
         if (!saver.assembleSubspaceStiffness(reducedK))
@@ -376,20 +381,31 @@ AmsSolver::Solution AmsSolver::solve(const Pencil<DefaultTraits>& KM,
         }
     }
 
-    // 频段：[fmin,fmax]（Sturm 检查与特征值表的区间上界 = fmax [R]）。
-    const double bandLo =
-        par.fminHz > 0.0 ? kTwoPi * kTwoPi * par.fminHz * par.fminHz : -1e300;
-    const double bandHi = kTwoPi * kTwoPi * par.fmaxHz * par.fmaxHz;
+    // 频段（ω 域，技术文档 §3.3.1）：λmin = (2π·fmin)² + β、
+    // λmax = (2π·fmax)² + β。缩聚特征解出的是 ω = λ + β。
+    const double bandLo = par.lambdaMin();
+    const double bandHi = par.lambdaMax();
     if (opt.reducedMethod == "distill") {
         rea::DistillParams dp;
         const auto td = Clock::now();
-        dp.fmaxHz = par.fmaxHz;
-        dp.fminHz = par.fminHz;
+        // distill 内部的全部频率量（dVar9 = 4π²·fmax²+shift、蒸馏/V1 阈值
+        // c²·dVar9、Ritz 窗口 [4π²·fmin², 4π²·fmax²]）按 λ = 4π²·f² 派生。
+        // K_r 已是 ω 域（K̃ 约化），窗口须为 ω 域 [λmin, λmax]（技术文档
+        // 第 11 章结论 19：Ritz σ=0.0、hi=λmax；取 ω≤λmax、ω≥λmin——
+        // ω<β 即 λ<0 的方向必须被窗口下界剔除，否则输出负特征值）。
+        // 传等效频率 f_eq = √(f² + β/4π²) 与 shift=0 即精确给出 ω 域
+        // λmax/λmin：β=1e6 时 f_eq = 430.500 Hz，与 Abaqus 实测打印的
+        // "global cutoff 430.500 Hz" 一致（技术文档 §3.4 实测表）。
+        dp.fmaxHz = std::sqrt(par.fmaxHz * par.fmaxHz +
+                              par.beta / kFourPiSquared);
+        dp.fminHz = par.fminHz > 0.0
+            ? std::sqrt(par.fminHz * par.fminHz + par.beta / kFourPiSquared)
+            : std::sqrt(std::max(par.beta, 0.0) / kFourPiSquared);
         dp.cutoff2 = par.cutoff2;
         dp.cutoff3 = par.cutoff3;
-        dp.shift = par.globalShift;
+        dp.shift = 0.0;   // Ritz 移位 σ=0（结论 19；β 已进 K_r）
         dp.subspaceIteration = opt.subspaceIteration;
-        dp.subspaceMax = par.subspaceMax;
+        dp.subspaceMax = par.subtreeTarget;
         dp.extractOrder = par.nev;
         dp.blasThreads = threads;
         rea::DistillResult dr = rea::distillRitz(reducedK, reducedM, dp);
@@ -418,6 +434,14 @@ AmsSolver::Solution AmsSolver::solve(const Pencil<DefaultTraits>& KM,
         }
     }
     sol.timing["REDUCED_EIGENSOLUTION"] = seconds(t2, Clock::now());
+
+    // ---- ShiftEigenvalues(−β)（技术文档 §3.1.6，pme_AmsRedEigSolPhase::
+    //      Execute 末尾）：输出/恢复/残差自检前回到 λ 域。恢复只动特征
+    //      向量，与 shift 无关。
+    if (par.beta != 0.0) {
+        for (int64_t j = 0; j < sol.eigenvalues.size(); ++j)
+            sol.eigenvalues[static_cast<Eigen::Index>(j)] -= par.beta;
+    }
 
     // ---- [9] Recovery Phase：沿树 Ψ 传播恢复 + 反排列（M 归一由
     //      Φ M-正交 + 子空间解 S-正交组合恒等式保证）----

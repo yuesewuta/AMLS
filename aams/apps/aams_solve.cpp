@@ -40,20 +40,28 @@ void usage(int exitCode = 2) {
         "  --nev N            请求模态数（输出截断，不影响提取）\n"
         "  --fmin F0 --fmax F1  关注频段 (Hz)；fmax 必填\n"
         "  --cutoff1 C        子结构局部截断乘子（默认 5.0）\n"
-        "  --cutoff2 C        蒸馏阈值乘子（默认 1.7）\n"
-        "  --cutoff3 C        初始子空间乘子（默认 1.1）\n"
-        "  --shift S          全局 shift（= ABA_PAMS_GLOBALSHIFT）\n"
-        "  --enhanced         启用增强截断（叶起 ≤ enhanced-level 层）\n"
+        "  --cutoff2 C        V1 列数乘子·叶型（branch factor，默认 1.7；\n"
+        "                     非截断阈值，仅 distill 路径消费）\n"
+        "  --cutoff3 C        V1 列数乘子·子树型（subtree factor，默认 1.1）\n"
+        "  --shift S          全局移位 β = GLOBALSHIFT（默认 2.0；约化前就地\n"
+        "                     K += β·M，阈值在 ω = λ+β 域，输出前减回 β）\n"
+        "  --min-extract-order N  区间空/过滤为空时回退保留的最低阶数（0=允许\n"
+        "                     0 模态节点，对齐 Abaqus；默认 0；>0 为旧保阶补丁）\n"
+        "  --subtree-target N 子树累计模态数门槛（FindSubstrCutoffValue，\n"
+        "                     <N 用高门槛 cutoff1²·λmax，否则 (0.6cutoff1)²·λmax；\n"
+        "                     默认 3000；同时是蒸馏迭代子空间上限）\n"
+        "  --no-dual-cutoff   关闭双门槛规则（回退单门槛 cutoff1²·λmax）\n"
+        "  --enhanced         （Abaqus dead code，仅警告并忽略）\n"
         "  --enhanced-cutoff C --enhanced-level L\n"
-        "  --last-cutoff C    根层截断乘子（默认 cutoff1×10）\n"
+        "  --last-cutoff C    替换档乘子（默认 = cutoff1）\n"
         "  --dofs-per-node N  网格节点收缩宽度: 0=自动 3, 1=逐 DOF\n"
         "  --max-block-dofs B --collapse-dofs C --leaf-aggr-dofs L\n"
         "  --reduced direct|distill  缩聚特征路径（默认 direct=DSYEVR 直接；\n"
         "                            distill=蒸馏+一次子空间迭代+Ritz）\n"
         "  --no-subspace-iter --no-recover --quiet\n"
         "  --threads T --out FILE --help\n"
-        "环境变量: ABA_PAMS_GLOBALSHIFT / ABA_PAMS_LAST_CUTOFF /\n"
-        "  ABA_PAMS_ENHANCED_CUTOFF / ABA_PAMS_ENHANCED_LEVEL（未显式给参时生效）\n"
+        "环境变量: ABA_PAMS_GLOBALSHIFT / ABA_PAMS_LAST_CUTOFF（未显式给参时\n"
+        "  生效）；ABA_PAMS_ENHANCEDSHIFTVALUE 只影响 ROOT_SHIFT（dead code）\n"
         << std::flush;
     std::exit(exitCode);
 }
@@ -83,7 +91,10 @@ Args parse(int argc, char** argv) {
         else if (s == "--cutoff1") a.opt.cutoff1 = std::stod(next());
         else if (s == "--cutoff2") a.opt.cutoff2 = std::stod(next());
         else if (s == "--cutoff3") a.opt.cutoff3 = std::stod(next());
-        else if (s == "--shift") { a.opt.globalShift = std::stod(next()); a.shiftSet = true; }
+        else if (s == "--shift") { a.opt.globalShift = std::stod(next()); a.shiftSet = true; a.opt.globalShiftSet = true; }
+        else if (s == "--min-extract-order") a.opt.minExtractOrder = std::stoll(next());
+        else if (s == "--subtree-target") a.opt.subtreeTarget = std::stoll(next());
+        else if (s == "--no-dual-cutoff") a.opt.dualCutoff = false;
         else if (s == "--enhanced") { a.opt.enhancedEnabled = true; a.enhancedSet = true; }
         else if (s == "--enhanced-cutoff") { a.opt.enhancedCutoff = std::stod(next()); a.enhancedSet = true; }
         else if (s == "--enhanced-level") { a.opt.enhancedLevel = std::stoi(next()); a.enhancedSet = true; }
