@@ -58,6 +58,10 @@ def parse_ams(path):
             while j < len(lines):
                 t = lines[j].split()
                 if len(t) == 10 and t[0].isdigit():
+                    # 键名沿用 .ams 表头的原样标签，便于与原始文件逐列对照。注意两列的含义与标签不符
+                    # （逆向结论，见 docs/abaqus_ams/v2/01_旧路线核对清单.md 的 N24 与 P2_3c 报告）：
+                    #   nSPCs = 子结构记录 +0x08，是奇异局部 dof 数（rec+0x7c 的镜像），不是固定 dof 数；
+                    #   FillIn 恒为 1.0 的占位常量。
                     out["supernodes"].append(
                         dict(zip(("sID", "IntSize", "ExtSize", "Level", "FillIn", "nModes",
                                   "nNeg", "nSing", "nSPCs", "acoustic"), [_num(x) for x in t])))
